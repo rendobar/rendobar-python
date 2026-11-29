@@ -9,7 +9,7 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class GetAccountCapabilitiesResponseDataPlan(UniversalBaseModel):
     slug: str = pydantic.Field()
     """
-    Plan slug: free, pro, studio
+    Plan slug: free, pro, studio, max
     """
 
     name: str = pydantic.Field()

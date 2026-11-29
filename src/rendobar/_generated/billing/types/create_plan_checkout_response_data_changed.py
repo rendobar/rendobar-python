@@ -3,11 +3,30 @@
 import typing
 
 import pydantic
+import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ...core.serialization import FieldMetadata
+from .create_plan_checkout_response_data_changed_charge import CreatePlanCheckoutResponseDataChangedCharge
 
 
 class CreatePlanCheckoutResponseDataChanged(UniversalBaseModel):
     plan: str
+    charge: typing.Optional[CreatePlanCheckoutResponseDataChangedCharge] = pydantic.Field(default=None)
+    """
+    What the move charged at once, or null when nothing is known or nothing was charged
+    """
+
+    effective_at: typing_extensions.Annotated[
+        typing.Optional[int],
+        FieldMetadata(alias="effectiveAt"),
+        pydantic.Field(
+            alias="effectiveAt",
+            description="Null when the plan moved now. Otherwise Unix ms the move happens, the end of the period already paid for: a move to a cheaper plan or to monthly billing waits for it, and nothing is charged or credited.",
+        ),
+    ] = None
+    """
+    Null when the plan moved now. Otherwise Unix ms the move happens, the end of the period already paid for: a move to a cheaper plan or to monthly billing waits for it, and nothing is charged or credited.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

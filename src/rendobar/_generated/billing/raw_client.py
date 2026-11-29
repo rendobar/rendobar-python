@@ -10,28 +10,47 @@ from ..core.jsonable_encoder import encode_path_param
 from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
+from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.bad_gateway_error import BadGatewayError
 from ..errors.bad_request_error import BadRequestError
 from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.internal_server_error import InternalServerError
 from ..errors.not_found_error import NotFoundError
+from ..errors.service_unavailable_error import ServiceUnavailableError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..types.error_response import ErrorResponse
+from .requests.set_auto_recharge_request import SetAutoRechargeRequestParams
+from .requests.update_billing_details_request_address import UpdateBillingDetailsRequestAddressParams
+from .types.create_card_setup_response import CreateCardSetupResponse
 from .types.create_credits_checkout_request_interval import CreateCreditsCheckoutRequestInterval
 from .types.create_credits_checkout_response import CreateCreditsCheckoutResponse
+from .types.create_plan_checkout_request_interval import CreatePlanCheckoutRequestInterval
 from .types.create_plan_checkout_request_plan import CreatePlanCheckoutRequestPlan
 from .types.create_plan_checkout_response import CreatePlanCheckoutResponse
 from .types.create_pro_checkout_response import CreateProCheckoutResponse
 from .types.delete_payment_method_response import DeletePaymentMethodResponse
+from .types.get_auto_recharge_response import GetAutoRechargeResponse
+from .types.get_billing_details_response import GetBillingDetailsResponse
+from .types.get_billing_document_response import GetBillingDocumentResponse
 from .types.get_billing_portal_url_response import GetBillingPortalUrlResponse
 from .types.get_billing_state_response import GetBillingStateResponse
+from .types.get_checkout_state_response import GetCheckoutStateResponse
 from .types.get_usage_by_client_response import GetUsageByClientResponse
 from .types.get_usage_response import GetUsageResponse
 from .types.list_invoices_response import ListInvoicesResponse
 from .types.list_payment_methods_response import ListPaymentMethodsResponse
+from .types.list_pending_payments_response import ListPendingPaymentsResponse
 from .types.list_transactions_response import ListTransactionsResponse
+from .types.purchase_credits_with_saved_method_response import PurchaseCreditsWithSavedMethodResponse
+from .types.set_auto_recharge_response import SetAutoRechargeResponse
+from .types.set_backup_payment_method_response import SetBackupPaymentMethodResponse
 from .types.set_default_payment_method_response import SetDefaultPaymentMethodResponse
+from .types.start_plan_with_saved_method_request_interval import StartPlanWithSavedMethodRequestInterval
+from .types.start_plan_with_saved_method_request_plan import StartPlanWithSavedMethodRequestPlan
+from .types.start_plan_with_saved_method_response import StartPlanWithSavedMethodResponse
+from .types.update_billing_details_response import UpdateBillingDetailsResponse
+from .types.update_subscription_request_reason import UpdateSubscriptionRequestReason
 from .types.update_subscription_response import UpdateSubscriptionResponse
 from pydantic import ValidationError
 
@@ -70,6 +89,205 @@ class RawBillingClient:
                     GetBillingStateResponse,
                     parse_obj_as(
                         type_=GetBillingStateResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def get_billing_details(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[GetBillingDetailsResponse]:
+        """
+        The name, address and tax IDs this organization's invoices are made out to. Null when nothing is on record yet, which is the case until the first payment. Edit them on the page GET /billing/payment-methods/portal-url opens.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[GetBillingDetailsResponse]
+            Billing details
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "billing/details",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetBillingDetailsResponse,
+                    parse_obj_as(
+                        type_=GetBillingDetailsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def update_billing_details(
+        self,
+        *,
+        name: str,
+        address: UpdateBillingDetailsRequestAddressParams,
+        tax_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[UpdateBillingDetailsResponse]:
+        """
+        Sets the name, address and tax ID new invoices are made out to. Invoices already issued keep the details they were issued with. The tax ID is of the kind the address's country uses and replaces any the organization had; an EU VAT number is then checked with the EU's register, which GET /billing/details reports.
+
+        Parameters
+        ----------
+        name : str
+            The person or company invoices are made out to
+
+        address : UpdateBillingDetailsRequestAddressParams
+
+        tax_id : typing.Optional[str]
+            The business tax number, such as a VAT number, of the kind the address's country uses. Null removes it
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[UpdateBillingDetailsResponse]
+            The details now on record
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "billing/details",
+            method="PUT",
+            json={
+                "name": name,
+                "address": convert_and_respect_annotation_metadata(
+                    object_=address, annotation=UpdateBillingDetailsRequestAddressParams, direction="write"
+                ),
+                "taxId": tax_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UpdateBillingDetailsResponse,
+                    parse_obj_as(
+                        type_=UpdateBillingDetailsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def list_pending_payments(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[ListPendingPaymentsResponse]:
+        """
+        Payments that have not become credit: a bank debit still confirming, and one the bank returned in the last 7 days. None of them is in the balance. A confirmed payment leaves this list and appears in GET /billing/transactions.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[ListPendingPaymentsResponse]
+            Pending and returned payments, newest first
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "billing/pending-payments",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ListPendingPaymentsResponse,
+                    parse_obj_as(
+                        type_=ListPendingPaymentsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -363,7 +581,7 @@ class RawBillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateCreditsCheckoutResponse]:
         """
-        Creates a Polar checkout session for credit purchase. Minimum $10. Pass interval "month" to start a recurring monthly top-up instead of a one-time purchase.
+        Creates a checkout session for a credit purchase. Minimum $10. Pass interval "month" to start a recurring monthly top-up instead of a one-time purchase.
 
         Parameters
         ----------
@@ -446,15 +664,267 @@ class RawBillingClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def start_plan_with_saved_method(
+        self,
+        *,
+        plan: StartPlanWithSavedMethodRequestPlan,
+        attempt_id: str,
+        interval: typing.Optional[StartPlanWithSavedMethodRequestInterval] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[StartPlanWithSavedMethodResponse]:
+        """
+        Starts a first paid plan for an organization with no plan subscription, charged to its saved payment method with no checkout page. active: the plan is on and paid. pending: the plan is on and the payment confirms later, such as a bank debit. needs_checkout: nothing was started or charged. Create a plan checkout instead.
+
+        Parameters
+        ----------
+        plan : StartPlanWithSavedMethodRequestPlan
+
+        attempt_id : str
+            A value unique to this attempt. Repeating a request with the same value starts one plan.
+
+        interval : typing.Optional[StartPlanWithSavedMethodRequestInterval]
+            Billing period. Default "month".
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[StartPlanWithSavedMethodResponse]
+            What became of the plan
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "billing/checkout/plan/charge",
+            method="POST",
+            json={
+                "plan": plan,
+                "interval": interval,
+                "attemptId": attempt_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    StartPlanWithSavedMethodResponse,
+                    parse_obj_as(
+                        type_=StartPlanWithSavedMethodResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def purchase_credits_with_saved_method(
+        self,
+        *,
+        amount: float,
+        attempt_id: str,
+        payment_method_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[PurchaseCreditsWithSavedMethodResponse]:
+        """
+        Charges the organization's saved payment method for a one-time credit purchase, with no checkout page. paid: the credits are in the balance. pending: the method confirms later, such as a bank debit, and the credits are added then. needs_checkout: nothing was charged, because no method is saved or the charge needs the customer's approval. Create a checkout instead.
+
+        Parameters
+        ----------
+        amount : float
+            Amount in dollars, from $10 to $10000
+
+        attempt_id : str
+            A value unique to this attempt. Repeating a request with the same value charges once.
+
+        payment_method_id : typing.Optional[str]
+            Which saved method to charge, one of GET /billing/state chargeableMethods. Omitted: the default. A method that is not this organization's is not charged (needs_checkout).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[PurchaseCreditsWithSavedMethodResponse]
+            What became of the purchase
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "billing/checkout/credits/charge",
+            method="POST",
+            json={
+                "amount": amount,
+                "attemptId": attempt_id,
+                "paymentMethodId": payment_method_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    PurchaseCreditsWithSavedMethodResponse,
+                    parse_obj_as(
+                        type_=PurchaseCreditsWithSavedMethodResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def get_checkout_state(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[GetCheckoutStateResponse]:
+        """
+        Where a checkout this organization opened stands. "paid" means the payment went through. "pending" means the customer authorized a payment that confirms later, such as a bank debit: credits are added when it clears. "open" means the customer has not finished it.
+
+        Parameters
+        ----------
+        id : str
+            The checkoutId returned when the checkout was created
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[GetCheckoutStateResponse]
+            The checkout's state
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"billing/checkout/{encode_path_param(id)}",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetCheckoutStateResponse,
+                    parse_obj_as(
+                        type_=GetCheckoutStateResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     def create_plan_checkout(
-        self, *, plan: CreatePlanCheckoutRequestPlan, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        plan: CreatePlanCheckoutRequestPlan,
+        interval: typing.Optional[CreatePlanCheckoutRequestInterval] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CreatePlanCheckoutResponse]:
         """
-        Starts a paid plan (Pro $9/mo, Studio $29/mo). An org with no plan subscription gets a checkout session. One already on another paid plan has that subscription moved to the new plan, billed or credited pro rata, and no second subscription is opened.
+        Starts a paid plan (Pro $9/mo, Studio $39/mo, Max $99/mo). An org with no plan subscription gets a checkout session. One already on another paid plan has that subscription moved to the new plan, billed or credited pro rata, and no second subscription is opened.
 
         Parameters
         ----------
         plan : CreatePlanCheckoutRequestPlan
+
+        interval : typing.Optional[CreatePlanCheckoutRequestInterval]
+            Billing period of a new subscription. "year" is billed once for 10 months. Default "month". For an org already on a paid plan it is the period after the change: omit it to keep the current one, or move between monthly and yearly.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -469,6 +939,7 @@ class RawBillingClient:
             method="POST",
             json={
                 "plan": plan,
+                "interval": interval,
             },
             headers={
                 "content-type": "application/json",
@@ -532,7 +1003,7 @@ class RawBillingClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[CreateProCheckoutResponse]:
         """
-        Deprecated: use POST /billing/checkout/plan with { "plan": "pro" }. Creates a Polar checkout session for Pro subscription ($9/mo).
+        Deprecated: use POST /billing/checkout/plan with { "plan": "pro" }. Creates a checkout session for the Pro subscription ($9/mo).
 
         Parameters
         ----------
@@ -601,8 +1072,238 @@ class RawBillingClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def get_auto_recharge(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[GetAutoRechargeResponse]:
+        """
+        Whether the org's saved payment method is charged when its balance runs low, on what terms, and how much was charged this month.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[GetAutoRechargeResponse]
+            Automatic recharge settings
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "billing/auto-recharge",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetAutoRechargeResponse,
+                    parse_obj_as(
+                        type_=GetAutoRechargeResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def set_auto_recharge(
+        self, *, request: SetAutoRechargeRequestParams, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[SetAutoRechargeResponse]:
+        """
+        Turning it on needs a saved payment method, an amount of at least $25, a monthly limit no smaller than the amount, and consent: true. Each recharge is charged to the saved card with no further confirmation.
+
+        Parameters
+        ----------
+        request : SetAutoRechargeRequestParams
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[SetAutoRechargeResponse]
+            The settings now in force
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "billing/auto-recharge",
+            method="PUT",
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=SetAutoRechargeRequestParams, direction="write"
+            ),
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SetAutoRechargeResponse,
+                    parse_obj_as(
+                        type_=SetAutoRechargeResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def create_card_setup(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[CreateCardSetupResponse]:
+        """
+        Returns a hosted page that saves a payment method and charges nothing.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[CreateCardSetupResponse]
+            The page to open
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "billing/auto-recharge/card",
+            method="POST",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CreateCardSetupResponse,
+                    parse_obj_as(
+                        type_=CreateCardSetupResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     def update_subscription(
-        self, *, cancel_at_period_end: bool, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        cancel_at_period_end: bool,
+        reason: typing.Optional[UpdateSubscriptionRequestReason] = OMIT,
+        comment: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[UpdateSubscriptionResponse]:
         """
         Cancel or reactivate a paid plan subscription. cancelAtPeriodEnd=true cancels at period end; false reactivates.
@@ -611,6 +1312,12 @@ class RawBillingClient:
         ----------
         cancel_at_period_end : bool
             true cancels the subscription at period end; false reactivates it
+
+        reason : typing.Optional[UpdateSubscriptionRequestReason]
+            Why the plan is being cancelled. Read only with cancelAtPeriodEnd true
+
+        comment : typing.Optional[str]
+            The customer's own words on why. Read only with cancelAtPeriodEnd true
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -625,6 +1332,8 @@ class RawBillingClient:
             method="PATCH",
             json={
                 "cancelAtPeriodEnd": cancel_at_period_end,
+                "reason": reason,
+                "comment": comment,
             },
             headers={
                 "content-type": "application/json",
@@ -684,6 +1393,60 @@ class RawBillingClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def cancel_scheduled_plan_change(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[None]:
+        """
+        Drops a move to a cheaper plan, or to monthly billing, that waits for the end of the paid period. The plan then renews as it is.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[None]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "billing/subscription/scheduled-change",
+            method="DELETE",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return HttpResponse(response=_response, data=None)
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     def list_invoices(
         self,
         *,
@@ -692,7 +1455,7 @@ class RawBillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ListInvoicesResponse]:
         """
-        Returns Polar order history (subscriptions + one-time purchases) for the current organization.
+        Returns the invoices and orders (subscriptions and one-time purchases) of the current organization, newest first.
 
         Parameters
         ----------
@@ -874,11 +1637,65 @@ class RawBillingClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def get_billing_document(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[GetBillingDocumentResponse]:
+        """
+        Returns one invoice or receipt of the current organization: seller, buyer, lines, tax, totals and how it was paid. Every figure is the payment provider's. A purchase made before the move to the current provider has no document here; its PDF routes still work.
+
+        Parameters
+        ----------
+        id : str
+            Invoice or receipt ID, as GET /billing/history lists it
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[GetBillingDocumentResponse]
+            The document
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"billing/history/{encode_path_param(id)}",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetBillingDocumentResponse,
+                    parse_obj_as(
+                        type_=GetBillingDocumentResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     def list_payment_methods(
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[ListPaymentMethodsResponse]:
         """
-        Returns saved payment methods for the current organization from Polar.
+        Returns the payment methods saved for the current organization.
 
         Parameters
         ----------
@@ -929,7 +1746,7 @@ class RawBillingClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[GetBillingPortalUrlResponse]:
         """
-        Returns a pre-authenticated Polar customer portal URL for managing payment methods and subscriptions.
+        Returns a pre-authenticated link to the payment provider's hosted page for managing payment methods, invoices and the subscription.
 
         Parameters
         ----------
@@ -991,7 +1808,7 @@ class RawBillingClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[DeletePaymentMethodResponse]:
         """
-        Remove a saved payment method from the current organization's Polar account.
+        Remove a saved payment method from the current organization.
 
         Parameters
         ----------
@@ -1067,7 +1884,7 @@ class RawBillingClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[SetDefaultPaymentMethodResponse]:
         """
-        Marks a saved payment method as the customer's default. Polar charges it for renewals.
+        Marks a saved payment method as the default. Renewals and automatic recharges charge it. A plan whose renewal went unpaid is charged to it at once, and `overdue` says how that went.
 
         Parameters
         ----------
@@ -1128,6 +1945,93 @@ class RawBillingClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def set_backup_payment_method(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[SetBackupPaymentMethodResponse]:
+        """
+        Marks a saved payment method as the backup. When the default is refused for a renewal or an automatic recharge, the backup is charged once. One backup at a time.
+
+        Parameters
+        ----------
+        id : str
+            Payment method ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[SetBackupPaymentMethodResponse]
+            Backup updated
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"billing/payment-methods/{encode_path_param(id)}/backup",
+            method="PATCH",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SetBackupPaymentMethodResponse,
+                    parse_obj_as(
+                        type_=SetBackupPaymentMethodResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
 
 class AsyncRawBillingClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -1160,6 +2064,205 @@ class AsyncRawBillingClient:
                     GetBillingStateResponse,
                     parse_obj_as(
                         type_=GetBillingStateResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_billing_details(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[GetBillingDetailsResponse]:
+        """
+        The name, address and tax IDs this organization's invoices are made out to. Null when nothing is on record yet, which is the case until the first payment. Edit them on the page GET /billing/payment-methods/portal-url opens.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[GetBillingDetailsResponse]
+            Billing details
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "billing/details",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetBillingDetailsResponse,
+                    parse_obj_as(
+                        type_=GetBillingDetailsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def update_billing_details(
+        self,
+        *,
+        name: str,
+        address: UpdateBillingDetailsRequestAddressParams,
+        tax_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[UpdateBillingDetailsResponse]:
+        """
+        Sets the name, address and tax ID new invoices are made out to. Invoices already issued keep the details they were issued with. The tax ID is of the kind the address's country uses and replaces any the organization had; an EU VAT number is then checked with the EU's register, which GET /billing/details reports.
+
+        Parameters
+        ----------
+        name : str
+            The person or company invoices are made out to
+
+        address : UpdateBillingDetailsRequestAddressParams
+
+        tax_id : typing.Optional[str]
+            The business tax number, such as a VAT number, of the kind the address's country uses. Null removes it
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[UpdateBillingDetailsResponse]
+            The details now on record
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "billing/details",
+            method="PUT",
+            json={
+                "name": name,
+                "address": convert_and_respect_annotation_metadata(
+                    object_=address, annotation=UpdateBillingDetailsRequestAddressParams, direction="write"
+                ),
+                "taxId": tax_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    UpdateBillingDetailsResponse,
+                    parse_obj_as(
+                        type_=UpdateBillingDetailsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def list_pending_payments(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[ListPendingPaymentsResponse]:
+        """
+        Payments that have not become credit: a bank debit still confirming, and one the bank returned in the last 7 days. None of them is in the balance. A confirmed payment leaves this list and appears in GET /billing/transactions.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[ListPendingPaymentsResponse]
+            Pending and returned payments, newest first
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "billing/pending-payments",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ListPendingPaymentsResponse,
+                    parse_obj_as(
+                        type_=ListPendingPaymentsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1455,7 +2558,7 @@ class AsyncRawBillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CreateCreditsCheckoutResponse]:
         """
-        Creates a Polar checkout session for credit purchase. Minimum $10. Pass interval "month" to start a recurring monthly top-up instead of a one-time purchase.
+        Creates a checkout session for a credit purchase. Minimum $10. Pass interval "month" to start a recurring monthly top-up instead of a one-time purchase.
 
         Parameters
         ----------
@@ -1538,15 +2641,267 @@ class AsyncRawBillingClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    async def start_plan_with_saved_method(
+        self,
+        *,
+        plan: StartPlanWithSavedMethodRequestPlan,
+        attempt_id: str,
+        interval: typing.Optional[StartPlanWithSavedMethodRequestInterval] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[StartPlanWithSavedMethodResponse]:
+        """
+        Starts a first paid plan for an organization with no plan subscription, charged to its saved payment method with no checkout page. active: the plan is on and paid. pending: the plan is on and the payment confirms later, such as a bank debit. needs_checkout: nothing was started or charged. Create a plan checkout instead.
+
+        Parameters
+        ----------
+        plan : StartPlanWithSavedMethodRequestPlan
+
+        attempt_id : str
+            A value unique to this attempt. Repeating a request with the same value starts one plan.
+
+        interval : typing.Optional[StartPlanWithSavedMethodRequestInterval]
+            Billing period. Default "month".
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[StartPlanWithSavedMethodResponse]
+            What became of the plan
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "billing/checkout/plan/charge",
+            method="POST",
+            json={
+                "plan": plan,
+                "interval": interval,
+                "attemptId": attempt_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    StartPlanWithSavedMethodResponse,
+                    parse_obj_as(
+                        type_=StartPlanWithSavedMethodResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def purchase_credits_with_saved_method(
+        self,
+        *,
+        amount: float,
+        attempt_id: str,
+        payment_method_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[PurchaseCreditsWithSavedMethodResponse]:
+        """
+        Charges the organization's saved payment method for a one-time credit purchase, with no checkout page. paid: the credits are in the balance. pending: the method confirms later, such as a bank debit, and the credits are added then. needs_checkout: nothing was charged, because no method is saved or the charge needs the customer's approval. Create a checkout instead.
+
+        Parameters
+        ----------
+        amount : float
+            Amount in dollars, from $10 to $10000
+
+        attempt_id : str
+            A value unique to this attempt. Repeating a request with the same value charges once.
+
+        payment_method_id : typing.Optional[str]
+            Which saved method to charge, one of GET /billing/state chargeableMethods. Omitted: the default. A method that is not this organization's is not charged (needs_checkout).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[PurchaseCreditsWithSavedMethodResponse]
+            What became of the purchase
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "billing/checkout/credits/charge",
+            method="POST",
+            json={
+                "amount": amount,
+                "attemptId": attempt_id,
+                "paymentMethodId": payment_method_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    PurchaseCreditsWithSavedMethodResponse,
+                    parse_obj_as(
+                        type_=PurchaseCreditsWithSavedMethodResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_checkout_state(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[GetCheckoutStateResponse]:
+        """
+        Where a checkout this organization opened stands. "paid" means the payment went through. "pending" means the customer authorized a payment that confirms later, such as a bank debit: credits are added when it clears. "open" means the customer has not finished it.
+
+        Parameters
+        ----------
+        id : str
+            The checkoutId returned when the checkout was created
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[GetCheckoutStateResponse]
+            The checkout's state
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"billing/checkout/{encode_path_param(id)}",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetCheckoutStateResponse,
+                    parse_obj_as(
+                        type_=GetCheckoutStateResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     async def create_plan_checkout(
-        self, *, plan: CreatePlanCheckoutRequestPlan, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        plan: CreatePlanCheckoutRequestPlan,
+        interval: typing.Optional[CreatePlanCheckoutRequestInterval] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CreatePlanCheckoutResponse]:
         """
-        Starts a paid plan (Pro $9/mo, Studio $29/mo). An org with no plan subscription gets a checkout session. One already on another paid plan has that subscription moved to the new plan, billed or credited pro rata, and no second subscription is opened.
+        Starts a paid plan (Pro $9/mo, Studio $39/mo, Max $99/mo). An org with no plan subscription gets a checkout session. One already on another paid plan has that subscription moved to the new plan, billed or credited pro rata, and no second subscription is opened.
 
         Parameters
         ----------
         plan : CreatePlanCheckoutRequestPlan
+
+        interval : typing.Optional[CreatePlanCheckoutRequestInterval]
+            Billing period of a new subscription. "year" is billed once for 10 months. Default "month". For an org already on a paid plan it is the period after the change: omit it to keep the current one, or move between monthly and yearly.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1561,6 +2916,7 @@ class AsyncRawBillingClient:
             method="POST",
             json={
                 "plan": plan,
+                "interval": interval,
             },
             headers={
                 "content-type": "application/json",
@@ -1624,7 +2980,7 @@ class AsyncRawBillingClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[CreateProCheckoutResponse]:
         """
-        Deprecated: use POST /billing/checkout/plan with { "plan": "pro" }. Creates a Polar checkout session for Pro subscription ($9/mo).
+        Deprecated: use POST /billing/checkout/plan with { "plan": "pro" }. Creates a checkout session for the Pro subscription ($9/mo).
 
         Parameters
         ----------
@@ -1693,8 +3049,238 @@ class AsyncRawBillingClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    async def get_auto_recharge(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[GetAutoRechargeResponse]:
+        """
+        Whether the org's saved payment method is charged when its balance runs low, on what terms, and how much was charged this month.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[GetAutoRechargeResponse]
+            Automatic recharge settings
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "billing/auto-recharge",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetAutoRechargeResponse,
+                    parse_obj_as(
+                        type_=GetAutoRechargeResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def set_auto_recharge(
+        self, *, request: SetAutoRechargeRequestParams, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[SetAutoRechargeResponse]:
+        """
+        Turning it on needs a saved payment method, an amount of at least $25, a monthly limit no smaller than the amount, and consent: true. Each recharge is charged to the saved card with no further confirmation.
+
+        Parameters
+        ----------
+        request : SetAutoRechargeRequestParams
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[SetAutoRechargeResponse]
+            The settings now in force
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "billing/auto-recharge",
+            method="PUT",
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=SetAutoRechargeRequestParams, direction="write"
+            ),
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SetAutoRechargeResponse,
+                    parse_obj_as(
+                        type_=SetAutoRechargeResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def create_card_setup(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[CreateCardSetupResponse]:
+        """
+        Returns a hosted page that saves a payment method and charges nothing.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[CreateCardSetupResponse]
+            The page to open
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "billing/auto-recharge/card",
+            method="POST",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CreateCardSetupResponse,
+                    parse_obj_as(
+                        type_=CreateCardSetupResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     async def update_subscription(
-        self, *, cancel_at_period_end: bool, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        cancel_at_period_end: bool,
+        reason: typing.Optional[UpdateSubscriptionRequestReason] = OMIT,
+        comment: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[UpdateSubscriptionResponse]:
         """
         Cancel or reactivate a paid plan subscription. cancelAtPeriodEnd=true cancels at period end; false reactivates.
@@ -1703,6 +3289,12 @@ class AsyncRawBillingClient:
         ----------
         cancel_at_period_end : bool
             true cancels the subscription at period end; false reactivates it
+
+        reason : typing.Optional[UpdateSubscriptionRequestReason]
+            Why the plan is being cancelled. Read only with cancelAtPeriodEnd true
+
+        comment : typing.Optional[str]
+            The customer's own words on why. Read only with cancelAtPeriodEnd true
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1717,6 +3309,8 @@ class AsyncRawBillingClient:
             method="PATCH",
             json={
                 "cancelAtPeriodEnd": cancel_at_period_end,
+                "reason": reason,
+                "comment": comment,
             },
             headers={
                 "content-type": "application/json",
@@ -1776,6 +3370,60 @@ class AsyncRawBillingClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    async def cancel_scheduled_plan_change(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[None]:
+        """
+        Drops a move to a cheaper plan, or to monthly billing, that waits for the end of the paid period. The plan then renews as it is.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[None]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "billing/subscription/scheduled-change",
+            method="DELETE",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     async def list_invoices(
         self,
         *,
@@ -1784,7 +3432,7 @@ class AsyncRawBillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ListInvoicesResponse]:
         """
-        Returns Polar order history (subscriptions + one-time purchases) for the current organization.
+        Returns the invoices and orders (subscriptions and one-time purchases) of the current organization, newest first.
 
         Parameters
         ----------
@@ -1966,11 +3614,65 @@ class AsyncRawBillingClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    async def get_billing_document(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[GetBillingDocumentResponse]:
+        """
+        Returns one invoice or receipt of the current organization: seller, buyer, lines, tax, totals and how it was paid. Every figure is the payment provider's. A purchase made before the move to the current provider has no document here; its PDF routes still work.
+
+        Parameters
+        ----------
+        id : str
+            Invoice or receipt ID, as GET /billing/history lists it
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[GetBillingDocumentResponse]
+            The document
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"billing/history/{encode_path_param(id)}",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetBillingDocumentResponse,
+                    parse_obj_as(
+                        type_=GetBillingDocumentResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     async def list_payment_methods(
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[ListPaymentMethodsResponse]:
         """
-        Returns saved payment methods for the current organization from Polar.
+        Returns the payment methods saved for the current organization.
 
         Parameters
         ----------
@@ -2021,7 +3723,7 @@ class AsyncRawBillingClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[GetBillingPortalUrlResponse]:
         """
-        Returns a pre-authenticated Polar customer portal URL for managing payment methods and subscriptions.
+        Returns a pre-authenticated link to the payment provider's hosted page for managing payment methods, invoices and the subscription.
 
         Parameters
         ----------
@@ -2083,7 +3785,7 @@ class AsyncRawBillingClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[DeletePaymentMethodResponse]:
         """
-        Remove a saved payment method from the current organization's Polar account.
+        Remove a saved payment method from the current organization.
 
         Parameters
         ----------
@@ -2159,7 +3861,7 @@ class AsyncRawBillingClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[SetDefaultPaymentMethodResponse]:
         """
-        Marks a saved payment method as the customer's default. Polar charges it for renewals.
+        Marks a saved payment method as the default. Renewals and automatic recharges charge it. A plan whose renewal went unpaid is charged to it at once, and `overdue` says how that went.
 
         Parameters
         ----------
@@ -2202,6 +3904,93 @@ class AsyncRawBillingClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def set_backup_payment_method(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[SetBackupPaymentMethodResponse]:
+        """
+        Marks a saved payment method as the backup. When the default is refused for a renewal or an automatic recharge, the backup is charged once. One backup at a time.
+
+        Parameters
+        ----------
+        id : str
+            Payment method ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[SetBackupPaymentMethodResponse]
+            Backup updated
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"billing/payment-methods/{encode_path_param(id)}/backup",
+            method="PATCH",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SetBackupPaymentMethodResponse,
+                    parse_obj_as(
+                        type_=SetBackupPaymentMethodResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ErrorResponse,

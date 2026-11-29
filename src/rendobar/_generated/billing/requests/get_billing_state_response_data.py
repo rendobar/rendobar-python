@@ -5,6 +5,9 @@ import typing
 import typing_extensions
 from ...core.serialization import FieldMetadata
 from .get_billing_state_response_data_balance import GetBillingStateResponseDataBalanceParams
+from .get_billing_state_response_data_chargeable_methods_item import (
+    GetBillingStateResponseDataChargeableMethodsItemParams,
+)
 from .get_billing_state_response_data_credit_schedule import GetBillingStateResponseDataCreditScheduleParams
 from .get_billing_state_response_data_credits_added import GetBillingStateResponseDataCreditsAddedParams
 from .get_billing_state_response_data_plan import GetBillingStateResponseDataPlanParams
@@ -21,6 +24,14 @@ class GetBillingStateResponseDataParams(typing_extensions.TypedDict):
     is_pro: typing_extensions.Annotated[bool, FieldMetadata(alias="isPro")]
     """
     True on any paid plan
+    """
+
+    chargeable_methods: typing_extensions.Annotated[
+        typing.Sequence[GetBillingStateResponseDataChargeableMethodsItemParams],
+        FieldMetadata(alias="chargeableMethods"),
+    ]
+    """
+    The saved payment methods a credit purchase can charge directly, with no checkout page, the default first. A first plan and an automatic recharge charge the default. Empty when none can be.
     """
 
     credit_bonus_rate: typing_extensions.Annotated[float, FieldMetadata(alias="creditBonusRate")]

@@ -90,6 +90,7 @@ if typing.TYPE_CHECKING:
     from .ffmpeg_job import FfmpegJob
     from .ffmpeg_params import FfmpegParams
     from .ffmpeg_params_compute import FfmpegParamsCompute
+    from .ffmpeg_params_gpu import FfmpegParamsGpu
     from .ffprobe_audio_stream import FfprobeAudioStream
     from .ffprobe_audio_summary import FfprobeAudioSummary
     from .ffprobe_chapter import FfprobeChapter
@@ -391,6 +392,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FfmpegJob": ".ffmpeg_job",
     "FfmpegParams": ".ffmpeg_params",
     "FfmpegParamsCompute": ".ffmpeg_params_compute",
+    "FfmpegParamsGpu": ".ffmpeg_params_gpu",
     "FfprobeAudioStream": ".ffprobe_audio_stream",
     "FfprobeAudioSummary": ".ffprobe_audio_summary",
     "FfprobeChapter": ".ffprobe_chapter",
@@ -712,6 +714,7 @@ __all__ = [
     "FfmpegJob",
     "FfmpegParams",
     "FfmpegParamsCompute",
+    "FfmpegParamsGpu",
     "FfprobeAudioStream",
     "FfprobeAudioSummary",
     "FfprobeChapter",

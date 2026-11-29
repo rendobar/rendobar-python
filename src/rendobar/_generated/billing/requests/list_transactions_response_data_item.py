@@ -35,6 +35,11 @@ class ListTransactionsResponseDataItemParams(typing_extensions.TypedDict):
     Balance after transaction in dollars
     """
 
+    payment_method: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="paymentMethod")]
+    """
+    How a credit purchase was paid, such as "Visa ending 4242"; null for other entries and for older purchases
+    """
+
     created_at: typing_extensions.Annotated[int, FieldMetadata(alias="createdAt")]
     """
     Unix timestamp in milliseconds

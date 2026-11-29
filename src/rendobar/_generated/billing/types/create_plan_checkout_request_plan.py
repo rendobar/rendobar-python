@@ -2,4 +2,4 @@
 
 import typing
 
-CreatePlanCheckoutRequestPlan = typing.Literal["pro", "studio"]
+CreatePlanCheckoutRequestPlan = typing.Literal["pro", "studio", "max"]
