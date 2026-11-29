@@ -46,7 +46,7 @@ ErrorCode = Literal[
     "INVALID_SIGNATURE", "INSUFFICIENT_SCOPE", "UPLOAD_FAILED", "DOWNLOAD_FAILED",
 ]
 # A plan name a refusal can point to. A newer API may name another.
-PlanName = Literal["pro", "studio"]
+PlanName = Literal["pro", "studio", "max"]
 
 _K = TypeVar("_K")
 
