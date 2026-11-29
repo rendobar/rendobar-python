@@ -6,6 +6,9 @@ import pydantic
 import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...core.serialization import FieldMetadata
+from .get_billing_state_response_data_subscription_scheduled_change import (
+    GetBillingStateResponseDataSubscriptionScheduledChange,
+)
 
 
 class GetBillingStateResponseDataSubscription(UniversalBaseModel):
@@ -29,6 +32,27 @@ class GetBillingStateResponseDataSubscription(UniversalBaseModel):
     ]
     """
     True when a change to another paid plan moves this subscription, billed or credited pro rata. False when it opens a checkout.
+    """
+
+    downgrades_at_period_end: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="downgradesAtPeriodEnd"),
+        pydantic.Field(
+            alias="downgradesAtPeriodEnd",
+            description="True when a move to a cheaper plan, or to monthly billing, waits for the end of the paid period instead of crediting the difference",
+        ),
+    ]
+    """
+    True when a move to a cheaper plan, or to monthly billing, waits for the end of the paid period instead of crediting the difference
+    """
+
+    scheduled_change: typing_extensions.Annotated[
+        typing.Optional[GetBillingStateResponseDataSubscriptionScheduledChange],
+        FieldMetadata(alias="scheduledChange"),
+        pydantic.Field(alias="scheduledChange", description="A move waiting for the end of the paid period, or null"),
+    ] = None
+    """
+    A move waiting for the end of the paid period, or null
     """
 
     if IS_PYDANTIC_V2:

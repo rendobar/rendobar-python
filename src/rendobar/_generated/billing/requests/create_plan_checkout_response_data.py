@@ -6,6 +6,7 @@ import typing
 
 import typing_extensions
 from ...core.serialization import FieldMetadata
+from .create_plan_checkout_response_data_changed_charge import CreatePlanCheckoutResponseDataChangedChargeParams
 
 
 class CreatePlanCheckoutResponseData_CheckoutParams(typing_extensions.TypedDict):
@@ -17,6 +18,8 @@ class CreatePlanCheckoutResponseData_CheckoutParams(typing_extensions.TypedDict)
 class CreatePlanCheckoutResponseData_ChangedParams(typing_extensions.TypedDict):
     kind: typing.Literal["changed"]
     plan: str
+    charge: typing.Optional[CreatePlanCheckoutResponseDataChangedChargeParams]
+    effective_at: typing_extensions.Annotated[typing.Optional[int], FieldMetadata(alias="effectiveAt")]
 
 
 CreatePlanCheckoutResponseDataParams = typing.Union[

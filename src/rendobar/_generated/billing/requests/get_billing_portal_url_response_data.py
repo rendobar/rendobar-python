@@ -6,5 +6,5 @@ import typing_extensions
 class GetBillingPortalUrlResponseDataParams(typing_extensions.TypedDict):
     url: str
     """
-    Pre-authenticated Polar customer portal URL
+    Pre-authenticated customer portal URL
     """

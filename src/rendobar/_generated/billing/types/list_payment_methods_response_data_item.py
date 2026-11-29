@@ -12,12 +12,17 @@ class ListPaymentMethodsResponseDataItem(UniversalBaseModel):
     id: str
     type: str = pydantic.Field()
     """
-    Payment method type (e.g., 'card')
+    Payment method type as the provider names it (e.g., 'card', 'link')
+    """
+
+    label: str = pydantic.Field()
+    """
+    The method as a person reads it (e.g., 'Visa ending 4242', 'Link')
     """
 
     brand: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Card brand (e.g., 'visa', 'mastercard')
+    Card brand (e.g., 'visa', 'mastercard'). Null for a method that is not a card
     """
 
     last4: typing.Optional[str] = pydantic.Field(default=None)
@@ -55,6 +60,18 @@ class ListPaymentMethodsResponseDataItem(UniversalBaseModel):
     ]
     """
     Whether this is the default payment method
+    """
+
+    is_backup: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="isBackup"),
+        pydantic.Field(
+            alias="isBackup",
+            description="Whether this method is charged once when the default is refused for a renewal or an automatic recharge",
+        ),
+    ]
+    """
+    Whether this method is charged once when the default is refused for a renewal or an automatic recharge
     """
 
     if IS_PYDANTIC_V2:

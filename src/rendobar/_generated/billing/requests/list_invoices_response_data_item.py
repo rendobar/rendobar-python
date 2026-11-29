@@ -8,13 +8,18 @@ class ListInvoicesResponseDataItemParams(typing_extensions.TypedDict):
     id: str
     amount: float
     """
-    Amount in dollars
+    Dollars
     """
 
     currency: str
     status: str
     product_name: typing_extensions.Annotated[str, FieldMetadata(alias="productName")]
+    for_plan: typing_extensions.Annotated[bool, FieldMetadata(alias="forPlan")]
+    """
+    A payment for the plan (started, renewed or changed), not for credits
+    """
+
     created_at: typing_extensions.Annotated[str, FieldMetadata(alias="createdAt")]
     """
-    ISO 8601 creation date
+    ISO 8601
     """

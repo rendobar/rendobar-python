@@ -501,6 +501,7 @@ class RawOrganizationsClient:
         default_region: typing.Optional[UpdateOrgSettingsRequestDefaultRegion] = OMIT,
         region_pinned: typing.Optional[bool] = OMIT,
         product_analytics_enabled: typing.Optional[bool] = OMIT,
+        renewal_receipts_enabled: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[UpdateOrgSettingsResponse]:
         """
@@ -515,6 +516,8 @@ class RawOrganizationsClient:
         region_pinned : typing.Optional[bool]
 
         product_analytics_enabled : typing.Optional[bool]
+
+        renewal_receipts_enabled : typing.Optional[bool]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -532,6 +535,7 @@ class RawOrganizationsClient:
                 "defaultRegion": default_region,
                 "regionPinned": region_pinned,
                 "productAnalyticsEnabled": product_analytics_enabled,
+                "renewalReceiptsEnabled": renewal_receipts_enabled,
             },
             headers={
                 "content-type": "application/json",
@@ -1799,6 +1803,7 @@ class AsyncRawOrganizationsClient:
         default_region: typing.Optional[UpdateOrgSettingsRequestDefaultRegion] = OMIT,
         region_pinned: typing.Optional[bool] = OMIT,
         product_analytics_enabled: typing.Optional[bool] = OMIT,
+        renewal_receipts_enabled: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[UpdateOrgSettingsResponse]:
         """
@@ -1813,6 +1818,8 @@ class AsyncRawOrganizationsClient:
         region_pinned : typing.Optional[bool]
 
         product_analytics_enabled : typing.Optional[bool]
+
+        renewal_receipts_enabled : typing.Optional[bool]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1830,6 +1837,7 @@ class AsyncRawOrganizationsClient:
                 "defaultRegion": default_region,
                 "regionPinned": region_pinned,
                 "productAnalyticsEnabled": product_analytics_enabled,
+                "renewalReceiptsEnabled": renewal_receipts_enabled,
             },
             headers={
                 "content-type": "application/json",

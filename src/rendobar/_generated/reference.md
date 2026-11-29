@@ -1706,6 +1706,227 @@ client.billing.get_billing_state()
 </dl>
 </details>
 
+<details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">get_billing_details</a>() -> GetBillingDetailsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The name, address and tax IDs this organization's invoices are made out to. Null when nothing is on record yet, which is the case until the first payment. Edit them on the page GET /billing/payment-methods/portal-url opens.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.billing.get_billing_details()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">update_billing_details</a>(...) -> UpdateBillingDetailsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets the name, address and tax ID new invoices are made out to. Invoices already issued keep the details they were issued with. The tax ID is of the kind the address's country uses and replaces any the organization had; an EU VAT number is then checked with the EU's register, which GET /billing/details reports.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.billing.update_billing_details(
+    name="name",
+    address={
+        "line1": "line1",
+        "city": "city",
+        "country": "AD"
+    },
+    tax_id=None,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `str` — The person or company invoices are made out to
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**address:** `UpdateBillingDetailsRequestAddress` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tax_id:** `typing.Optional[str]` — The business tax number, such as a VAT number, of the kind the address's country uses. Null removes it
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">list_pending_payments</a>() -> ListPendingPaymentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Payments that have not become credit: a bank debit still confirming, and one the bank returned in the last 7 days. None of them is in the balance. A confirmed payment leaves this list and appears in GET /billing/transactions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.billing.list_pending_payments()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">get_usage_by_client</a>(...) -> GetUsageByClientResponse</code></summary>
 <dl>
 <dd>
@@ -2018,7 +2239,7 @@ client.billing.cancel_credit_schedule()
 <dl>
 <dd>
 
-Creates a Polar checkout session for credit purchase. Minimum $10. Pass interval "month" to start a recurring monthly top-up instead of a one-time purchase.
+Creates a checkout session for a credit purchase. Minimum $10. Pass interval "month" to start a recurring monthly top-up instead of a one-time purchase.
 </dd>
 </dl>
 </dd>
@@ -2087,6 +2308,259 @@ client.billing.create_credits_checkout(
 </dl>
 </details>
 
+<details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">start_plan_with_saved_method</a>(...) -> StartPlanWithSavedMethodResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts a first paid plan for an organization with no plan subscription, charged to its saved payment method with no checkout page. active: the plan is on and paid. pending: the plan is on and the payment confirms later, such as a bank debit. needs_checkout: nothing was started or charged. Create a plan checkout instead.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.billing.start_plan_with_saved_method(
+    plan="pro",
+    attempt_id="attemptId",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**plan:** `StartPlanWithSavedMethodRequestPlan` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**attempt_id:** `str` — A value unique to this attempt. Repeating a request with the same value starts one plan.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**interval:** `typing.Optional[StartPlanWithSavedMethodRequestInterval]` — Billing period. Default "month".
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">purchase_credits_with_saved_method</a>(...) -> PurchaseCreditsWithSavedMethodResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Charges the organization's saved payment method for a one-time credit purchase, with no checkout page. paid: the credits are in the balance. pending: the method confirms later, such as a bank debit, and the credits are added then. needs_checkout: nothing was charged, because no method is saved or the charge needs the customer's approval. Create a checkout instead.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.billing.purchase_credits_with_saved_method(
+    amount=1.1,
+    attempt_id="attemptId",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**amount:** `float` — Amount in dollars, from $10 to $10000
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**attempt_id:** `str` — A value unique to this attempt. Repeating a request with the same value charges once.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**payment_method_id:** `typing.Optional[str]` — Which saved method to charge, one of GET /billing/state chargeableMethods. Omitted: the default. A method that is not this organization's is not charged (needs_checkout).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">get_checkout_state</a>(...) -> GetCheckoutStateResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Where a checkout this organization opened stands. "paid" means the payment went through. "pending" means the customer authorized a payment that confirms later, such as a bank debit: credits are added when it clears. "open" means the customer has not finished it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.billing.get_checkout_state(
+    id="id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The checkoutId returned when the checkout was created
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">create_plan_checkout</a>(...) -> CreatePlanCheckoutResponse</code></summary>
 <dl>
 <dd>
@@ -2099,7 +2573,7 @@ client.billing.create_credits_checkout(
 <dl>
 <dd>
 
-Starts a paid plan (Pro $9/mo, Studio $29/mo). An org with no plan subscription gets a checkout session. One already on another paid plan has that subscription moved to the new plan, billed or credited pro rata, and no second subscription is opened.
+Starts a paid plan (Pro $9/mo, Studio $39/mo, Max $99/mo). An org with no plan subscription gets a checkout session. One already on another paid plan has that subscription moved to the new plan, billed or credited pro rata, and no second subscription is opened.
 </dd>
 </dl>
 </dd>
@@ -2148,6 +2622,14 @@ client.billing.create_plan_checkout(
 <dl>
 <dd>
 
+**interval:** `typing.Optional[CreatePlanCheckoutRequestInterval]` — Billing period of a new subscription. "year" is billed once for 10 months. Default "month". For an org already on a paid plan it is the period after the change: omit it to keep the current one, or move between monthly and yearly.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -2172,7 +2654,7 @@ client.billing.create_plan_checkout(
 <dl>
 <dd>
 
-Deprecated: use POST /billing/checkout/plan with { "plan": "pro" }. Creates a Polar checkout session for Pro subscription ($9/mo).
+Deprecated: use POST /billing/checkout/plan with { "plan": "pro" }. Creates a checkout session for the Pro subscription ($9/mo).
 </dd>
 </dl>
 </dd>
@@ -2196,6 +2678,207 @@ client = GeneratedClient(
 )
 
 client.billing.create_pro_checkout()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">get_auto_recharge</a>() -> GetAutoRechargeResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Whether the org's saved payment method is charged when its balance runs low, on what terms, and how much was charged this month.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.billing.get_auto_recharge()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">set_auto_recharge</a>(...) -> SetAutoRechargeResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Turning it on needs a saved payment method, an amount of at least $25, a monthly limit no smaller than the amount, and consent: true. Each recharge is charged to the saved card with no further confirmation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.billing.set_auto_recharge(
+    request={
+        "enabled": True
+    },
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `SetAutoRechargeRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">create_card_setup</a>() -> CreateCardSetupResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a hosted page that saves a payment method and charges nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.billing.create_card_setup()
 
 ```
 </dd>
@@ -2284,6 +2967,85 @@ client.billing.update_subscription(
 <dl>
 <dd>
 
+**reason:** `typing.Optional[UpdateSubscriptionRequestReason]` — Why the plan is being cancelled. Read only with cancelAtPeriodEnd true
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**comment:** `typing.Optional[str]` — The customer's own words on why. Read only with cancelAtPeriodEnd true
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">cancel_scheduled_plan_change</a>()</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Drops a move to a cheaper plan, or to monthly billing, that waits for the end of the paid period. The plan then renews as it is.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.billing.cancel_scheduled_plan_change()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -2308,7 +3070,7 @@ client.billing.update_subscription(
 <dl>
 <dd>
 
-Returns Polar order history (subscriptions + one-time purchases) for the current organization.
+Returns the invoices and orders (subscriptions and one-time purchases) of the current organization, newest first.
 </dd>
 </dl>
 </dd>
@@ -2524,6 +3286,79 @@ client.billing.get_receipt_pdf(
 </dl>
 </details>
 
+<details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">get_billing_document</a>(...) -> GetBillingDocumentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns one invoice or receipt of the current organization: seller, buyer, lines, tax, totals and how it was paid. Every figure is the payment provider's. A purchase made before the move to the current provider has no document here; its PDF routes still work.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.billing.get_billing_document(
+    id="id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — Invoice or receipt ID, as GET /billing/history lists it
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">list_payment_methods</a>() -> ListPaymentMethodsResponse</code></summary>
 <dl>
 <dd>
@@ -2536,7 +3371,7 @@ client.billing.get_receipt_pdf(
 <dl>
 <dd>
 
-Returns saved payment methods for the current organization from Polar.
+Returns the payment methods saved for the current organization.
 </dd>
 </dl>
 </dd>
@@ -2599,7 +3434,7 @@ client.billing.list_payment_methods()
 <dl>
 <dd>
 
-Returns a pre-authenticated Polar customer portal URL for managing payment methods and subscriptions.
+Returns a pre-authenticated link to the payment provider's hosted page for managing payment methods, invoices and the subscription.
 </dd>
 </dl>
 </dd>
@@ -2662,7 +3497,7 @@ client.billing.get_billing_portal_url()
 <dl>
 <dd>
 
-Remove a saved payment method from the current organization's Polar account.
+Remove a saved payment method from the current organization.
 </dd>
 </dl>
 </dd>
@@ -2735,7 +3570,7 @@ client.billing.delete_payment_method(
 <dl>
 <dd>
 
-Marks a saved payment method as the customer's default. Polar charges it for renewals.
+Marks a saved payment method as the default. Renewals and automatic recharges charge it. A plan whose renewal went unpaid is charged to it at once, and `overdue` says how that went.
 </dd>
 </dl>
 </dd>
@@ -2759,6 +3594,79 @@ client = GeneratedClient(
 )
 
 client.billing.set_default_payment_method(
+    id="id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — Payment method ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/rendobar/billing/client.py">set_backup_payment_method</a>(...) -> SetBackupPaymentMethodResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Marks a saved payment method as the backup. When the default is refused for a renewal or an automatic recharge, the backup is charged once. One backup at a time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.billing.set_backup_payment_method(
     id="id",
 )
 
@@ -3507,6 +4415,14 @@ client.organizations.update_org_settings()
 <dd>
 
 **product_analytics_enabled:** `typing.Optional[bool]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**renewal_receipts_enabled:** `typing.Optional[bool]` 
     
 </dd>
 </dl>

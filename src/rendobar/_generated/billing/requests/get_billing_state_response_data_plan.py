@@ -7,7 +7,7 @@ from .get_billing_state_response_data_plan_limits import GetBillingStateResponse
 class GetBillingStateResponseDataPlanParams(typing_extensions.TypedDict):
     slug: str
     """
-    The plan id: free, pro, studio for a self-serve plan, or an enterprise plan's own id.
+    The plan id: free, pro, studio, max for a self-serve plan, or an enterprise plan's own id.
     """
 
     name: str

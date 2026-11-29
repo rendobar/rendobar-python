@@ -8,6 +8,7 @@ import pydantic
 import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...core.serialization import FieldMetadata
+from .create_plan_checkout_response_data_changed_charge import CreatePlanCheckoutResponseDataChangedCharge
 
 
 class CreatePlanCheckoutResponseData_Checkout(UniversalBaseModel):
@@ -30,6 +31,10 @@ class CreatePlanCheckoutResponseData_Checkout(UniversalBaseModel):
 class CreatePlanCheckoutResponseData_Changed(UniversalBaseModel):
     kind: typing.Literal["changed"] = "changed"
     plan: str
+    charge: typing.Optional[CreatePlanCheckoutResponseDataChangedCharge] = None
+    effective_at: typing_extensions.Annotated[
+        typing.Optional[int], FieldMetadata(alias="effectiveAt"), pydantic.Field(alias="effectiveAt")
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

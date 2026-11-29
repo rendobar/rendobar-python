@@ -7,6 +7,7 @@ import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...core.serialization import FieldMetadata
 from .get_billing_state_response_data_balance import GetBillingStateResponseDataBalance
+from .get_billing_state_response_data_chargeable_methods_item import GetBillingStateResponseDataChargeableMethodsItem
 from .get_billing_state_response_data_credit_schedule import GetBillingStateResponseDataCreditSchedule
 from .get_billing_state_response_data_credits_added import GetBillingStateResponseDataCreditsAdded
 from .get_billing_state_response_data_plan import GetBillingStateResponseDataPlan
@@ -25,6 +26,18 @@ class GetBillingStateResponseData(UniversalBaseModel):
     ]
     """
     True on any paid plan
+    """
+
+    chargeable_methods: typing_extensions.Annotated[
+        typing.List[GetBillingStateResponseDataChargeableMethodsItem],
+        FieldMetadata(alias="chargeableMethods"),
+        pydantic.Field(
+            alias="chargeableMethods",
+            description="The saved payment methods a credit purchase can charge directly, with no checkout page, the default first. A first plan and an automatic recharge charge the default. Empty when none can be.",
+        ),
+    ]
+    """
+    The saved payment methods a credit purchase can charge directly, with no checkout page, the default first. A first plan and an automatic recharge charge the default. Empty when none can be.
     """
 
     credit_bonus_rate: typing_extensions.Annotated[

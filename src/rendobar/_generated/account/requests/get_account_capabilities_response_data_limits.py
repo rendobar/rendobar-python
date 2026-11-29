@@ -35,6 +35,16 @@ class GetAccountCapabilitiesResponseDataLimitsParams(typing_extensions.TypedDict
     Members the organization may hold, pending invitations included
     """
 
+    cpu_burst_cores: typing_extensions.Annotated[int, FieldMetadata(alias="cpuBurstCores")]
+    """
+    Upper bound on the CPU cores an FFmpeg job uses at once
+    """
+
+    gpu_cards: typing_extensions.Annotated[int, FieldMetadata(alias="gpuCards")]
+    """
+    How many GPU cards an FFmpeg job may name with `gpu`, counted from the smallest: l4, l40s, rtx-pro-6000. 0 means none can be named
+    """
+
     compose_max_pixels: typing_extensions.Annotated[int, FieldMetadata(alias="composeMaxPixels")]
     """
     Largest compose frame, in pixels (width times height)

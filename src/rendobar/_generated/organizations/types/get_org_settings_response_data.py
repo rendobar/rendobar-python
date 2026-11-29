@@ -54,6 +54,18 @@ class GetOrgSettingsResponseData(UniversalBaseModel):
     Whether Rendobar may use this org's usage data for product analytics. Off stops analytics events, signup-source attribution and dashboard browser analytics; jobs, billing and security logs are unaffected
     """
 
+    renewal_receipts_enabled: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="renewalReceiptsEnabled"),
+        pydantic.Field(
+            alias="renewalReceiptsEnabled",
+            description="Whether the owners are mailed a receipt each time the plan renews. Off by default; the invoice is on the billing page either way",
+        ),
+    ]
+    """
+    Whether the owners are mailed a receipt each time the plan renews. Off by default; the invoice is on the billing page either way
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

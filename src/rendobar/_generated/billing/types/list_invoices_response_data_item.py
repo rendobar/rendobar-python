@@ -12,7 +12,7 @@ class ListInvoicesResponseDataItem(UniversalBaseModel):
     id: str
     amount: float = pydantic.Field()
     """
-    Amount in dollars
+    Dollars
     """
 
     currency: str
@@ -20,11 +20,22 @@ class ListInvoicesResponseDataItem(UniversalBaseModel):
     product_name: typing_extensions.Annotated[
         str, FieldMetadata(alias="productName"), pydantic.Field(alias="productName")
     ]
-    created_at: typing_extensions.Annotated[
-        str, FieldMetadata(alias="createdAt"), pydantic.Field(alias="createdAt", description="ISO 8601 creation date")
+    for_plan: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="forPlan"),
+        pydantic.Field(
+            alias="forPlan", description="A payment for the plan (started, renewed or changed), not for credits"
+        ),
     ]
     """
-    ISO 8601 creation date
+    A payment for the plan (started, renewed or changed), not for credits
+    """
+
+    created_at: typing_extensions.Annotated[
+        str, FieldMetadata(alias="createdAt"), pydantic.Field(alias="createdAt", description="ISO 8601")
+    ]
+    """
+    ISO 8601
     """
 
     if IS_PYDANTIC_V2:

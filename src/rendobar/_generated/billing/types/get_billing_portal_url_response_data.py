@@ -9,7 +9,7 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class GetBillingPortalUrlResponseData(UniversalBaseModel):
     url: str = pydantic.Field()
     """
-    Pre-authenticated Polar customer portal URL
+    Pre-authenticated customer portal URL
     """
 
     if IS_PYDANTIC_V2:

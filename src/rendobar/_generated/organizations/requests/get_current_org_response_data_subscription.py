@@ -9,7 +9,7 @@ from ...core.serialization import FieldMetadata
 class GetCurrentOrgResponseDataSubscriptionParams(typing_extensions.TypedDict):
     plan_id: typing_extensions.Annotated[str, FieldMetadata(alias="planId")]
     """
-    Current plan ID (free|pro|studio)
+    Current plan ID (free|pro|studio|max)
     """
 
     status: str
@@ -19,7 +19,7 @@ class GetCurrentOrgResponseDataSubscriptionParams(typing_extensions.TypedDict):
 
     adapter_id: typing_extensions.Annotated[str, FieldMetadata(alias="adapterId")]
     """
-    Payment provider (polar|manual)
+    Payment provider (stripe|polar|manual)
     """
 
     current_period_start: typing_extensions.Annotated[typing.Optional[int], FieldMetadata(alias="currentPeriodStart")]
