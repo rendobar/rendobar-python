@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.2.0...rendobar-v0.3.0) (2026-11-29)
+
+
+### Features
+
+* regenerate from the published spec for the CPU core and GPU card limits ([#7](https://github.com/rendobar/rendobar-python/issues/7)) ([74715be](https://github.com/rendobar/rendobar-python/commit/74715bec41b65e56c23e15537606d0d6a52a4003))
+
 ## [0.2.0](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.1.0...rendobar-v0.2.0) (2026-11-29)
 
 
