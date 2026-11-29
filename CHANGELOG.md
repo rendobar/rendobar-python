@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.1.0...rendobar-v0.2.0) (2026-11-29)
+
+
+### Features
+
+* name the Max plan in PlanName ([#4](https://github.com/rendobar/rendobar-python/issues/4)) ([d45fe05](https://github.com/rendobar/rendobar-python/commit/d45fe050fafbeebc0c225aee15edb8ea1b9e5edc))
+
 ## [0.1.0](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.1.0...rendobar-v0.1.0) (2026-11-22)
 
 
