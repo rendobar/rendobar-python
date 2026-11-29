@@ -6,7 +6,7 @@ import typing_extensions
 class GetAccountCapabilitiesResponseDataPlanParams(typing_extensions.TypedDict):
     slug: str
     """
-    Plan slug: free, pro, studio
+    Plan slug: free, pro, studio, max
     """
 
     name: str

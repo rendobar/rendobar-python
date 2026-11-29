@@ -10,12 +10,17 @@ class ListPaymentMethodsResponseDataItemParams(typing_extensions.TypedDict):
     id: str
     type: str
     """
-    Payment method type (e.g., 'card')
+    Payment method type as the provider names it (e.g., 'card', 'link')
+    """
+
+    label: str
+    """
+    The method as a person reads it (e.g., 'Visa ending 4242', 'Link')
     """
 
     brand: typing.Optional[str]
     """
-    Card brand (e.g., 'visa', 'mastercard')
+    Card brand (e.g., 'visa', 'mastercard'). Null for a method that is not a card
     """
 
     last4: typing.Optional[str]
@@ -41,4 +46,9 @@ class ListPaymentMethodsResponseDataItemParams(typing_extensions.TypedDict):
     is_default: typing_extensions.Annotated[bool, FieldMetadata(alias="isDefault")]
     """
     Whether this is the default payment method
+    """
+
+    is_backup: typing_extensions.Annotated[bool, FieldMetadata(alias="isBackup")]
+    """
+    Whether this method is charged once when the default is refused for a renewal or an automatic recharge
     """

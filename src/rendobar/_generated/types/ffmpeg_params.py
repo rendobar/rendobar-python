@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .ffmpeg_params_compute import FfmpegParamsCompute
+from .ffmpeg_params_gpu import FfmpegParamsGpu
 
 
 class FfmpegParams(UniversalBaseModel):
@@ -24,7 +25,12 @@ class FfmpegParams(UniversalBaseModel):
 
     compute: typing.Optional[FfmpegParamsCompute] = pydantic.Field(default=None)
     """
-    Hardware target: auto (detect from command), cpu, or gpu (NVENC, Pro and Studio plans)
+    Hardware target: auto (detect from command), cpu, or gpu (NVENC, paid plans)
+    """
+
+    gpu: typing.Optional[FfmpegParamsGpu] = pydantic.Field(default=None)
+    """
+    GPU card to start on: l4, l40s, rtx-pro-6000. The job runs on this card when one is free, and on another card when none is. Which cards you can name depends on your plan (limits.gpuCards on GET /account). Omit it to run on the first card that is free, smallest first. A job is billed for the card it ran on
     """
 
     if IS_PYDANTIC_V2:

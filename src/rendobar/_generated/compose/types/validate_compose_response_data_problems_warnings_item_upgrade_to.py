@@ -2,4 +2,4 @@
 
 import typing
 
-ValidateComposeResponseDataProblemsWarningsItemUpgradeTo = typing.Union[typing.Literal["pro", "studio"], str]
+ValidateComposeResponseDataProblemsWarningsItemUpgradeTo = typing.Union[typing.Literal["pro", "studio", "max"], str]

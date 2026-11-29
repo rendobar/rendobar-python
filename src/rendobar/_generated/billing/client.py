@@ -5,20 +5,37 @@ import typing
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from .raw_client import AsyncRawBillingClient, RawBillingClient
+from .requests.set_auto_recharge_request import SetAutoRechargeRequestParams
+from .requests.update_billing_details_request_address import UpdateBillingDetailsRequestAddressParams
+from .types.create_card_setup_response import CreateCardSetupResponse
 from .types.create_credits_checkout_request_interval import CreateCreditsCheckoutRequestInterval
 from .types.create_credits_checkout_response import CreateCreditsCheckoutResponse
+from .types.create_plan_checkout_request_interval import CreatePlanCheckoutRequestInterval
 from .types.create_plan_checkout_request_plan import CreatePlanCheckoutRequestPlan
 from .types.create_plan_checkout_response import CreatePlanCheckoutResponse
 from .types.create_pro_checkout_response import CreateProCheckoutResponse
 from .types.delete_payment_method_response import DeletePaymentMethodResponse
+from .types.get_auto_recharge_response import GetAutoRechargeResponse
+from .types.get_billing_details_response import GetBillingDetailsResponse
+from .types.get_billing_document_response import GetBillingDocumentResponse
 from .types.get_billing_portal_url_response import GetBillingPortalUrlResponse
 from .types.get_billing_state_response import GetBillingStateResponse
+from .types.get_checkout_state_response import GetCheckoutStateResponse
 from .types.get_usage_by_client_response import GetUsageByClientResponse
 from .types.get_usage_response import GetUsageResponse
 from .types.list_invoices_response import ListInvoicesResponse
 from .types.list_payment_methods_response import ListPaymentMethodsResponse
+from .types.list_pending_payments_response import ListPendingPaymentsResponse
 from .types.list_transactions_response import ListTransactionsResponse
+from .types.purchase_credits_with_saved_method_response import PurchaseCreditsWithSavedMethodResponse
+from .types.set_auto_recharge_response import SetAutoRechargeResponse
+from .types.set_backup_payment_method_response import SetBackupPaymentMethodResponse
 from .types.set_default_payment_method_response import SetDefaultPaymentMethodResponse
+from .types.start_plan_with_saved_method_request_interval import StartPlanWithSavedMethodRequestInterval
+from .types.start_plan_with_saved_method_request_plan import StartPlanWithSavedMethodRequestPlan
+from .types.start_plan_with_saved_method_response import StartPlanWithSavedMethodResponse
+from .types.update_billing_details_response import UpdateBillingDetailsResponse
+from .types.update_subscription_request_reason import UpdateSubscriptionRequestReason
 from .types.update_subscription_response import UpdateSubscriptionResponse
 
 # this is used as the default value for optional parameters
@@ -64,6 +81,108 @@ class BillingClient:
         client.billing.get_billing_state()
         """
         _response = self._raw_client.get_billing_state(request_options=request_options)
+        return _response.data
+
+    def get_billing_details(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetBillingDetailsResponse:
+        """
+        The name, address and tax IDs this organization's invoices are made out to. Null when nothing is on record yet, which is the case until the first payment. Edit them on the page GET /billing/payment-methods/portal-url opens.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetBillingDetailsResponse
+            Billing details
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.billing.get_billing_details()
+        """
+        _response = self._raw_client.get_billing_details(request_options=request_options)
+        return _response.data
+
+    def update_billing_details(
+        self,
+        *,
+        name: str,
+        address: UpdateBillingDetailsRequestAddressParams,
+        tax_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UpdateBillingDetailsResponse:
+        """
+        Sets the name, address and tax ID new invoices are made out to. Invoices already issued keep the details they were issued with. The tax ID is of the kind the address's country uses and replaces any the organization had; an EU VAT number is then checked with the EU's register, which GET /billing/details reports.
+
+        Parameters
+        ----------
+        name : str
+            The person or company invoices are made out to
+
+        address : UpdateBillingDetailsRequestAddressParams
+
+        tax_id : typing.Optional[str]
+            The business tax number, such as a VAT number, of the kind the address's country uses. Null removes it
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpdateBillingDetailsResponse
+            The details now on record
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.billing.update_billing_details(
+            name="name",
+            address={"line1": "line1", "city": "city", "country": "AD"},
+        )
+        """
+        _response = self._raw_client.update_billing_details(
+            name=name, address=address, tax_id=tax_id, request_options=request_options
+        )
+        return _response.data
+
+    def list_pending_payments(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ListPendingPaymentsResponse:
+        """
+        Payments that have not become credit: a bank debit still confirming, and one the bank returned in the last 7 days. None of them is in the balance. A confirmed payment leaves this list and appears in GET /billing/transactions.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ListPendingPaymentsResponse
+            Pending and returned payments, newest first
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.billing.list_pending_payments()
+        """
+        _response = self._raw_client.list_pending_payments(request_options=request_options)
         return _response.data
 
     def get_usage_by_client(
@@ -214,7 +333,7 @@ class BillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateCreditsCheckoutResponse:
         """
-        Creates a Polar checkout session for credit purchase. Minimum $10. Pass interval "month" to start a recurring monthly top-up instead of a one-time purchase.
+        Creates a checkout session for a credit purchase. Minimum $10. Pass interval "month" to start a recurring monthly top-up instead of a one-time purchase.
 
         Parameters
         ----------
@@ -248,15 +367,148 @@ class BillingClient:
         )
         return _response.data
 
+    def start_plan_with_saved_method(
+        self,
+        *,
+        plan: StartPlanWithSavedMethodRequestPlan,
+        attempt_id: str,
+        interval: typing.Optional[StartPlanWithSavedMethodRequestInterval] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> StartPlanWithSavedMethodResponse:
+        """
+        Starts a first paid plan for an organization with no plan subscription, charged to its saved payment method with no checkout page. active: the plan is on and paid. pending: the plan is on and the payment confirms later, such as a bank debit. needs_checkout: nothing was started or charged. Create a plan checkout instead.
+
+        Parameters
+        ----------
+        plan : StartPlanWithSavedMethodRequestPlan
+
+        attempt_id : str
+            A value unique to this attempt. Repeating a request with the same value starts one plan.
+
+        interval : typing.Optional[StartPlanWithSavedMethodRequestInterval]
+            Billing period. Default "month".
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        StartPlanWithSavedMethodResponse
+            What became of the plan
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.billing.start_plan_with_saved_method(
+            plan="pro",
+            attempt_id="attemptId",
+        )
+        """
+        _response = self._raw_client.start_plan_with_saved_method(
+            plan=plan, attempt_id=attempt_id, interval=interval, request_options=request_options
+        )
+        return _response.data
+
+    def purchase_credits_with_saved_method(
+        self,
+        *,
+        amount: float,
+        attempt_id: str,
+        payment_method_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> PurchaseCreditsWithSavedMethodResponse:
+        """
+        Charges the organization's saved payment method for a one-time credit purchase, with no checkout page. paid: the credits are in the balance. pending: the method confirms later, such as a bank debit, and the credits are added then. needs_checkout: nothing was charged, because no method is saved or the charge needs the customer's approval. Create a checkout instead.
+
+        Parameters
+        ----------
+        amount : float
+            Amount in dollars, from $10 to $10000
+
+        attempt_id : str
+            A value unique to this attempt. Repeating a request with the same value charges once.
+
+        payment_method_id : typing.Optional[str]
+            Which saved method to charge, one of GET /billing/state chargeableMethods. Omitted: the default. A method that is not this organization's is not charged (needs_checkout).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PurchaseCreditsWithSavedMethodResponse
+            What became of the purchase
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.billing.purchase_credits_with_saved_method(
+            amount=1.1,
+            attempt_id="attemptId",
+        )
+        """
+        _response = self._raw_client.purchase_credits_with_saved_method(
+            amount=amount, attempt_id=attempt_id, payment_method_id=payment_method_id, request_options=request_options
+        )
+        return _response.data
+
+    def get_checkout_state(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetCheckoutStateResponse:
+        """
+        Where a checkout this organization opened stands. "paid" means the payment went through. "pending" means the customer authorized a payment that confirms later, such as a bank debit: credits are added when it clears. "open" means the customer has not finished it.
+
+        Parameters
+        ----------
+        id : str
+            The checkoutId returned when the checkout was created
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetCheckoutStateResponse
+            The checkout's state
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.billing.get_checkout_state(
+            id="id",
+        )
+        """
+        _response = self._raw_client.get_checkout_state(id, request_options=request_options)
+        return _response.data
+
     def create_plan_checkout(
-        self, *, plan: CreatePlanCheckoutRequestPlan, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        plan: CreatePlanCheckoutRequestPlan,
+        interval: typing.Optional[CreatePlanCheckoutRequestInterval] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> CreatePlanCheckoutResponse:
         """
-        Starts a paid plan (Pro $9/mo, Studio $29/mo). An org with no plan subscription gets a checkout session. One already on another paid plan has that subscription moved to the new plan, billed or credited pro rata, and no second subscription is opened.
+        Starts a paid plan (Pro $9/mo, Studio $39/mo, Max $99/mo). An org with no plan subscription gets a checkout session. One already on another paid plan has that subscription moved to the new plan, billed or credited pro rata, and no second subscription is opened.
 
         Parameters
         ----------
         plan : CreatePlanCheckoutRequestPlan
+
+        interval : typing.Optional[CreatePlanCheckoutRequestInterval]
+            Billing period of a new subscription. "year" is billed once for 10 months. Default "month". For an org already on a paid plan it is the period after the change: omit it to keep the current one, or move between monthly and yearly.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -277,14 +529,14 @@ class BillingClient:
             plan="pro",
         )
         """
-        _response = self._raw_client.create_plan_checkout(plan=plan, request_options=request_options)
+        _response = self._raw_client.create_plan_checkout(plan=plan, interval=interval, request_options=request_options)
         return _response.data
 
     def create_pro_checkout(
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> CreateProCheckoutResponse:
         """
-        Deprecated: use POST /billing/checkout/plan with { "plan": "pro" }. Creates a Polar checkout session for Pro subscription ($9/mo).
+        Deprecated: use POST /billing/checkout/plan with { "plan": "pro" }. Creates a checkout session for the Pro subscription ($9/mo).
 
         Parameters
         ----------
@@ -308,8 +560,97 @@ class BillingClient:
         _response = self._raw_client.create_pro_checkout(request_options=request_options)
         return _response.data
 
+    def get_auto_recharge(self, *, request_options: typing.Optional[RequestOptions] = None) -> GetAutoRechargeResponse:
+        """
+        Whether the org's saved payment method is charged when its balance runs low, on what terms, and how much was charged this month.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetAutoRechargeResponse
+            Automatic recharge settings
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.billing.get_auto_recharge()
+        """
+        _response = self._raw_client.get_auto_recharge(request_options=request_options)
+        return _response.data
+
+    def set_auto_recharge(
+        self, *, request: SetAutoRechargeRequestParams, request_options: typing.Optional[RequestOptions] = None
+    ) -> SetAutoRechargeResponse:
+        """
+        Turning it on needs a saved payment method, an amount of at least $25, a monthly limit no smaller than the amount, and consent: true. Each recharge is charged to the saved card with no further confirmation.
+
+        Parameters
+        ----------
+        request : SetAutoRechargeRequestParams
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetAutoRechargeResponse
+            The settings now in force
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.billing.set_auto_recharge(
+            request={"enabled": True},
+        )
+        """
+        _response = self._raw_client.set_auto_recharge(request=request, request_options=request_options)
+        return _response.data
+
+    def create_card_setup(self, *, request_options: typing.Optional[RequestOptions] = None) -> CreateCardSetupResponse:
+        """
+        Returns a hosted page that saves a payment method and charges nothing.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateCardSetupResponse
+            The page to open
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.billing.create_card_setup()
+        """
+        _response = self._raw_client.create_card_setup(request_options=request_options)
+        return _response.data
+
     def update_subscription(
-        self, *, cancel_at_period_end: bool, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        cancel_at_period_end: bool,
+        reason: typing.Optional[UpdateSubscriptionRequestReason] = OMIT,
+        comment: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateSubscriptionResponse:
         """
         Cancel or reactivate a paid plan subscription. cancelAtPeriodEnd=true cancels at period end; false reactivates.
@@ -318,6 +659,12 @@ class BillingClient:
         ----------
         cancel_at_period_end : bool
             true cancels the subscription at period end; false reactivates it
+
+        reason : typing.Optional[UpdateSubscriptionRequestReason]
+            Why the plan is being cancelled. Read only with cancelAtPeriodEnd true
+
+        comment : typing.Optional[str]
+            The customer's own words on why. Read only with cancelAtPeriodEnd true
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -339,8 +686,33 @@ class BillingClient:
         )
         """
         _response = self._raw_client.update_subscription(
-            cancel_at_period_end=cancel_at_period_end, request_options=request_options
+            cancel_at_period_end=cancel_at_period_end, reason=reason, comment=comment, request_options=request_options
         )
+        return _response.data
+
+    def cancel_scheduled_plan_change(self, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+        """
+        Drops a move to a cheaper plan, or to monthly billing, that waits for the end of the paid period. The plan then renews as it is.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.billing.cancel_scheduled_plan_change()
+        """
+        _response = self._raw_client.cancel_scheduled_plan_change(request_options=request_options)
         return _response.data
 
     def list_invoices(
@@ -351,7 +723,7 @@ class BillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ListInvoicesResponse:
         """
-        Returns Polar order history (subscriptions + one-time purchases) for the current organization.
+        Returns the invoices and orders (subscriptions and one-time purchases) of the current organization, newest first.
 
         Parameters
         ----------
@@ -444,11 +816,44 @@ class BillingClient:
         _response = self._raw_client.get_receipt_pdf(id, request_options=request_options)
         return _response.data
 
+    def get_billing_document(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetBillingDocumentResponse:
+        """
+        Returns one invoice or receipt of the current organization: seller, buyer, lines, tax, totals and how it was paid. Every figure is the payment provider's. A purchase made before the move to the current provider has no document here; its PDF routes still work.
+
+        Parameters
+        ----------
+        id : str
+            Invoice or receipt ID, as GET /billing/history lists it
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetBillingDocumentResponse
+            The document
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.billing.get_billing_document(
+            id="id",
+        )
+        """
+        _response = self._raw_client.get_billing_document(id, request_options=request_options)
+        return _response.data
+
     def list_payment_methods(
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> ListPaymentMethodsResponse:
         """
-        Returns saved payment methods for the current organization from Polar.
+        Returns the payment methods saved for the current organization.
 
         Parameters
         ----------
@@ -476,7 +881,7 @@ class BillingClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> GetBillingPortalUrlResponse:
         """
-        Returns a pre-authenticated Polar customer portal URL for managing payment methods and subscriptions.
+        Returns a pre-authenticated link to the payment provider's hosted page for managing payment methods, invoices and the subscription.
 
         Parameters
         ----------
@@ -504,7 +909,7 @@ class BillingClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> DeletePaymentMethodResponse:
         """
-        Remove a saved payment method from the current organization's Polar account.
+        Remove a saved payment method from the current organization.
 
         Parameters
         ----------
@@ -537,7 +942,7 @@ class BillingClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> SetDefaultPaymentMethodResponse:
         """
-        Marks a saved payment method as the customer's default. Polar charges it for renewals.
+        Marks a saved payment method as the default. Renewals and automatic recharges charge it. A plan whose renewal went unpaid is charged to it at once, and `overdue` says how that went.
 
         Parameters
         ----------
@@ -564,6 +969,39 @@ class BillingClient:
         )
         """
         _response = self._raw_client.set_default_payment_method(id, request_options=request_options)
+        return _response.data
+
+    def set_backup_payment_method(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> SetBackupPaymentMethodResponse:
+        """
+        Marks a saved payment method as the backup. When the default is refused for a renewal or an automatic recharge, the backup is charged once. One backup at a time.
+
+        Parameters
+        ----------
+        id : str
+            Payment method ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetBackupPaymentMethodResponse
+            Backup updated
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.billing.set_backup_payment_method(
+            id="id",
+        )
+        """
+        _response = self._raw_client.set_backup_payment_method(id, request_options=request_options)
         return _response.data
 
 
@@ -616,6 +1054,132 @@ class AsyncBillingClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.get_billing_state(request_options=request_options)
+        return _response.data
+
+    async def get_billing_details(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetBillingDetailsResponse:
+        """
+        The name, address and tax IDs this organization's invoices are made out to. Null when nothing is on record yet, which is the case until the first payment. Edit them on the page GET /billing/payment-methods/portal-url opens.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetBillingDetailsResponse
+            Billing details
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.billing.get_billing_details()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_billing_details(request_options=request_options)
+        return _response.data
+
+    async def update_billing_details(
+        self,
+        *,
+        name: str,
+        address: UpdateBillingDetailsRequestAddressParams,
+        tax_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> UpdateBillingDetailsResponse:
+        """
+        Sets the name, address and tax ID new invoices are made out to. Invoices already issued keep the details they were issued with. The tax ID is of the kind the address's country uses and replaces any the organization had; an EU VAT number is then checked with the EU's register, which GET /billing/details reports.
+
+        Parameters
+        ----------
+        name : str
+            The person or company invoices are made out to
+
+        address : UpdateBillingDetailsRequestAddressParams
+
+        tax_id : typing.Optional[str]
+            The business tax number, such as a VAT number, of the kind the address's country uses. Null removes it
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        UpdateBillingDetailsResponse
+            The details now on record
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.billing.update_billing_details(
+                name="name",
+                address={"line1": "line1", "city": "city", "country": "AD"},
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_billing_details(
+            name=name, address=address, tax_id=tax_id, request_options=request_options
+        )
+        return _response.data
+
+    async def list_pending_payments(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> ListPendingPaymentsResponse:
+        """
+        Payments that have not become credit: a bank debit still confirming, and one the bank returned in the last 7 days. None of them is in the balance. A confirmed payment leaves this list and appears in GET /billing/transactions.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ListPendingPaymentsResponse
+            Pending and returned payments, newest first
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.billing.list_pending_payments()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_pending_payments(request_options=request_options)
         return _response.data
 
     async def get_usage_by_client(
@@ -798,7 +1362,7 @@ class AsyncBillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateCreditsCheckoutResponse:
         """
-        Creates a Polar checkout session for credit purchase. Minimum $10. Pass interval "month" to start a recurring monthly top-up instead of a one-time purchase.
+        Creates a checkout session for a credit purchase. Minimum $10. Pass interval "month" to start a recurring monthly top-up instead of a one-time purchase.
 
         Parameters
         ----------
@@ -840,15 +1404,172 @@ class AsyncBillingClient:
         )
         return _response.data
 
+    async def start_plan_with_saved_method(
+        self,
+        *,
+        plan: StartPlanWithSavedMethodRequestPlan,
+        attempt_id: str,
+        interval: typing.Optional[StartPlanWithSavedMethodRequestInterval] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> StartPlanWithSavedMethodResponse:
+        """
+        Starts a first paid plan for an organization with no plan subscription, charged to its saved payment method with no checkout page. active: the plan is on and paid. pending: the plan is on and the payment confirms later, such as a bank debit. needs_checkout: nothing was started or charged. Create a plan checkout instead.
+
+        Parameters
+        ----------
+        plan : StartPlanWithSavedMethodRequestPlan
+
+        attempt_id : str
+            A value unique to this attempt. Repeating a request with the same value starts one plan.
+
+        interval : typing.Optional[StartPlanWithSavedMethodRequestInterval]
+            Billing period. Default "month".
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        StartPlanWithSavedMethodResponse
+            What became of the plan
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.billing.start_plan_with_saved_method(
+                plan="pro",
+                attempt_id="attemptId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.start_plan_with_saved_method(
+            plan=plan, attempt_id=attempt_id, interval=interval, request_options=request_options
+        )
+        return _response.data
+
+    async def purchase_credits_with_saved_method(
+        self,
+        *,
+        amount: float,
+        attempt_id: str,
+        payment_method_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> PurchaseCreditsWithSavedMethodResponse:
+        """
+        Charges the organization's saved payment method for a one-time credit purchase, with no checkout page. paid: the credits are in the balance. pending: the method confirms later, such as a bank debit, and the credits are added then. needs_checkout: nothing was charged, because no method is saved or the charge needs the customer's approval. Create a checkout instead.
+
+        Parameters
+        ----------
+        amount : float
+            Amount in dollars, from $10 to $10000
+
+        attempt_id : str
+            A value unique to this attempt. Repeating a request with the same value charges once.
+
+        payment_method_id : typing.Optional[str]
+            Which saved method to charge, one of GET /billing/state chargeableMethods. Omitted: the default. A method that is not this organization's is not charged (needs_checkout).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PurchaseCreditsWithSavedMethodResponse
+            What became of the purchase
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.billing.purchase_credits_with_saved_method(
+                amount=1.1,
+                attempt_id="attemptId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.purchase_credits_with_saved_method(
+            amount=amount, attempt_id=attempt_id, payment_method_id=payment_method_id, request_options=request_options
+        )
+        return _response.data
+
+    async def get_checkout_state(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetCheckoutStateResponse:
+        """
+        Where a checkout this organization opened stands. "paid" means the payment went through. "pending" means the customer authorized a payment that confirms later, such as a bank debit: credits are added when it clears. "open" means the customer has not finished it.
+
+        Parameters
+        ----------
+        id : str
+            The checkoutId returned when the checkout was created
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetCheckoutStateResponse
+            The checkout's state
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.billing.get_checkout_state(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_checkout_state(id, request_options=request_options)
+        return _response.data
+
     async def create_plan_checkout(
-        self, *, plan: CreatePlanCheckoutRequestPlan, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        plan: CreatePlanCheckoutRequestPlan,
+        interval: typing.Optional[CreatePlanCheckoutRequestInterval] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> CreatePlanCheckoutResponse:
         """
-        Starts a paid plan (Pro $9/mo, Studio $29/mo). An org with no plan subscription gets a checkout session. One already on another paid plan has that subscription moved to the new plan, billed or credited pro rata, and no second subscription is opened.
+        Starts a paid plan (Pro $9/mo, Studio $39/mo, Max $99/mo). An org with no plan subscription gets a checkout session. One already on another paid plan has that subscription moved to the new plan, billed or credited pro rata, and no second subscription is opened.
 
         Parameters
         ----------
         plan : CreatePlanCheckoutRequestPlan
+
+        interval : typing.Optional[CreatePlanCheckoutRequestInterval]
+            Billing period of a new subscription. "year" is billed once for 10 months. Default "month". For an org already on a paid plan it is the period after the change: omit it to keep the current one, or move between monthly and yearly.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -877,14 +1598,16 @@ class AsyncBillingClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.create_plan_checkout(plan=plan, request_options=request_options)
+        _response = await self._raw_client.create_plan_checkout(
+            plan=plan, interval=interval, request_options=request_options
+        )
         return _response.data
 
     async def create_pro_checkout(
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> CreateProCheckoutResponse:
         """
-        Deprecated: use POST /billing/checkout/plan with { "plan": "pro" }. Creates a Polar checkout session for Pro subscription ($9/mo).
+        Deprecated: use POST /billing/checkout/plan with { "plan": "pro" }. Creates a checkout session for the Pro subscription ($9/mo).
 
         Parameters
         ----------
@@ -916,8 +1639,125 @@ class AsyncBillingClient:
         _response = await self._raw_client.create_pro_checkout(request_options=request_options)
         return _response.data
 
+    async def get_auto_recharge(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetAutoRechargeResponse:
+        """
+        Whether the org's saved payment method is charged when its balance runs low, on what terms, and how much was charged this month.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetAutoRechargeResponse
+            Automatic recharge settings
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.billing.get_auto_recharge()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_auto_recharge(request_options=request_options)
+        return _response.data
+
+    async def set_auto_recharge(
+        self, *, request: SetAutoRechargeRequestParams, request_options: typing.Optional[RequestOptions] = None
+    ) -> SetAutoRechargeResponse:
+        """
+        Turning it on needs a saved payment method, an amount of at least $25, a monthly limit no smaller than the amount, and consent: true. Each recharge is charged to the saved card with no further confirmation.
+
+        Parameters
+        ----------
+        request : SetAutoRechargeRequestParams
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetAutoRechargeResponse
+            The settings now in force
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.billing.set_auto_recharge(
+                request={"enabled": True},
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.set_auto_recharge(request=request, request_options=request_options)
+        return _response.data
+
+    async def create_card_setup(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> CreateCardSetupResponse:
+        """
+        Returns a hosted page that saves a payment method and charges nothing.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateCardSetupResponse
+            The page to open
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.billing.create_card_setup()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_card_setup(request_options=request_options)
+        return _response.data
+
     async def update_subscription(
-        self, *, cancel_at_period_end: bool, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        cancel_at_period_end: bool,
+        reason: typing.Optional[UpdateSubscriptionRequestReason] = OMIT,
+        comment: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateSubscriptionResponse:
         """
         Cancel or reactivate a paid plan subscription. cancelAtPeriodEnd=true cancels at period end; false reactivates.
@@ -926,6 +1766,12 @@ class AsyncBillingClient:
         ----------
         cancel_at_period_end : bool
             true cancels the subscription at period end; false reactivates it
+
+        reason : typing.Optional[UpdateSubscriptionRequestReason]
+            Why the plan is being cancelled. Read only with cancelAtPeriodEnd true
+
+        comment : typing.Optional[str]
+            The customer's own words on why. Read only with cancelAtPeriodEnd true
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -955,8 +1801,41 @@ class AsyncBillingClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.update_subscription(
-            cancel_at_period_end=cancel_at_period_end, request_options=request_options
+            cancel_at_period_end=cancel_at_period_end, reason=reason, comment=comment, request_options=request_options
         )
+        return _response.data
+
+    async def cancel_scheduled_plan_change(self, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+        """
+        Drops a move to a cheaper plan, or to monthly billing, that waits for the end of the paid period. The plan then renews as it is.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.billing.cancel_scheduled_plan_change()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.cancel_scheduled_plan_change(request_options=request_options)
         return _response.data
 
     async def list_invoices(
@@ -967,7 +1846,7 @@ class AsyncBillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ListInvoicesResponse:
         """
-        Returns Polar order history (subscriptions + one-time purchases) for the current organization.
+        Returns the invoices and orders (subscriptions and one-time purchases) of the current organization, newest first.
 
         Parameters
         ----------
@@ -1084,11 +1963,52 @@ class AsyncBillingClient:
         _response = await self._raw_client.get_receipt_pdf(id, request_options=request_options)
         return _response.data
 
+    async def get_billing_document(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetBillingDocumentResponse:
+        """
+        Returns one invoice or receipt of the current organization: seller, buyer, lines, tax, totals and how it was paid. Every figure is the payment provider's. A purchase made before the move to the current provider has no document here; its PDF routes still work.
+
+        Parameters
+        ----------
+        id : str
+            Invoice or receipt ID, as GET /billing/history lists it
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetBillingDocumentResponse
+            The document
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.billing.get_billing_document(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_billing_document(id, request_options=request_options)
+        return _response.data
+
     async def list_payment_methods(
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> ListPaymentMethodsResponse:
         """
-        Returns saved payment methods for the current organization from Polar.
+        Returns the payment methods saved for the current organization.
 
         Parameters
         ----------
@@ -1124,7 +2044,7 @@ class AsyncBillingClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> GetBillingPortalUrlResponse:
         """
-        Returns a pre-authenticated Polar customer portal URL for managing payment methods and subscriptions.
+        Returns a pre-authenticated link to the payment provider's hosted page for managing payment methods, invoices and the subscription.
 
         Parameters
         ----------
@@ -1160,7 +2080,7 @@ class AsyncBillingClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> DeletePaymentMethodResponse:
         """
-        Remove a saved payment method from the current organization's Polar account.
+        Remove a saved payment method from the current organization.
 
         Parameters
         ----------
@@ -1201,7 +2121,7 @@ class AsyncBillingClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> SetDefaultPaymentMethodResponse:
         """
-        Marks a saved payment method as the customer's default. Polar charges it for renewals.
+        Marks a saved payment method as the default. Renewals and automatic recharges charge it. A plan whose renewal went unpaid is charged to it at once, and `overdue` says how that went.
 
         Parameters
         ----------
@@ -1236,4 +2156,45 @@ class AsyncBillingClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.set_default_payment_method(id, request_options=request_options)
+        return _response.data
+
+    async def set_backup_payment_method(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> SetBackupPaymentMethodResponse:
+        """
+        Marks a saved payment method as the backup. When the default is refused for a renewal or an automatic recharge, the backup is charged once. One backup at a time.
+
+        Parameters
+        ----------
+        id : str
+            Payment method ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetBackupPaymentMethodResponse
+            Backup updated
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.billing.set_backup_payment_method(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.set_backup_payment_method(id, request_options=request_options)
         return _response.data

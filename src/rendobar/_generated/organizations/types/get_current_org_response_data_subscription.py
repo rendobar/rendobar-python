@@ -12,10 +12,10 @@ class GetCurrentOrgResponseDataSubscription(UniversalBaseModel):
     plan_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="planId"),
-        pydantic.Field(alias="planId", description="Current plan ID (free|pro|studio)"),
+        pydantic.Field(alias="planId", description="Current plan ID (free|pro|studio|max)"),
     ]
     """
-    Current plan ID (free|pro|studio)
+    Current plan ID (free|pro|studio|max)
     """
 
     status: str = pydantic.Field()
@@ -26,10 +26,10 @@ class GetCurrentOrgResponseDataSubscription(UniversalBaseModel):
     adapter_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="adapterId"),
-        pydantic.Field(alias="adapterId", description="Payment provider (polar|manual)"),
+        pydantic.Field(alias="adapterId", description="Payment provider (stripe|polar|manual)"),
     ]
     """
-    Payment provider (polar|manual)
+    Payment provider (stripe|polar|manual)
     """
 
     current_period_start: typing_extensions.Annotated[

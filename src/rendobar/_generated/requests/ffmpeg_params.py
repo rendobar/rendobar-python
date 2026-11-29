@@ -2,6 +2,7 @@
 
 import typing_extensions
 from ..types.ffmpeg_params_compute import FfmpegParamsCompute
+from ..types.ffmpeg_params_gpu import FfmpegParamsGpu
 
 
 class FfmpegParamsParams(typing_extensions.TypedDict):
@@ -21,5 +22,10 @@ class FfmpegParamsParams(typing_extensions.TypedDict):
 
     compute: typing_extensions.NotRequired[FfmpegParamsCompute]
     """
-    Hardware target: auto (detect from command), cpu, or gpu (NVENC, Pro and Studio plans)
+    Hardware target: auto (detect from command), cpu, or gpu (NVENC, paid plans)
+    """
+
+    gpu: typing_extensions.NotRequired[FfmpegParamsGpu]
+    """
+    GPU card to start on: l4, l40s, rtx-pro-6000. The job runs on this card when one is free, and on another card when none is. Which cards you can name depends on your plan (limits.gpuCards on GET /account). Omit it to run on the first card that is free, smallest first. A job is billed for the card it ran on
     """

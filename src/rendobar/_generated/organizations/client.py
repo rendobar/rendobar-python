@@ -266,6 +266,7 @@ class OrganizationsClient:
         default_region: typing.Optional[UpdateOrgSettingsRequestDefaultRegion] = OMIT,
         region_pinned: typing.Optional[bool] = OMIT,
         product_analytics_enabled: typing.Optional[bool] = OMIT,
+        renewal_receipts_enabled: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateOrgSettingsResponse:
         """
@@ -280,6 +281,8 @@ class OrganizationsClient:
         region_pinned : typing.Optional[bool]
 
         product_analytics_enabled : typing.Optional[bool]
+
+        renewal_receipts_enabled : typing.Optional[bool]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -303,6 +306,7 @@ class OrganizationsClient:
             default_region=default_region,
             region_pinned=region_pinned,
             product_analytics_enabled=product_analytics_enabled,
+            renewal_receipts_enabled=renewal_receipts_enabled,
             request_options=request_options,
         )
         return _response.data
@@ -938,6 +942,7 @@ class AsyncOrganizationsClient:
         default_region: typing.Optional[UpdateOrgSettingsRequestDefaultRegion] = OMIT,
         region_pinned: typing.Optional[bool] = OMIT,
         product_analytics_enabled: typing.Optional[bool] = OMIT,
+        renewal_receipts_enabled: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateOrgSettingsResponse:
         """
@@ -952,6 +957,8 @@ class AsyncOrganizationsClient:
         region_pinned : typing.Optional[bool]
 
         product_analytics_enabled : typing.Optional[bool]
+
+        renewal_receipts_enabled : typing.Optional[bool]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -983,6 +990,7 @@ class AsyncOrganizationsClient:
             default_region=default_region,
             region_pinned=region_pinned,
             product_analytics_enabled=product_analytics_enabled,
+            renewal_receipts_enabled=renewal_receipts_enabled,
             request_options=request_options,
         )
         return _response.data
