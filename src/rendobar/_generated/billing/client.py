@@ -5,6 +5,9 @@ import typing
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from .raw_client import AsyncRawBillingClient, RawBillingClient
+from .requests.purchase_credits_with_saved_method_request_auto_recharge import (
+    PurchaseCreditsWithSavedMethodRequestAutoRechargeParams,
+)
 from .requests.set_auto_recharge_request import SetAutoRechargeRequestParams
 from .requests.update_billing_details_request_address import UpdateBillingDetailsRequestAddressParams
 from .types.create_card_setup_response import CreateCardSetupResponse
@@ -419,6 +422,7 @@ class BillingClient:
         amount: float,
         attempt_id: str,
         payment_method_id: typing.Optional[str] = OMIT,
+        auto_recharge: typing.Optional[PurchaseCreditsWithSavedMethodRequestAutoRechargeParams] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> PurchaseCreditsWithSavedMethodResponse:
         """
@@ -434,6 +438,9 @@ class BillingClient:
 
         payment_method_id : typing.Optional[str]
             Which saved method to charge, one of GET /billing/state chargeableMethods. Omitted: the default. A method that is not this organization's is not charged (needs_checkout).
+
+        auto_recharge : typing.Optional[PurchaseCreditsWithSavedMethodRequestAutoRechargeParams]
+            Turn on automatic recharge with these terms once this purchase is paid: at once for a card, when it clears for a bank debit. The method charged becomes the default, which recharges charge. Omitted: automatic recharge is left as it is.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -456,7 +463,11 @@ class BillingClient:
         )
         """
         _response = self._raw_client.purchase_credits_with_saved_method(
-            amount=amount, attempt_id=attempt_id, payment_method_id=payment_method_id, request_options=request_options
+            amount=amount,
+            attempt_id=attempt_id,
+            payment_method_id=payment_method_id,
+            auto_recharge=auto_recharge,
+            request_options=request_options,
         )
         return _response.data
 
@@ -1464,6 +1475,7 @@ class AsyncBillingClient:
         amount: float,
         attempt_id: str,
         payment_method_id: typing.Optional[str] = OMIT,
+        auto_recharge: typing.Optional[PurchaseCreditsWithSavedMethodRequestAutoRechargeParams] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> PurchaseCreditsWithSavedMethodResponse:
         """
@@ -1479,6 +1491,9 @@ class AsyncBillingClient:
 
         payment_method_id : typing.Optional[str]
             Which saved method to charge, one of GET /billing/state chargeableMethods. Omitted: the default. A method that is not this organization's is not charged (needs_checkout).
+
+        auto_recharge : typing.Optional[PurchaseCreditsWithSavedMethodRequestAutoRechargeParams]
+            Turn on automatic recharge with these terms once this purchase is paid: at once for a card, when it clears for a bank debit. The method charged becomes the default, which recharges charge. Omitted: automatic recharge is left as it is.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1509,7 +1524,11 @@ class AsyncBillingClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.purchase_credits_with_saved_method(
-            amount=amount, attempt_id=attempt_id, payment_method_id=payment_method_id, request_options=request_options
+            amount=amount,
+            attempt_id=attempt_id,
+            payment_method_id=payment_method_id,
+            auto_recharge=auto_recharge,
+            request_options=request_options,
         )
         return _response.data
 
