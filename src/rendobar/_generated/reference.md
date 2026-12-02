@@ -2476,6 +2476,14 @@ client.billing.purchase_credits_with_saved_method(
 <dl>
 <dd>
 
+**auto_recharge:** `typing.Optional[PurchaseCreditsWithSavedMethodRequestAutoRecharge]` — Turn on automatic recharge with these terms once this purchase is paid: at once for a card, when it clears for a bank debit. The method charged becomes the default, which recharges charge. Omitted: automatic recharge is left as it is.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
