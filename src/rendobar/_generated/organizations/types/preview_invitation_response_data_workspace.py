@@ -8,6 +8,10 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 class PreviewInvitationResponseDataWorkspace(UniversalBaseModel):
     name: str
+    logo: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The workspace logo as an inlined image data URL, or null when it has none
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

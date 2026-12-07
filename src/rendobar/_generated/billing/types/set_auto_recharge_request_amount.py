@@ -9,7 +9,6 @@ from ...core.serialization import FieldMetadata
 
 
 class SetAutoRechargeRequestAmount(UniversalBaseModel):
-    enabled: bool
     threshold: float
     amount: float
     monthly_limit: typing_extensions.Annotated[
@@ -20,6 +19,7 @@ class SetAutoRechargeRequestAmount(UniversalBaseModel):
     The account owner agreed to the charges described by these three amounts
     """
 
+    enabled: bool
     payment_method_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="paymentMethodId"),

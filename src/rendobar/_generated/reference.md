@@ -1440,6 +1440,143 @@ client.models.list_models(
 </dl>
 </details>
 
+## Status
+<details><summary><code>client.status.<a href="src/rendobar/status/client.py">get_service_status</a>() -> GetServiceStatusResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Current status of the Rendobar API, webhooks, realtime updates and each media API. Public, no credential required. Updated at most once a minute. The same information is on https://status.rendobar.com.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.status.get_service_status()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.status.<a href="src/rendobar/status/client.py">get_component_status</a>(...) -> GetComponentStatusResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Status of one component. Answers 200 when it is operational and 503 when it is degraded or down, so an uptime monitor can watch it directly.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.status.get_component_status(
+    component="ffmpeg",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**component:** `str` — One of: api, webhooks, realtime, ffmpeg, compose, captions, image
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Compose
 <details><summary><code>client.compose.<a href="src/rendobar/compose/client.py">validate_compose</a>(...) -> ValidateComposeResponse</code></summary>
 <dl>
@@ -2469,6 +2606,14 @@ client.billing.purchase_credits_with_saved_method(
 <dd>
 
 **payment_method_id:** `typing.Optional[str]` — Which saved method to charge, one of GET /billing/state chargeableMethods. Omitted: the default. A method that is not this organization's is not charged (needs_checkout).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**auto_recharge:** `typing.Optional[PurchaseCreditsWithSavedMethodRequestAutoRecharge]` — Turn on automatic recharge with these terms once this purchase is paid: at once for a card, when it clears for a bank debit. The method charged becomes the default, which recharges charge. Omitted: automatic recharge is left as it is.
     
 </dd>
 </dl>
@@ -3989,6 +4134,79 @@ client.organizations.create_org(
 </dl>
 </details>
 
+<details><summary><code>client.organizations.<a href="src/rendobar/organizations/client.py">get_org_logo</a>(...) -> typing.Iterator[bytes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the logo of a workspace the caller is a member of, as an image. Use the logoUrl from GET /orgs, which changes when the logo does.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.organizations.get_org_logo(
+    id="id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — Workspace ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.organizations.<a href="src/rendobar/organizations/client.py">get_current_org</a>() -> GetCurrentOrgResponse</code></summary>
 <dl>
 <dd>
@@ -4127,7 +4345,7 @@ client.organizations.delete_org()
 <dl>
 <dd>
 
-Update the name and/or slug of the authenticated organization. Requires the settings:manage permission (Owner or Admin).
+Update the name, slug and/or logo of the authenticated organization. The logo is a base64 image data URL, or null to remove it. Requires the settings:manage permission (Owner or Admin).
 </dd>
 </dl>
 </dd>
@@ -4175,6 +4393,14 @@ client.organizations.update_org()
 <dd>
 
 **slug:** `typing.Optional[str]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**logo:** `typing.Optional[str]` 
     
 </dd>
 </dl>

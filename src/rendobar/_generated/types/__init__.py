@@ -249,6 +249,16 @@ if typing.TYPE_CHECKING:
     from .output_file import OutputFile
     from .output_file_meta import OutputFileMeta
     from .output_file_type import OutputFileType
+    from .service_component import ServiceComponent
+    from .service_component_status import ServiceComponentStatus
+    from .service_status_changed_data import ServiceStatusChangedData
+    from .service_status_changed_data_previous import ServiceStatusChangedDataPrevious
+    from .service_status_changed_data_previous_zero import ServiceStatusChangedDataPreviousZero
+    from .service_status_changed_data_status import ServiceStatusChangedDataStatus
+    from .service_status_changed_data_status_zero import ServiceStatusChangedDataStatusZero
+    from .service_status_changed_webhook_event import ServiceStatusChangedWebhookEvent
+    from .service_status_changed_webhook_event_version import ServiceStatusChangedWebhookEventVersion
+    from .service_unavailable_error_body import ServiceUnavailableErrorBody
     from .settled_delivery import SettledDelivery
     from .settled_delivery_reason import SettledDeliveryReason
     from .settled_delivery_status import SettledDeliveryStatus
@@ -307,6 +317,7 @@ if typing.TYPE_CHECKING:
         WebhookPayload_JobDeliverySucceeded,
         WebhookPayload_JobFailed,
         WebhookPayload_JobStarted,
+        WebhookPayload_ServiceStatusChanged,
         WebhookPayload_Test,
     )
 _dynamic_imports: typing.Dict[str, str] = {
@@ -549,6 +560,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OutputFile": ".output_file",
     "OutputFileMeta": ".output_file_meta",
     "OutputFileType": ".output_file_type",
+    "ServiceComponent": ".service_component",
+    "ServiceComponentStatus": ".service_component_status",
+    "ServiceStatusChangedData": ".service_status_changed_data",
+    "ServiceStatusChangedDataPrevious": ".service_status_changed_data_previous",
+    "ServiceStatusChangedDataPreviousZero": ".service_status_changed_data_previous_zero",
+    "ServiceStatusChangedDataStatus": ".service_status_changed_data_status",
+    "ServiceStatusChangedDataStatusZero": ".service_status_changed_data_status_zero",
+    "ServiceStatusChangedWebhookEvent": ".service_status_changed_webhook_event",
+    "ServiceStatusChangedWebhookEventVersion": ".service_status_changed_webhook_event_version",
+    "ServiceUnavailableErrorBody": ".service_unavailable_error_body",
     "SettledDelivery": ".settled_delivery",
     "SettledDeliveryReason": ".settled_delivery_reason",
     "SettledDeliveryStatus": ".settled_delivery_status",
@@ -606,6 +627,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookPayload_JobDeliverySucceeded": ".webhook_payload",
     "WebhookPayload_JobFailed": ".webhook_payload",
     "WebhookPayload_JobStarted": ".webhook_payload",
+    "WebhookPayload_ServiceStatusChanged": ".webhook_payload",
     "WebhookPayload_Test": ".webhook_payload",
 }
 
@@ -871,6 +893,16 @@ __all__ = [
     "OutputFile",
     "OutputFileMeta",
     "OutputFileType",
+    "ServiceComponent",
+    "ServiceComponentStatus",
+    "ServiceStatusChangedData",
+    "ServiceStatusChangedDataPrevious",
+    "ServiceStatusChangedDataPreviousZero",
+    "ServiceStatusChangedDataStatus",
+    "ServiceStatusChangedDataStatusZero",
+    "ServiceStatusChangedWebhookEvent",
+    "ServiceStatusChangedWebhookEventVersion",
+    "ServiceUnavailableErrorBody",
     "SettledDelivery",
     "SettledDeliveryReason",
     "SettledDeliveryStatus",
@@ -928,5 +960,6 @@ __all__ = [
     "WebhookPayload_JobDeliverySucceeded",
     "WebhookPayload_JobFailed",
     "WebhookPayload_JobStarted",
+    "WebhookPayload_ServiceStatusChanged",
     "WebhookPayload_Test",
 ]

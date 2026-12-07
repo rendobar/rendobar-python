@@ -3,7 +3,9 @@
 import typing
 
 import pydantic
+import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ...core.serialization import FieldMetadata
 
 
 class ListOrgsResponseDataItem(UniversalBaseModel):
@@ -11,6 +13,17 @@ class ListOrgsResponseDataItem(UniversalBaseModel):
     name: str
     slug: str
     role: str
+    logo_url: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="logoUrl"),
+        pydantic.Field(
+            alias="logoUrl",
+            description="Where to load the workspace logo (GET /orgs/{id}/logo), or null when it has none. The query string changes when the logo does.",
+        ),
+    ] = None
+    """
+    Where to load the workspace logo (GET /orgs/{id}/logo), or null when it has none. The query string changes when the logo does.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

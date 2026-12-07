@@ -90,6 +90,9 @@ if typing.TYPE_CHECKING:
     from .list_transactions_response import ListTransactionsResponse
     from .list_transactions_response_data_item import ListTransactionsResponseDataItem
     from .list_transactions_response_meta import ListTransactionsResponseMeta
+    from .purchase_credits_with_saved_method_request_auto_recharge import (
+        PurchaseCreditsWithSavedMethodRequestAutoRecharge,
+    )
     from .purchase_credits_with_saved_method_response import PurchaseCreditsWithSavedMethodResponse
     from .purchase_credits_with_saved_method_response_data import PurchaseCreditsWithSavedMethodResponseData
     from .purchase_credits_with_saved_method_response_data_status import (
@@ -213,6 +216,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListTransactionsResponse": ".list_transactions_response",
     "ListTransactionsResponseDataItem": ".list_transactions_response_data_item",
     "ListTransactionsResponseMeta": ".list_transactions_response_meta",
+    "PurchaseCreditsWithSavedMethodRequestAutoRecharge": ".purchase_credits_with_saved_method_request_auto_recharge",
     "PurchaseCreditsWithSavedMethodResponse": ".purchase_credits_with_saved_method_response",
     "PurchaseCreditsWithSavedMethodResponseData": ".purchase_credits_with_saved_method_response_data",
     "PurchaseCreditsWithSavedMethodResponseDataStatus": ".purchase_credits_with_saved_method_response_data_status",
@@ -346,6 +350,7 @@ __all__ = [
     "ListTransactionsResponse",
     "ListTransactionsResponseDataItem",
     "ListTransactionsResponseMeta",
+    "PurchaseCreditsWithSavedMethodRequestAutoRecharge",
     "PurchaseCreditsWithSavedMethodResponse",
     "PurchaseCreditsWithSavedMethodResponseData",
     "PurchaseCreditsWithSavedMethodResponseDataStatus",

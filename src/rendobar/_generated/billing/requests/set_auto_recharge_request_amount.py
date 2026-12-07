@@ -5,7 +5,6 @@ from ...core.serialization import FieldMetadata
 
 
 class SetAutoRechargeRequestAmountParams(typing_extensions.TypedDict):
-    enabled: bool
     threshold: float
     amount: float
     monthly_limit: typing_extensions.Annotated[float, FieldMetadata(alias="monthlyLimit")]
@@ -14,6 +13,7 @@ class SetAutoRechargeRequestAmountParams(typing_extensions.TypedDict):
     The account owner agreed to the charges described by these three amounts
     """
 
+    enabled: bool
     payment_method_id: typing_extensions.NotRequired[
         typing_extensions.Annotated[str, FieldMetadata(alias="paymentMethodId")]
     ]
