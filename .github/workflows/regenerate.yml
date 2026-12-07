@@ -57,6 +57,9 @@ jobs:
           else
             echo "oasdiff could not compare the specs (exit $code)."; exit "$code"
           fi
+          # New operations are new SDK methods, so the PR is a feat (a minor release), not a fix.
+          python3 -I .github/added-operations.py fern/openapi.json /tmp/live.json > /tmp/added.txt
+          if [ -s /tmp/added.txt ]; then echo "type=feat" >> "$GITHUB_OUTPUT"; else echo "type=fix" >> "$GITHUB_OUTPUT"; fi
       - name: Regenerate the core
         if: steps.spec.outputs.changed == 'true'
         run: |
@@ -73,6 +76,7 @@ jobs:
         if: steps.spec.outputs.changed == 'true'
         env:
           BREAKING: ${{ steps.breaking.outputs.breaking }}
+          TYPE: ${{ steps.breaking.outputs.type }}
         run: |
           {
             if [ "$BREAKING" = "true" ]; then
@@ -83,6 +87,12 @@ jobs:
               echo '```'
               echo
             fi
+            if [ -s /tmp/added.txt ]; then
+              echo "New operations in the spec:"
+              echo
+              sed 's/^/- /' /tmp/added.txt
+              echo
+            fi
             if [ "$BREAKING" = "true" ]; then
               echo "The published OpenAPI document changed. CI runs the conformance scenarios. This PR does not merge itself: the owner decides."
             else
@@ -90,9 +100,9 @@ jobs:
             fi
           } > /tmp/pr-body.md
           if [ "$BREAKING" = "true" ]; then
-            echo "title=fix: regenerate from the published spec (BREAKING SPEC CHANGE)" >> "$GITHUB_OUTPUT"
+            echo "title=$TYPE: regenerate from the published spec (BREAKING SPEC CHANGE)" >> "$GITHUB_OUTPUT"
           else
-            echo "title=fix: regenerate from the published spec" >> "$GITHUB_OUTPUT"
+            echo "title=$TYPE: regenerate from the published spec" >> "$GITHUB_OUTPUT"
           fi
       - name: Open the regeneration PR
         id: cpr
