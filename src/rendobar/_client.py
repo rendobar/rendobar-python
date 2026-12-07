@@ -119,7 +119,7 @@ from ._plumbing import (
     text,
     whole,
 )
-from ._resource_models import DeliveriesRetried, JobLogEntry, JobSort, JobStats, JobTimings, SortOrder, StatsWindow
+from ._resource_models import DeliveriesRetried, JobLogEntry, JobSort, JobStats, JobTimings, ServiceStatus, SortOrder, StatsWindow
 from ._resources import (
     ApiKeys,
     Assets,
@@ -708,7 +708,7 @@ class Rendobar:
         api_key: Your API key. Defaults to the RENDOBAR_API_KEY environment
             variable. With neither set, every call that needs a key raises
             `AuthenticationError` (code `MISSING_API_KEY`) before sending
-            anything. `jobs.types()` and `jobs.schema()` need no key.
+            anything. `jobs.types()`, `jobs.schema()` and `status()` need no key.
         base_url: The API to talk to. Defaults to https://api.rendobar.com.
         timeout: Seconds one HTTP request may take.
         max_retries: How many times a 429, a 500, 502, 503, 504 or a failed connection is retried.
@@ -763,6 +763,13 @@ class Rendobar:
 
     def __exit__(self, exc_type: Optional[Type[BaseException]], exc: Optional[BaseException], tb: Optional[TracebackType]) -> None:
         self.close()
+
+    def status(self) -> ServiceStatus:
+        """Whether Rendobar is up: the overall state (`operational`, `degraded` or `outage`) and one
+        entry per product, as on the status page (`page`). Updated at most once a minute. Public: needs no API key."""
+        raw = self._core.status.with_raw_response
+        status: ServiceStatus = self._call("GET", "/status", raw.get_service_status, public=True).data
+        return status
 
     # ── shared plumbing ──────────────────────────────────────────────
 

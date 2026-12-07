@@ -188,6 +188,12 @@ if typing.TYPE_CHECKING:
     from .job_waiting import JobWaitingParams
     from .output_file import OutputFileParams
     from .output_file_meta import OutputFileMetaParams
+    from .service_component import ServiceComponentParams
+    from .service_status_changed_data import ServiceStatusChangedDataParams
+    from .service_status_changed_data_previous import ServiceStatusChangedDataPreviousParams
+    from .service_status_changed_data_status import ServiceStatusChangedDataStatusParams
+    from .service_status_changed_webhook_event import ServiceStatusChangedWebhookEventParams
+    from .service_unavailable_error_body import ServiceUnavailableErrorBodyParams
     from .settled_delivery import SettledDeliveryParams
     from .submit_any_job import SubmitAnyJobParams
     from .submit_any_job_callback import SubmitAnyJobCallbackParams
@@ -225,6 +231,7 @@ if typing.TYPE_CHECKING:
         WebhookPayload_JobDeliverySucceededParams,
         WebhookPayload_JobFailedParams,
         WebhookPayload_JobStartedParams,
+        WebhookPayload_ServiceStatusChangedParams,
         WebhookPayload_TestParams,
     )
 _dynamic_imports: typing.Dict[str, str] = {
@@ -398,6 +405,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Job_WaitingParams": ".job",
     "OutputFileMetaParams": ".output_file_meta",
     "OutputFileParams": ".output_file",
+    "ServiceComponentParams": ".service_component",
+    "ServiceStatusChangedDataParams": ".service_status_changed_data",
+    "ServiceStatusChangedDataPreviousParams": ".service_status_changed_data_previous",
+    "ServiceStatusChangedDataStatusParams": ".service_status_changed_data_status",
+    "ServiceStatusChangedWebhookEventParams": ".service_status_changed_webhook_event",
+    "ServiceUnavailableErrorBodyParams": ".service_unavailable_error_body",
     "SettledDeliveryParams": ".settled_delivery",
     "SubmitAnyJobCallbackParams": ".submit_any_job_callback",
     "SubmitAnyJobParams": ".submit_any_job",
@@ -434,6 +447,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookPayload_JobDeliverySucceededParams": ".webhook_payload",
     "WebhookPayload_JobFailedParams": ".webhook_payload",
     "WebhookPayload_JobStartedParams": ".webhook_payload",
+    "WebhookPayload_ServiceStatusChangedParams": ".webhook_payload",
     "WebhookPayload_TestParams": ".webhook_payload",
 }
 
@@ -630,6 +644,12 @@ __all__ = [
     "Job_WaitingParams",
     "OutputFileMetaParams",
     "OutputFileParams",
+    "ServiceComponentParams",
+    "ServiceStatusChangedDataParams",
+    "ServiceStatusChangedDataPreviousParams",
+    "ServiceStatusChangedDataStatusParams",
+    "ServiceStatusChangedWebhookEventParams",
+    "ServiceUnavailableErrorBodyParams",
     "SettledDeliveryParams",
     "SubmitAnyJobCallbackParams",
     "SubmitAnyJobParams",
@@ -666,5 +686,6 @@ __all__ = [
     "WebhookPayload_JobDeliverySucceededParams",
     "WebhookPayload_JobFailedParams",
     "WebhookPayload_JobStartedParams",
+    "WebhookPayload_ServiceStatusChangedParams",
     "WebhookPayload_TestParams",
 ]

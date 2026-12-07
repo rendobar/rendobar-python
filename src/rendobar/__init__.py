@@ -152,6 +152,8 @@ from ._resource_models import (
     Region,
     RetriedDelivery,
     S3BucketLookup,
+    ServiceComponent,
+    ServiceStatus,
     SortOrder,
     StatsWindow,
     StorageActivity,
@@ -234,6 +236,8 @@ __all__ = [
     # compose and notifications
     "ComposeEffects", "ComposeEngineEffects", "ComposeValidation", "ComposeValid", "ComposeInvalid",
     "Notification", "NotificationsMeta", "NotificationsRead",
+    # status
+    "ServiceStatus", "ServiceComponent",
     # errors
     "RendobarError", "ErrorCode", "PlanName", "Problem",
     "BadRequestError", "AuthenticationError", "InsufficientCreditsError",

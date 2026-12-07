@@ -57,7 +57,7 @@ from ._errors import RendobarError, ResponseValidationError, client_closed, to_p
 from ._generated.client import AsyncGeneratedClient
 from ._plumbing import Envelope, Fetched, Page, Reader, Response, Sent, listed, one, page_window, path_segment
 from ._realtime import AsyncRealtime
-from ._resource_models import DeliveriesRetried, JobLogEntry, JobSort, JobStats, JobTimings, SortOrder, StatsWindow
+from ._resource_models import DeliveriesRetried, JobLogEntry, JobSort, JobStats, JobTimings, ServiceStatus, SortOrder, StatsWindow
 from ._models import (
     AccountCapabilities,
     Callback,
@@ -130,6 +130,12 @@ class AsyncRendobar:
 
     async def __aexit__(self, exc_type: Optional[Type[BaseException]], exc: Optional[BaseException], tb: Optional[TracebackType]) -> None:
         await self.aclose()
+
+    async def status(self) -> ServiceStatus:
+        """Whether Rendobar is up: the overall state and one entry per product. Same as `Rendobar.status`."""
+        raw = self._core.status.with_raw_response
+        status: ServiceStatus = (await self._call("GET", "/status", raw.get_service_status, public=True)).data
+        return status
 
     async def _call(self, method: str, path: str, fn: Callable[[], Awaitable[Response[T]]], *, public: bool = False,
                     deadline: Optional[float] = None, replayable: Optional[bool] = None) -> T:

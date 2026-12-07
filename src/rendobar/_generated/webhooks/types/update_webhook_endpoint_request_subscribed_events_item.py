@@ -2,4 +2,4 @@
 
 import typing
 
-UpdateWebhookEndpointRequestSubscribedEventsItem = typing.Literal["job.created", "job.started", "job.completed", "job.failed", "job.cancelled", "job.delivery_succeeded", "job.delivery_failed", "job.deliveries_settled", "balance.low", "balance.depleted"]
+UpdateWebhookEndpointRequestSubscribedEventsItem = typing.Literal["job.created", "job.started", "job.completed", "job.failed", "job.cancelled", "job.delivery_succeeded", "job.delivery_failed", "job.deliveries_settled", "balance.low", "balance.depleted", "service.status_changed"]

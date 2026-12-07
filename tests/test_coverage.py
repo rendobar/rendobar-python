@@ -67,6 +67,8 @@ SKIP: Dict[str, str] = {
     "POST /upload-sessions/{token}/files": "MCP upload page: authed by the session token, not an API key",
     "POST /upload-sessions/{token}/files/{assetId}/complete": "MCP upload page: authed by the session token, not an API key",
     "POST /upload-sessions/{token}/done": "MCP upload page: authed by the session token, not an API key",
+    "GET /status/{component}": "uptime-monitor view that answers 503 when degraded; status() carries every component",
+    "GET /orgs/{id}/logo": "serves the workspace logo image to dashboard <img> tags from the logoUrl GET /orgs returns; no SDK use",
 }
 
 # Public resources that send no request in the HTTP spec.
@@ -137,7 +139,7 @@ def _answer(key: str) -> httpx.Response:
 # ── which operations the public client reaches ────────────────────────
 
 def public_methods(client: object) -> Set[str]:
-    """Every public method of every resource on the client, nested ones (orgs.members) included."""
+    """Every public method of the client and of every resource on it, nested ones (orgs.members) included."""
     found: Set[str] = set()
 
     def resources(target: object) -> Dict[str, object]:
@@ -153,6 +155,9 @@ def public_methods(client: object) -> Set[str]:
 
     for attr, resource in resources(client).items():
         walk(resource, f"{attr}.")
+    # Methods on the client itself, such as status(); closing sends no request.
+    found |= {attr for attr in dir(type(client)) if not attr.startswith("_") and attr not in ("close", "aclose")
+              and inspect.isfunction(getattr(type(client), attr))}
     return found
 
 

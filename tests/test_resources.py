@@ -75,6 +75,7 @@ from rendobar import (
     ResponseValidationError,
     RetriedDelivery,
     S3BucketLookup,
+    ServiceStatus,
     StorageActivity,
     StorageConnection,
     StorageObjects,
@@ -363,6 +364,8 @@ CASES: Dict[str, Case] = {
                                item=Notification, meta=NotificationsMeta),
     "notifications.mark_read": Case(lambda rb: rb.notifications.mark_read(["ntf_1", "ntf_2"]), "POST", "/notifications/read",
                                     "markNotificationsRead", NotificationsRead, body={"ids": ["ntf_1", "ntf_2"]}),
+    # the client itself
+    "status": Case(lambda rb: rb.status(), "GET", "/status", "getServiceStatus", ServiceStatus),
 }
 
 MODES = ["sync", "async"]
@@ -408,6 +411,7 @@ def test_every_resource_method_has_a_case() -> None:
         target = getattr(Rendobar("rb_k").orgs, nested)
         found |= {f"orgs.{nested}.{attr}" for attr in dir(target) if not attr.startswith("_") and callable(getattr(target, attr))}
     found -= {f"jobs.{name}" for name in lifecycle}
+    found |= {attr for attr in dir(Rendobar) if not attr.startswith("_") and attr != "close" and inspect.isfunction(getattr(Rendobar, attr))}
     assert found == set(CASES)
 
 
@@ -421,6 +425,8 @@ def test_the_sync_and_async_clients_have_the_same_methods() -> None:
         for nested in ("members", "invitations"):
             target = getattr(getattr(client, "orgs"), nested)
             out[f"orgs.{nested}"] = sorted(a for a in dir(target) if not a.startswith("_") and callable(getattr(target, a)))
+        out["client"] = sorted(a for a in dir(type(client)) if not a.startswith("_") and a not in ("close", "aclose")
+                               and inspect.isfunction(getattr(type(client), a)))
         return out
 
     sync, asynchronous = surface(Rendobar("rb_k")), surface(AsyncRendobar("rb_k"))
@@ -429,11 +435,22 @@ def test_the_sync_and_async_clients_have_the_same_methods() -> None:
         for method in names:
             target_sync = Rendobar("rb_k")
             target_async = AsyncRendobar("rb_k")
-            for part in resource.split("."):
+            for part in [] if resource == "client" else resource.split("."):
                 target_sync, target_async = getattr(target_sync, part), getattr(target_async, part)
             sig_sync = inspect.signature(getattr(target_sync, method))
             sig_async = inspect.signature(getattr(target_async, method))
             assert list(sig_sync.parameters) == list(sig_async.parameters), f"{resource}.{method}"
+
+
+
+@pytest.mark.parametrize("mode", MODES)
+def test_status_needs_no_api_key(mode: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("RENDOBAR_API_KEY", raising=False)
+    recorder = Recorder(json_response(*answer("getServiceStatus")))
+    client = (Rendobar if mode == "sync" else AsyncRendobar)(base_url="https://api.test")
+    _install(client._core._client_wrapper.httpx_client.httpx_client, recorder)  # noqa: SLF001
+    assert isinstance(run(client.status()), ServiceStatus)
+    assert [sent.path for sent in recorder.sent] == ["/status"]
 
 
 # ── reading: one model per resource, tolerant of a newer API ──────────

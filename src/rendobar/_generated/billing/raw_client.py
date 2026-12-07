@@ -20,6 +20,9 @@ from ..errors.not_found_error import NotFoundError
 from ..errors.service_unavailable_error import ServiceUnavailableError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..types.error_response import ErrorResponse
+from .requests.purchase_credits_with_saved_method_request_auto_recharge import (
+    PurchaseCreditsWithSavedMethodRequestAutoRechargeParams,
+)
 from .requests.set_auto_recharge_request import SetAutoRechargeRequestParams
 from .requests.update_billing_details_request_address import UpdateBillingDetailsRequestAddressParams
 from .types.create_card_setup_response import CreateCardSetupResponse
@@ -245,9 +248,9 @@ class RawBillingClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorResponse,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ErrorResponse,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -765,6 +768,7 @@ class RawBillingClient:
         amount: float,
         attempt_id: str,
         payment_method_id: typing.Optional[str] = OMIT,
+        auto_recharge: typing.Optional[PurchaseCreditsWithSavedMethodRequestAutoRechargeParams] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[PurchaseCreditsWithSavedMethodResponse]:
         """
@@ -781,6 +785,9 @@ class RawBillingClient:
         payment_method_id : typing.Optional[str]
             Which saved method to charge, one of GET /billing/state chargeableMethods. Omitted: the default. A method that is not this organization's is not charged (needs_checkout).
 
+        auto_recharge : typing.Optional[PurchaseCreditsWithSavedMethodRequestAutoRechargeParams]
+            Turn on automatic recharge with these terms once this purchase is paid: at once for a card, when it clears for a bank debit. The method charged becomes the default, which recharges charge. Omitted: automatic recharge is left as it is.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -796,6 +803,11 @@ class RawBillingClient:
                 "amount": amount,
                 "attemptId": attempt_id,
                 "paymentMethodId": payment_method_id,
+                "autoRecharge": convert_and_respect_annotation_metadata(
+                    object_=auto_recharge,
+                    annotation=PurchaseCreditsWithSavedMethodRequestAutoRechargeParams,
+                    direction="write",
+                ),
             },
             headers={
                 "content-type": "application/json",
@@ -1118,9 +1130,9 @@ class RawBillingClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorResponse,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ErrorResponse,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1219,9 +1231,9 @@ class RawBillingClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorResponse,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ErrorResponse,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1281,9 +1293,9 @@ class RawBillingClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorResponse,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ErrorResponse,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2220,9 +2232,9 @@ class AsyncRawBillingClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorResponse,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ErrorResponse,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2742,6 +2754,7 @@ class AsyncRawBillingClient:
         amount: float,
         attempt_id: str,
         payment_method_id: typing.Optional[str] = OMIT,
+        auto_recharge: typing.Optional[PurchaseCreditsWithSavedMethodRequestAutoRechargeParams] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[PurchaseCreditsWithSavedMethodResponse]:
         """
@@ -2758,6 +2771,9 @@ class AsyncRawBillingClient:
         payment_method_id : typing.Optional[str]
             Which saved method to charge, one of GET /billing/state chargeableMethods. Omitted: the default. A method that is not this organization's is not charged (needs_checkout).
 
+        auto_recharge : typing.Optional[PurchaseCreditsWithSavedMethodRequestAutoRechargeParams]
+            Turn on automatic recharge with these terms once this purchase is paid: at once for a card, when it clears for a bank debit. The method charged becomes the default, which recharges charge. Omitted: automatic recharge is left as it is.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -2773,6 +2789,11 @@ class AsyncRawBillingClient:
                 "amount": amount,
                 "attemptId": attempt_id,
                 "paymentMethodId": payment_method_id,
+                "autoRecharge": convert_and_respect_annotation_metadata(
+                    object_=auto_recharge,
+                    annotation=PurchaseCreditsWithSavedMethodRequestAutoRechargeParams,
+                    direction="write",
+                ),
             },
             headers={
                 "content-type": "application/json",
@@ -3095,9 +3116,9 @@ class AsyncRawBillingClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorResponse,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ErrorResponse,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -3196,9 +3217,9 @@ class AsyncRawBillingClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorResponse,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ErrorResponse,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -3258,9 +3279,9 @@ class AsyncRawBillingClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorResponse,
+                        typing.Any,
                         parse_obj_as(
-                            type_=ErrorResponse,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

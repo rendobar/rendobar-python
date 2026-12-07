@@ -28,6 +28,8 @@ from .job_failed_data import JobFailedData
 from .job_failed_webhook_event_version import JobFailedWebhookEventVersion
 from .job_started_data import JobStartedData
 from .job_started_webhook_event_version import JobStartedWebhookEventVersion
+from .service_status_changed_data import ServiceStatusChangedData
+from .service_status_changed_webhook_event_version import ServiceStatusChangedWebhookEventVersion
 from .test_event_data import TestEventData
 from .test_webhook_event_version import TestWebhookEventVersion
 
@@ -212,6 +214,24 @@ class WebhookPayload_BalanceDepleted(UniversalBaseModel):
             extra = pydantic.Extra.allow
 
 
+class WebhookPayload_ServiceStatusChanged(UniversalBaseModel):
+    event: typing.Literal["service.status_changed"] = "service.status_changed"
+    version: ServiceStatusChangedWebhookEventVersion
+    delivery_id: typing_extensions.Annotated[str, FieldMetadata(alias="deliveryId"), pydantic.Field(alias="deliveryId")]
+    timestamp: int
+    org_id: typing_extensions.Annotated[str, FieldMetadata(alias="orgId"), pydantic.Field(alias="orgId")]
+    data: ServiceStatusChangedData
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class WebhookPayload_Test(UniversalBaseModel):
     event: typing.Literal["test"] = "test"
     version: TestWebhookEventVersion
@@ -242,6 +262,7 @@ WebhookPayload = typing_extensions.Annotated[
         WebhookPayload_JobDeliveriesSettled,
         WebhookPayload_BalanceLow,
         WebhookPayload_BalanceDepleted,
+        WebhookPayload_ServiceStatusChanged,
         WebhookPayload_Test,
     ],
     pydantic.Field(discriminator="event"),

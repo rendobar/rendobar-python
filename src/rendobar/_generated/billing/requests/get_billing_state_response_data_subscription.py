@@ -24,6 +24,13 @@ class GetBillingStateResponseDataSubscriptionParams(typing_extensions.TypedDict)
     True when a move to a cheaper plan, or to monthly billing, waits for the end of the paid period instead of crediting the difference
     """
 
+    payment_method_needed_by: typing_extensions.Annotated[
+        typing.Optional[int], FieldMetadata(alias="paymentMethodNeededBy")
+    ]
+    """
+    Unix ms by which this plan needs a payment method saved with Rendobar's current payment provider to keep renewing, or null when nothing is needed
+    """
+
     scheduled_change: typing_extensions.Annotated[
         typing.Optional[GetBillingStateResponseDataSubscriptionScheduledChangeParams],
         FieldMetadata(alias="scheduledChange"),

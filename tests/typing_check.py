@@ -61,6 +61,8 @@ from rendobar import (
     Page,
     PlanChanged,
     PlanCheckoutStarted,
+    ServiceComponent,
+    ServiceStatus,
     StorageConnection,
     Transaction,
     UsageSummary,
@@ -144,6 +146,8 @@ def results(rb: Rendobar) -> None:
     assert_type(rb.jobs.schema("ffprobe"), JobTypeSchema)
     assert_type(rb.account.capabilities(), AccountCapabilities)
     assert_type(rb.account.capabilities().plan.slug, str)
+    assert_type(rb.status(), ServiceStatus)
+    assert_type(rb.status().components, List[ServiceComponent])
 
 
 def errors(rb: Rendobar) -> None:
@@ -184,6 +188,7 @@ async def async_client(rb: AsyncRendobar) -> None:
     assert_type(await rb.jobs.types(), List[JobType])
     assert_type(await rb.jobs.schema("ffprobe"), JobTypeSchema)
     assert_type(await rb.account.capabilities(), AccountCapabilities)
+    assert_type(await rb.status(), ServiceStatus)
 
 
 def resources(rb: Rendobar) -> None:

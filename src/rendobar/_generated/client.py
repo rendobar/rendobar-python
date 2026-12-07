@@ -19,6 +19,7 @@ if typing.TYPE_CHECKING:
     from .models.client import AsyncModelsClient, ModelsClient
     from .notifications.client import AsyncNotificationsClient, NotificationsClient
     from .organizations.client import AsyncOrganizationsClient, OrganizationsClient
+    from .status.client import AsyncStatusClient, StatusClient
     from .storage.client import AsyncStorageClient, StorageClient
     from .team.client import AsyncTeamClient, TeamClient
     from .upload_sessions.client import AsyncUploadSessionsClient, UploadSessionsClient
@@ -111,6 +112,7 @@ class GeneratedClient:
         )
         self._jobs: typing.Optional[JobsClient] = None
         self._models: typing.Optional[ModelsClient] = None
+        self._status: typing.Optional[StatusClient] = None
         self._compose: typing.Optional[ComposeClient] = None
         self._billing: typing.Optional[BillingClient] = None
         self._notifications: typing.Optional[NotificationsClient] = None
@@ -138,6 +140,14 @@ class GeneratedClient:
 
             self._models = ModelsClient(client_wrapper=self._client_wrapper)
         return self._models
+
+    @property
+    def status(self):
+        if self._status is None:
+            from .status.client import StatusClient  # noqa: E402
+
+            self._status = StatusClient(client_wrapper=self._client_wrapper)
+        return self._status
 
     @property
     def compose(self):
@@ -335,6 +345,7 @@ class AsyncGeneratedClient:
         )
         self._jobs: typing.Optional[AsyncJobsClient] = None
         self._models: typing.Optional[AsyncModelsClient] = None
+        self._status: typing.Optional[AsyncStatusClient] = None
         self._compose: typing.Optional[AsyncComposeClient] = None
         self._billing: typing.Optional[AsyncBillingClient] = None
         self._notifications: typing.Optional[AsyncNotificationsClient] = None
@@ -362,6 +373,14 @@ class AsyncGeneratedClient:
 
             self._models = AsyncModelsClient(client_wrapper=self._client_wrapper)
         return self._models
+
+    @property
+    def status(self):
+        if self._status is None:
+            from .status.client import AsyncStatusClient  # noqa: E402
+
+            self._status = AsyncStatusClient(client_wrapper=self._client_wrapper)
+        return self._status
 
     @property
     def compose(self):

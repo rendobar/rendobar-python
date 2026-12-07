@@ -16,6 +16,7 @@ from ..types.job_delivery_failed_webhook_event_version import JobDeliveryFailedW
 from ..types.job_delivery_succeeded_webhook_event_version import JobDeliverySucceededWebhookEventVersion
 from ..types.job_failed_webhook_event_version import JobFailedWebhookEventVersion
 from ..types.job_started_webhook_event_version import JobStartedWebhookEventVersion
+from ..types.service_status_changed_webhook_event_version import ServiceStatusChangedWebhookEventVersion
 from ..types.test_webhook_event_version import TestWebhookEventVersion
 from .balance_depleted_data import BalanceDepletedDataParams
 from .balance_low_data import BalanceLowDataParams
@@ -27,6 +28,7 @@ from .job_delivery_failed_data import JobDeliveryFailedDataParams
 from .job_delivery_succeeded_data import JobDeliverySucceededDataParams
 from .job_failed_data import JobFailedDataParams
 from .job_started_data import JobStartedDataParams
+from .service_status_changed_data import ServiceStatusChangedDataParams
 from .test_event_data import TestEventDataParams
 
 
@@ -120,6 +122,15 @@ class WebhookPayload_BalanceDepletedParams(typing_extensions.TypedDict):
     data: BalanceDepletedDataParams
 
 
+class WebhookPayload_ServiceStatusChangedParams(typing_extensions.TypedDict):
+    event: typing.Literal["service.status_changed"]
+    version: ServiceStatusChangedWebhookEventVersion
+    delivery_id: typing_extensions.Annotated[str, FieldMetadata(alias="deliveryId")]
+    timestamp: int
+    org_id: typing_extensions.Annotated[str, FieldMetadata(alias="orgId")]
+    data: ServiceStatusChangedDataParams
+
+
 class WebhookPayload_TestParams(typing_extensions.TypedDict):
     event: typing.Literal["test"]
     version: TestWebhookEventVersion
@@ -140,5 +151,6 @@ WebhookPayloadParams = typing.Union[
     WebhookPayload_JobDeliveriesSettledParams,
     WebhookPayload_BalanceLowParams,
     WebhookPayload_BalanceDepletedParams,
+    WebhookPayload_ServiceStatusChangedParams,
     WebhookPayload_TestParams,
 ]

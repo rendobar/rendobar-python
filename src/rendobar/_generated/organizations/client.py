@@ -108,6 +108,39 @@ class OrganizationsClient:
         _response = self._raw_client.create_org(name=name, slug=slug, request_options=request_options)
         return _response.data
 
+    def get_org_logo(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> typing.Iterator[bytes]:
+        """
+        Returns the logo of a workspace the caller is a member of, as an image. Use the logoUrl from GET /orgs, which changes when the logo does.
+
+        Parameters
+        ----------
+        id : str
+            Workspace ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration. You can pass in configuration such as `chunk_size`, and more to customize the request and response.
+
+        Returns
+        -------
+        typing.Iterator[bytes]
+            The logo image
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.organizations.get_org_logo(
+            id="id",
+        )
+        """
+        with self._raw_client.get_org_logo(id, request_options=request_options) as r:
+            yield from r.data
+
     def get_current_org(self, *, request_options: typing.Optional[RequestOptions] = None) -> GetCurrentOrgResponse:
         """
         Returns complete information about the authenticated organization, including basic details, subscription status, plan configuration (limits, features), and current balance. For plan limits without billing data, use GET /account/capabilities, which needs no scope.
@@ -164,16 +197,19 @@ class OrganizationsClient:
         *,
         name: typing.Optional[str] = OMIT,
         slug: typing.Optional[str] = OMIT,
+        logo: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateOrgResponse:
         """
-        Update the name and/or slug of the authenticated organization. Requires the settings:manage permission (Owner or Admin).
+        Update the name, slug and/or logo of the authenticated organization. The logo is a base64 image data URL, or null to remove it. Requires the settings:manage permission (Owner or Admin).
 
         Parameters
         ----------
         name : typing.Optional[str]
 
         slug : typing.Optional[str]
+
+        logo : typing.Optional[str]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -192,7 +228,7 @@ class OrganizationsClient:
         )
         client.organizations.update_org()
         """
-        _response = self._raw_client.update_org(name=name, slug=slug, request_options=request_options)
+        _response = self._raw_client.update_org(name=name, slug=slug, logo=logo, request_options=request_options)
         return _response.data
 
     def send_exit_feedback(
@@ -738,6 +774,48 @@ class AsyncOrganizationsClient:
         _response = await self._raw_client.create_org(name=name, slug=slug, request_options=request_options)
         return _response.data
 
+    async def get_org_logo(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> typing.AsyncIterator[bytes]:
+        """
+        Returns the logo of a workspace the caller is a member of, as an image. Use the logoUrl from GET /orgs, which changes when the logo does.
+
+        Parameters
+        ----------
+        id : str
+            Workspace ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration. You can pass in configuration such as `chunk_size`, and more to customize the request and response.
+
+        Returns
+        -------
+        typing.AsyncIterator[bytes]
+            The logo image
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.organizations.get_org_logo(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        async with self._raw_client.get_org_logo(id, request_options=request_options) as r:
+            async for _chunk in r.data:
+                yield _chunk
+
     async def get_current_org(
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> GetCurrentOrgResponse:
@@ -812,16 +890,19 @@ class AsyncOrganizationsClient:
         *,
         name: typing.Optional[str] = OMIT,
         slug: typing.Optional[str] = OMIT,
+        logo: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateOrgResponse:
         """
-        Update the name and/or slug of the authenticated organization. Requires the settings:manage permission (Owner or Admin).
+        Update the name, slug and/or logo of the authenticated organization. The logo is a base64 image data URL, or null to remove it. Requires the settings:manage permission (Owner or Admin).
 
         Parameters
         ----------
         name : typing.Optional[str]
 
         slug : typing.Optional[str]
+
+        logo : typing.Optional[str]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -848,7 +929,7 @@ class AsyncOrganizationsClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.update_org(name=name, slug=slug, request_options=request_options)
+        _response = await self._raw_client.update_org(name=name, slug=slug, logo=logo, request_options=request_options)
         return _response.data
 
     async def send_exit_feedback(
