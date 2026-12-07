@@ -146,6 +146,7 @@ Every method returns a typed result, so your editor completes fields and your ty
 | `jobs.types()`, `jobs.schema()` | a list of `JobType`, a `JobTypeSchema` |
 | `jobs.logs()`, `jobs.get_timings()`, `jobs.stats()` | a list of `JobLogEntry`, `JobTimings`, `JobStats` |
 | `account.capabilities()` | `AccountCapabilities` (`plan`, `limits`, `features`) |
+| `status()` | `ServiceStatus` (`status`, `components`, `page`, `updated_at`) |
 | any other resource | the model its method names, such as `Asset`, `WebhookEndpoint`, `StorageConnection`, `OrgSettings` or `BillingState`. One resource is one class, whichever method returned it |
 
 A response field the SDK does not know is kept in `model_extra`, and an enum value newer than your SDK (a new delivery status, a new storage check) arrives as a plain string, so a newer API never breaks a parse. Enums you pass are closed sets: a value the API does not take fails the type check.
@@ -218,6 +219,8 @@ Each resource is an attribute of the client, with the same names as `@rendobar/s
 | `notifications` | `list`, `mark_read` |
 | `account` | `capabilities` |
 | `realtime` | `connect`, `subscribe_job` (the `realtime` extra, see [Realtime events](#realtime-events)) |
+
+`status()` is on the client itself: whether Rendobar is up, overall and per product (`ServiceComponent`), the same as the status page. It needs no API key.
 
 The first argument of a method is the id it acts on, when it has one. Everything else is a keyword argument, so a new option never breaks a call you wrote. An argument left out, or passed as `None`, is not sent.
 

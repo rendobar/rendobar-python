@@ -1,5 +1,5 @@
 """Public names for what the account, billing, upload, asset, webhook, storage, key,
-organization, compose and notification methods return and take.
+organization, compose, notification and status methods return and take.
 
 The generated core inlines each operation's response, so one resource comes
 back as a different class from get, list and update (`GetStorageResponseData`,
@@ -72,6 +72,7 @@ from ._generated.organizations.types.update_org_member_role_request_role import 
 from ._generated.organizations.types.update_org_member_role_response_data import UpdateOrgMemberRoleResponseData
 from ._generated.organizations.types.update_org_response_data import UpdateOrgResponseData
 from ._generated.organizations.types.update_org_settings_request_default_region import UpdateOrgSettingsRequestDefaultRegion
+from ._generated.status.types.get_service_status_response_data import GetServiceStatusResponseData
 from ._generated.storage.requests.create_storage_request import CreateStorageRequestParams
 from ._generated.storage.requests.update_storage_request_credentials import UpdateStorageRequestCredentialsParams
 from ._generated.storage.types.get_storage_response_data import GetStorageResponseData
@@ -88,6 +89,7 @@ from ._generated.storage.types.start_supabase_storage_response_data import Start
 from ._generated.storage.types.test_storage_response_data import TestStorageResponseData
 from ._generated.storage.types.update_storage_request_on_conflict import UpdateStorageRequestOnConflict
 from ._generated.types.api_key import ApiKey
+from ._generated.types.service_component import ServiceComponent
 from ._generated.types.webhook_endpoint import WebhookEndpoint
 from ._generated.webhooks.types.create_webhook_endpoint_request_subscribed_events_item import (
     CreateWebhookEndpointRequestSubscribedEventsItem,
@@ -128,6 +130,8 @@ __all__ = [
     "ComposeEffects", "ComposeEngineEffects", "ComposeValidation", "ComposeValid", "ComposeInvalid",
     # notifications
     "Notification", "NotificationsMeta", "NotificationsRead",
+    # status
+    "ServiceStatus", "ServiceComponent",
     "RESOURCE_MODELS",
 ]
 
@@ -243,6 +247,10 @@ Notification = ListNotificationsResponseDataItem
 NotificationsMeta = ListNotificationsResponseMeta
 NotificationsRead = MarkNotificationsReadResponseData
 
+# ── status ─────────────────────────────────────────────────────────────
+# What status() returns. ServiceComponent is a named component in the spec, so it keeps its generated name.
+ServiceStatus = GetServiceStatusResponseData
+
 # The models whose generated name is not their public one.
 RESOURCE_MODELS: Dict[str, Type[object]] = {
     "OffsetPageMeta": OffsetPageMeta,
@@ -299,6 +307,7 @@ RESOURCE_MODELS: Dict[str, Type[object]] = {
     "Notification": Notification,
     "NotificationsMeta": NotificationsMeta,
     "NotificationsRead": NotificationsRead,
+    "ServiceStatus": ServiceStatus,
 }
 
 publish(RESOURCE_MODELS)
