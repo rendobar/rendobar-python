@@ -1,8 +1,10 @@
 name: regenerate
 # Pulls the published spec from production every hour. Nothing happens unless it
 # changed. The SDK only ever sees a spec that is already live, so it can never
-# ship a method the API does not serve yet. A regeneration opens a PR and stops
-# there: a human reviews and merges it.
+# ship a method the API does not serve yet. A regeneration opens a PR that merges
+# itself once CI passes (CI includes the griffe check of the public surface). When
+# oasdiff finds a breaking spec change, the PR is labelled `breaking` and waits for
+# the owner instead. A failing CI run is repaired by rendobar/.github's auto-fix.
 on:
   schedule:
     - cron: "17 * * * *"
@@ -19,6 +21,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch the live spec
         id: spec
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           curl -sf https://api.rendobar.com/openapi.json -o /tmp/live.json
           # Until production serves the typed spec (SubmitAnyJob marks it), do nothing:
@@ -26,7 +30,23 @@ jobs:
           if ! python3 -c "import json,sys;sys.exit(0 if 'SubmitAnyJob' in json.load(open('/tmp/live.json')).get('components',{}).get('schemas',{}) else 1)"; then echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Production spec is not the typed one yet. Skipping."; exit 0; fi
           python3 -c "import json;json.dump(json.load(open('/tmp/live.json')),open('/tmp/live.norm.json','w'),indent=2,sort_keys=True)"
           python3 -c "import json;json.dump(json.load(open('fern/openapi.json')),open('/tmp/ours.norm.json','w'),indent=2,sort_keys=True)"
-          if cmp -s /tmp/live.norm.json /tmp/ours.norm.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          if cmp -s /tmp/live.norm.json /tmp/ours.norm.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            # Production serves main's spec again (a rollback): an open regeneration PR would ship methods it no longer serves.
+            for pr in $(gh pr list --head regenerate/spec --state open --json number --jq '.[].number'); do
+              gh pr close "$pr" --comment "Production serves the spec on main again, so this regeneration no longer applies."
+            done
+            exit 0
+          fi
+          # An open PR that already carries this spec is left alone. Regenerating would
+          # force-push over the fixes auto-fix may have pushed to it.
+          if [ -n "$(gh pr list --head regenerate/spec --state open --json number --jq '.[].number')" ] \
+            && git fetch -q --depth 1 origin regenerate/spec \
+            && git show FETCH_HEAD:fern/openapi.json | python3 -c "import json,sys;json.dump(json.load(sys.stdin),open('/tmp/branch.norm.json','w'),indent=2,sort_keys=True)" \
+            && cmp -s /tmp/live.norm.json /tmp/branch.norm.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"; echo "The open regeneration PR already carries this spec."; exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Check the change for breaking API differences
         # Before the copy below: fern/openapi.json is still the spec this core was generated from.
         id: breaking
@@ -44,6 +64,9 @@ jobs:
           else
             echo "oasdiff could not compare the specs (exit $code)."; exit "$code"
           fi
+          # New operations are new SDK methods, so the PR is a feat (a minor release), not a fix.
+          python3 -I .github/added-operations.py fern/openapi.json /tmp/live.json > /tmp/added.txt
+          if [ -s /tmp/added.txt ]; then echo "type=feat" >> "$GITHUB_OUTPUT"; else echo "type=fix" >> "$GITHUB_OUTPUT"; fi
       - name: Regenerate the core
         if: steps.spec.outputs.changed == 'true'
         run: |
@@ -60,6 +83,7 @@ jobs:
         if: steps.spec.outputs.changed == 'true'
         env:
           BREAKING: ${{ steps.breaking.outputs.breaking }}
+          TYPE: ${{ steps.breaking.outputs.type }}
         run: |
           {
             if [ "$BREAKING" = "true" ]; then
@@ -70,19 +94,48 @@ jobs:
               echo '```'
               echo
             fi
-            echo "The published OpenAPI document changed. CI runs the conformance scenarios. A human reviews and merges this PR: it never merges itself."
+            if [ -s /tmp/added.txt ]; then
+              echo "New operations in the spec:"
+              echo
+              sed 's/^/- /' /tmp/added.txt
+              echo
+            fi
+            if [ "$BREAKING" = "true" ]; then
+              echo "The published OpenAPI document changed. CI runs the conformance scenarios. This PR does not merge itself: the owner decides."
+            else
+              echo "The published OpenAPI document changed, with no breaking difference. CI runs the conformance scenarios and the public-surface check, and the PR merges itself when they pass."
+            fi
           } > /tmp/pr-body.md
           if [ "$BREAKING" = "true" ]; then
-            echo "title=fix: regenerate from the published spec (BREAKING SPEC CHANGE)" >> "$GITHUB_OUTPUT"
+            echo "title=$TYPE: regenerate from the published spec (BREAKING SPEC CHANGE)" >> "$GITHUB_OUTPUT"
           else
-            echo "title=fix: regenerate from the published spec" >> "$GITHUB_OUTPUT"
+            echo "title=$TYPE: regenerate from the published spec" >> "$GITHUB_OUTPUT"
           fi
       - name: Open the regeneration PR
+        id: cpr
         if: steps.spec.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.REGEN_TOKEN }}  # a token that triggers CI on the PR (GITHUB_TOKEN would not)
           branch: regenerate/spec
-          commit-message: "fix: regenerate from the published spec"
+          # The squash merge of a one-commit PR takes the commit message, so it carries the feat/fix title.
+          commit-message: ${{ steps.pr.outputs.title }}
           title: ${{ steps.pr.outputs.title }}
           body-path: /tmp/pr-body.md
+      - name: Merge on green, unless the spec change is breaking
+        if: steps.cpr.outputs.pull-request-number
+        env:
+          GH_TOKEN: ${{ secrets.REGEN_TOKEN }}  # the merge push must start release.yml, which GITHUB_TOKEN's would not
+          PR: ${{ steps.cpr.outputs.pull-request-number }}
+          BREAKING: ${{ steps.breaking.outputs.breaking }}
+        run: |
+          if [ "$BREAKING" = "true" ]; then
+            gh pr merge "$PR" --disable-auto > /dev/null 2>&1 || true
+            if [ "$(gh pr view "$PR" --json autoMergeRequest --jq '.autoMergeRequest != null')" != "false" ]; then
+              echo "::error::Could not confirm auto-merge is off for the breaking PR #$PR."; exit 1
+            fi
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/labels" -f "labels[]=breaking" > /dev/null
+          else
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/breaking" > /dev/null 2>&1 || true
+            gh pr merge "$PR" --auto --squash
+          fi

@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       released: ${{ steps.rp.outputs.release_created }}
+      prs_created: ${{ steps.rp.outputs.prs_created }}
+      prs: ${{ steps.rp.outputs.prs }}
     steps:
       - uses: googleapis/release-please-action@v4
         id: rp
@@ -18,6 +20,17 @@ jobs:
           token: ${{ secrets.RELEASE_TOKEN || github.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+  automerge:
+    # The release PR merges itself once CI passes, unless the release is breaking:
+    # then it is labelled `breaking` and the owner merges it by hand.
+    needs: release-please
+    if: needs.release-please.outputs.prs_created == 'true'
+    permissions: {}
+    uses: rendobar/.github/.github/workflows/release-automerge.yml@main
+    with:
+      prs: ${{ needs.release-please.outputs.prs }}
+    secrets:
+      token: ${{ secrets.RELEASE_TOKEN }}
   examples-live:
     # The example projects against staging (examples/README.md). A failure stops the publish.
     needs: release-please
