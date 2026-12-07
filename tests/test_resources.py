@@ -442,6 +442,17 @@ def test_the_sync_and_async_clients_have_the_same_methods() -> None:
             assert list(sig_sync.parameters) == list(sig_async.parameters), f"{resource}.{method}"
 
 
+
+@pytest.mark.parametrize("mode", MODES)
+def test_status_needs_no_api_key(mode: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("RENDOBAR_API_KEY", raising=False)
+    recorder = Recorder(json_response(*answer("getServiceStatus")))
+    client = (Rendobar if mode == "sync" else AsyncRendobar)(base_url="https://api.test")
+    _install(client._core._client_wrapper.httpx_client.httpx_client, recorder)  # noqa: SLF001
+    assert isinstance(run(client.status()), ServiceStatus)
+    assert [sent.path for sent in recorder.sent] == ["/status"]
+
+
 # ── reading: one model per resource, tolerant of a newer API ──────────
 
 @pytest.mark.parametrize("mode", MODES)
