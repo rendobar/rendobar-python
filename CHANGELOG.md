@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.3.0...rendobar-v0.4.0) (2026-12-07)
+
+
+### Features
+
+* regenerate from the published spec and add status() ([#9](https://github.com/rendobar/rendobar-python/issues/9)) ([4eb9903](https://github.com/rendobar/rendobar-python/commit/4eb99035cc3d565f19f1292bc1d1ffd3f1d8cdb8))
+
 ## [0.3.0](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.2.0...rendobar-v0.3.0) (2026-11-29)
 
 
