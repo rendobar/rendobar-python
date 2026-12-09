@@ -7,7 +7,7 @@
     "package_name": "rendobar",
     "use_typeddict_requests": true
   },
-  "originGitCommit": "fedaff5ba37251275bfc7608443ca675bcc0889e",
+  "originGitCommit": "27d451aec44a032838e0ee8b0d7a6928ac98fd7e",
   "originGitCommitIsDirty": true,
   "invokedBy": "ci",
   "ciProvider": "github"

@@ -7,10 +7,16 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .get_component_status_response import GetComponentStatusResponseParams
+    from .get_service_status_history_response import GetServiceStatusHistoryResponseParams
+    from .get_service_status_history_response_data import GetServiceStatusHistoryResponseDataParams
+    from .get_service_status_history_response_data_days_item import GetServiceStatusHistoryResponseDataDaysItemParams
     from .get_service_status_response import GetServiceStatusResponseParams
     from .get_service_status_response_data import GetServiceStatusResponseDataParams
 _dynamic_imports: typing.Dict[str, str] = {
     "GetComponentStatusResponseParams": ".get_component_status_response",
+    "GetServiceStatusHistoryResponseDataDaysItemParams": ".get_service_status_history_response_data_days_item",
+    "GetServiceStatusHistoryResponseDataParams": ".get_service_status_history_response_data",
+    "GetServiceStatusHistoryResponseParams": ".get_service_status_history_response",
     "GetServiceStatusResponseDataParams": ".get_service_status_response_data",
     "GetServiceStatusResponseParams": ".get_service_status_response",
 }
@@ -37,4 +43,11 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["GetComponentStatusResponseParams", "GetServiceStatusResponseDataParams", "GetServiceStatusResponseParams"]
+__all__ = [
+    "GetComponentStatusResponseParams",
+    "GetServiceStatusHistoryResponseDataDaysItemParams",
+    "GetServiceStatusHistoryResponseDataParams",
+    "GetServiceStatusHistoryResponseParams",
+    "GetServiceStatusResponseDataParams",
+    "GetServiceStatusResponseParams",
+]

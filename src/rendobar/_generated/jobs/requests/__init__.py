@@ -41,7 +41,7 @@ if typing.TYPE_CHECKING:
     from .list_jobs_response_meta import ListJobsResponseMetaParams
     from .retry_deliveries_response import RetryDeliveriesResponseParams
     from .retry_deliveries_response_data import RetryDeliveriesResponseDataParams
-    from .submit_job_request import SubmitJobRequestParams
+    from .submit_job_request_body import SubmitJobRequestBodyParams
     from .submit_job_response import SubmitJobResponseParams
     from .submit_job_response_data import SubmitJobResponseDataParams
 _dynamic_imports: typing.Dict[str, str] = {
@@ -80,7 +80,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListJobsResponseParams": ".list_jobs_response",
     "RetryDeliveriesResponseDataParams": ".retry_deliveries_response_data",
     "RetryDeliveriesResponseParams": ".retry_deliveries_response",
-    "SubmitJobRequestParams": ".submit_job_request",
+    "SubmitJobRequestBodyParams": ".submit_job_request_body",
     "SubmitJobResponseDataParams": ".submit_job_response_data",
     "SubmitJobResponseParams": ".submit_job_response",
 }
@@ -143,7 +143,7 @@ __all__ = [
     "ListJobsResponseParams",
     "RetryDeliveriesResponseDataParams",
     "RetryDeliveriesResponseParams",
-    "SubmitJobRequestParams",
+    "SubmitJobRequestBodyParams",
     "SubmitJobResponseDataParams",
     "SubmitJobResponseParams",
 ]

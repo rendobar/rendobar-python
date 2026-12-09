@@ -5,7 +5,7 @@ import typing
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from .raw_client import AsyncRawJobsClient, RawJobsClient
-from .requests.submit_job_request import SubmitJobRequestParams
+from .requests.submit_job_request_body import SubmitJobRequestBodyParams
 from .types.cancel_job_response import CancelJobResponse
 from .types.create_job_share_response import CreateJobShareResponse
 from .types.delete_job_share_response import DeleteJobShareResponse
@@ -187,14 +187,21 @@ class JobsClient:
         return _response.data
 
     def submit_job(
-        self, *, request: SubmitJobRequestParams, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        request: SubmitJobRequestBodyParams,
+        wait: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> SubmitJobResponse:
         """
-        Create a new media processing job. Specify the job type, input files, and processing parameters. Use GET /jobs/types to discover available types.
+        Create a new media processing job. Specify the job type, input files, and processing parameters. Use GET /jobs/types to discover available types. Any URL input also takes a completed job's output (`{ "job": "job_..." }`, `job://job_...` or its /dl/ link) and inline `data:image|audio|video/...;base64,` media up to 10 MB. With `wait`, a new job or an idempotent replay is answered 202 with the full job as GET /jobs/{id} returns it, once it is terminal or the wait runs out: read `data.status`.
 
         Parameters
         ----------
-        request : SubmitJobRequestParams
+        request : SubmitJobRequestBodyParams
+
+        wait : typing.Optional[int]
+            Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -220,7 +227,7 @@ class JobsClient:
             },
         )
         """
-        _response = self._raw_client.submit_job(request=request, request_options=request_options)
+        _response = self._raw_client.submit_job(request=request, wait=wait, request_options=request_options)
         return _response.data
 
     def get_job_stats(
@@ -257,7 +264,9 @@ class JobsClient:
         _response = self._raw_client.get_job_stats(window=window, request_options=request_options)
         return _response.data
 
-    def get_job(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> GetJobResponse:
+    def get_job(
+        self, id: str, *, wait: typing.Optional[int] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetJobResponse:
         """
         Retrieve details of a specific job. If the job is complete with an output, includes a download URL.
 
@@ -265,6 +274,9 @@ class JobsClient:
         ----------
         id : str
             Job ID (e.g., job_abc123)
+
+        wait : typing.Optional[int]
+            Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -285,7 +297,7 @@ class JobsClient:
             id="id",
         )
         """
-        _response = self._raw_client.get_job(id, request_options=request_options)
+        _response = self._raw_client.get_job(id, wait=wait, request_options=request_options)
         return _response.data
 
     def retry_deliveries(
@@ -859,14 +871,21 @@ class AsyncJobsClient:
         return _response.data
 
     async def submit_job(
-        self, *, request: SubmitJobRequestParams, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        request: SubmitJobRequestBodyParams,
+        wait: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> SubmitJobResponse:
         """
-        Create a new media processing job. Specify the job type, input files, and processing parameters. Use GET /jobs/types to discover available types.
+        Create a new media processing job. Specify the job type, input files, and processing parameters. Use GET /jobs/types to discover available types. Any URL input also takes a completed job's output (`{ "job": "job_..." }`, `job://job_...` or its /dl/ link) and inline `data:image|audio|video/...;base64,` media up to 10 MB. With `wait`, a new job or an idempotent replay is answered 202 with the full job as GET /jobs/{id} returns it, once it is terminal or the wait runs out: read `data.status`.
 
         Parameters
         ----------
-        request : SubmitJobRequestParams
+        request : SubmitJobRequestBodyParams
+
+        wait : typing.Optional[int]
+            Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -900,7 +919,7 @@ class AsyncJobsClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.submit_job(request=request, request_options=request_options)
+        _response = await self._raw_client.submit_job(request=request, wait=wait, request_options=request_options)
         return _response.data
 
     async def get_job_stats(
@@ -945,7 +964,9 @@ class AsyncJobsClient:
         _response = await self._raw_client.get_job_stats(window=window, request_options=request_options)
         return _response.data
 
-    async def get_job(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> GetJobResponse:
+    async def get_job(
+        self, id: str, *, wait: typing.Optional[int] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetJobResponse:
         """
         Retrieve details of a specific job. If the job is complete with an output, includes a download URL.
 
@@ -953,6 +974,9 @@ class AsyncJobsClient:
         ----------
         id : str
             Job ID (e.g., job_abc123)
+
+        wait : typing.Optional[int]
+            Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -981,7 +1005,7 @@ class AsyncJobsClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.get_job(id, request_options=request_options)
+        _response = await self._raw_client.get_job(id, wait=wait, request_options=request_options)
         return _response.data
 
     async def retry_deliveries(

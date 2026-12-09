@@ -406,6 +406,17 @@ class RawWebhooksClient:
                         ),
                     ),
                 )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -495,7 +506,7 @@ class RawWebhooksClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[TestWebhookEndpointResponse]:
         """
-        Send a test webhook event to the endpoint. Works even if the endpoint is disabled. Rate limited to 10 per minute per organization.
+        Send a test webhook event to the endpoint. Works even if the endpoint is disabled. Rate limited to 10 per minute per organization, shared with manual retries.
 
         Parameters
         ----------
@@ -656,7 +667,7 @@ class RawWebhooksClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[RetryWebhookDeliveryResponse]:
         """
-        Manually retry a failed or cancelled webhook delivery. The delivery is re-enqueued for processing.
+        Manually retry a failed or cancelled webhook delivery. The delivery is re-enqueued for processing, even to a disabled endpoint. Shares the limit of 10 per minute per organization with test events.
 
         Parameters
         ----------
@@ -710,6 +721,17 @@ class RawWebhooksClient:
                 )
             if _response.status_code == 409:
                 raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ErrorResponse,
@@ -1098,6 +1120,17 @@ class AsyncRawWebhooksClient:
                         ),
                     ),
                 )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -1187,7 +1220,7 @@ class AsyncRawWebhooksClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[TestWebhookEndpointResponse]:
         """
-        Send a test webhook event to the endpoint. Works even if the endpoint is disabled. Rate limited to 10 per minute per organization.
+        Send a test webhook event to the endpoint. Works even if the endpoint is disabled. Rate limited to 10 per minute per organization, shared with manual retries.
 
         Parameters
         ----------
@@ -1348,7 +1381,7 @@ class AsyncRawWebhooksClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[RetryWebhookDeliveryResponse]:
         """
-        Manually retry a failed or cancelled webhook delivery. The delivery is re-enqueued for processing.
+        Manually retry a failed or cancelled webhook delivery. The delivery is re-enqueued for processing, even to a disabled endpoint. Shares the limit of 10 per minute per organization with test events.
 
         Parameters
         ----------
@@ -1402,6 +1435,17 @@ class AsyncRawWebhooksClient:
                 )
             if _response.status_code == 409:
                 raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ErrorResponse,

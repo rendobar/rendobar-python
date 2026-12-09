@@ -6,6 +6,7 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from .raw_client import AsyncRawStatusClient, RawStatusClient
 from .types.get_component_status_response import GetComponentStatusResponse
+from .types.get_service_status_history_response import GetServiceStatusHistoryResponse
 from .types.get_service_status_response import GetServiceStatusResponse
 
 
@@ -50,6 +51,34 @@ class StatusClient:
         client.status.get_service_status()
         """
         _response = self._raw_client.get_service_status(request_options=request_options)
+        return _response.data
+
+    def get_service_status_history(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetServiceStatusHistoryResponse:
+        """
+        The worst overall status of each UTC day over the last 30 days, oldest first. Only days with a record are listed. Public, no credential required.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetServiceStatusHistoryResponse
+            One entry per recorded day
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.status.get_service_status_history()
+        """
+        _response = self._raw_client.get_service_status_history(request_options=request_options)
         return _response.data
 
     def get_component_status(
@@ -135,6 +164,42 @@ class AsyncStatusClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.get_service_status(request_options=request_options)
+        return _response.data
+
+    async def get_service_status_history(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetServiceStatusHistoryResponse:
+        """
+        The worst overall status of each UTC day over the last 30 days, oldest first. Only days with a record are listed. Public, no credential required.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetServiceStatusHistoryResponse
+            One entry per recorded day
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.status.get_service_status_history()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_service_status_history(request_options=request_options)
         return _response.data
 
     async def get_component_status(
