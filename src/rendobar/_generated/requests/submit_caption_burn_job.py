@@ -42,6 +42,11 @@ class SubmitCaptionBurnJobParams(typing_extensions.TypedDict):
     A short name for this job, such as "Trim intro for episode 12". Shown in the dashboard and returned with the job as `label`.
     """
 
+    wait: typing_extensions.NotRequired[int]
+    """
+    Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
+    """
+
     destinations: typing_extensions.NotRequired[typing.Sequence[str]]
     """
     Where to deliver the output once the job completes, as storage://<id>[/<folder or path template>]. A bare id uses the connection's output path template. A folder (storage://prod-media/exports) keeps that template's file name inside the folder. A path containing a token ({job_id} {ext} {source_name} {date}) or ending in a file name is used as written. The whole output is delivered: a single file at that path, a multi-file output as a folder named after that path without its extension, and any structured data as a .json file with the same name (the whole path when the job returns only data).

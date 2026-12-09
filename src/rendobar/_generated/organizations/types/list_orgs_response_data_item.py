@@ -25,6 +25,11 @@ class ListOrgsResponseDataItem(UniversalBaseModel):
     Where to load the workspace logo (GET /orgs/{id}/logo), or null when it has none. The query string changes when the logo does.
     """
 
+    plan: str = pydantic.Field()
+    """
+    The workspace's plan ID (free|pro|studio|max), the same as subscription.planId on GET /orgs/current
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

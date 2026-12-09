@@ -12,7 +12,7 @@ from ...requests.submit_image_edit_job import SubmitImageEditJobParams
 from ...requests.submit_image_generate_job import SubmitImageGenerateJobParams
 from ...requests.submit_image_upscale_job import SubmitImageUpscaleJobParams
 
-SubmitJobRequestParams = typing.Union[
+SubmitJobRequestBodyParams = typing.Union[
     SubmitCaptionBurnJobParams,
     SubmitCaptionsAnimateJobParams,
     SubmitCompressTargetJobParams,

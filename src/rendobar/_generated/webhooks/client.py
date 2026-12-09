@@ -270,7 +270,7 @@ class WebhooksClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> TestWebhookEndpointResponse:
         """
-        Send a test webhook event to the endpoint. Works even if the endpoint is disabled. Rate limited to 10 per minute per organization.
+        Send a test webhook event to the endpoint. Works even if the endpoint is disabled. Rate limited to 10 per minute per organization, shared with manual retries.
 
         Parameters
         ----------
@@ -365,7 +365,7 @@ class WebhooksClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> RetryWebhookDeliveryResponse:
         """
-        Manually retry a failed or cancelled webhook delivery. The delivery is re-enqueued for processing.
+        Manually retry a failed or cancelled webhook delivery. The delivery is re-enqueued for processing, even to a disabled endpoint. Shares the limit of 10 per minute per organization with test events.
 
         Parameters
         ----------
@@ -690,7 +690,7 @@ class AsyncWebhooksClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> TestWebhookEndpointResponse:
         """
-        Send a test webhook event to the endpoint. Works even if the endpoint is disabled. Rate limited to 10 per minute per organization.
+        Send a test webhook event to the endpoint. Works even if the endpoint is disabled. Rate limited to 10 per minute per organization, shared with manual retries.
 
         Parameters
         ----------
@@ -801,7 +801,7 @@ class AsyncWebhooksClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> RetryWebhookDeliveryResponse:
         """
-        Manually retry a failed or cancelled webhook delivery. The delivery is re-enqueued for processing.
+        Manually retry a failed or cancelled webhook delivery. The delivery is re-enqueued for processing, even to a disabled endpoint. Shares the limit of 10 per minute per organization with test events.
 
         Parameters
         ----------

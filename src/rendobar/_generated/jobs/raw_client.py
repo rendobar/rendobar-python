@@ -20,7 +20,7 @@ from ..errors.payment_required_error import PaymentRequiredError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..types.error_response import ErrorResponse
-from .requests.submit_job_request import SubmitJobRequestParams
+from .requests.submit_job_request_body import SubmitJobRequestBodyParams
 from .types.cancel_job_response import CancelJobResponse
 from .types.create_job_share_response import CreateJobShareResponse
 from .types.delete_job_share_response import DeleteJobShareResponse
@@ -269,14 +269,21 @@ class RawJobsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def submit_job(
-        self, *, request: SubmitJobRequestParams, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        request: SubmitJobRequestBodyParams,
+        wait: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[SubmitJobResponse]:
         """
-        Create a new media processing job. Specify the job type, input files, and processing parameters. Use GET /jobs/types to discover available types.
+        Create a new media processing job. Specify the job type, input files, and processing parameters. Use GET /jobs/types to discover available types. Any URL input also takes a completed job's output (`{ "job": "job_..." }`, `job://job_...` or its /dl/ link) and inline `data:image|audio|video/...;base64,` media up to 10 MB. With `wait`, a new job or an idempotent replay is answered 202 with the full job as GET /jobs/{id} returns it, once it is terminal or the wait runs out: read `data.status`.
 
         Parameters
         ----------
-        request : SubmitJobRequestParams
+        request : SubmitJobRequestBodyParams
+
+        wait : typing.Optional[int]
+            Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -289,9 +296,15 @@ class RawJobsClient:
         _response = self._client_wrapper.httpx_client.request(
             "jobs",
             method="POST",
+            params={
+                "wait": wait,
+            },
             json=convert_and_respect_annotation_metadata(
-                object_=request, annotation=SubmitJobRequestParams, direction="write"
+                object_=request, annotation=SubmitJobRequestBodyParams, direction="write"
             ),
+            headers={
+                "content-type": "application/json",
+            },
             request_options=request_options,
             omit=OMIT,
         )
@@ -441,7 +454,7 @@ class RawJobsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def get_job(
-        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self, id: str, *, wait: typing.Optional[int] = None, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[GetJobResponse]:
         """
         Retrieve details of a specific job. If the job is complete with an output, includes a download URL.
@@ -450,6 +463,9 @@ class RawJobsClient:
         ----------
         id : str
             Job ID (e.g., job_abc123)
+
+        wait : typing.Optional[int]
+            Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -462,6 +478,9 @@ class RawJobsClient:
         _response = self._client_wrapper.httpx_client.request(
             f"jobs/{encode_path_param(id)}",
             method="GET",
+            params={
+                "wait": wait,
+            },
             request_options=request_options,
         )
         try:
@@ -1533,14 +1552,21 @@ class AsyncRawJobsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def submit_job(
-        self, *, request: SubmitJobRequestParams, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        request: SubmitJobRequestBodyParams,
+        wait: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[SubmitJobResponse]:
         """
-        Create a new media processing job. Specify the job type, input files, and processing parameters. Use GET /jobs/types to discover available types.
+        Create a new media processing job. Specify the job type, input files, and processing parameters. Use GET /jobs/types to discover available types. Any URL input also takes a completed job's output (`{ "job": "job_..." }`, `job://job_...` or its /dl/ link) and inline `data:image|audio|video/...;base64,` media up to 10 MB. With `wait`, a new job or an idempotent replay is answered 202 with the full job as GET /jobs/{id} returns it, once it is terminal or the wait runs out: read `data.status`.
 
         Parameters
         ----------
-        request : SubmitJobRequestParams
+        request : SubmitJobRequestBodyParams
+
+        wait : typing.Optional[int]
+            Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1553,9 +1579,15 @@ class AsyncRawJobsClient:
         _response = await self._client_wrapper.httpx_client.request(
             "jobs",
             method="POST",
+            params={
+                "wait": wait,
+            },
             json=convert_and_respect_annotation_metadata(
-                object_=request, annotation=SubmitJobRequestParams, direction="write"
+                object_=request, annotation=SubmitJobRequestBodyParams, direction="write"
             ),
+            headers={
+                "content-type": "application/json",
+            },
             request_options=request_options,
             omit=OMIT,
         )
@@ -1705,7 +1737,7 @@ class AsyncRawJobsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def get_job(
-        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+        self, id: str, *, wait: typing.Optional[int] = None, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[GetJobResponse]:
         """
         Retrieve details of a specific job. If the job is complete with an output, includes a download URL.
@@ -1714,6 +1746,9 @@ class AsyncRawJobsClient:
         ----------
         id : str
             Job ID (e.g., job_abc123)
+
+        wait : typing.Optional[int]
+            Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1726,6 +1761,9 @@ class AsyncRawJobsClient:
         _response = await self._client_wrapper.httpx_client.request(
             f"jobs/{encode_path_param(id)}",
             method="GET",
+            params={
+                "wait": wait,
+            },
             request_options=request_options,
         )
         try:
