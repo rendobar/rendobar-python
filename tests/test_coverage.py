@@ -69,6 +69,7 @@ SKIP: Dict[str, str] = {
     "POST /upload-sessions/{token}/files/{assetId}/complete": "MCP upload page: authed by the session token, not an API key",
     "POST /upload-sessions/{token}/done": "MCP upload page: authed by the session token, not an API key",
     "GET /status/{component}": "uptime-monitor view that answers 503 when degraded; status() carries every component",
+    "GET /status/history": "the status page's 30-day strip of daily worst status; status() carries the live state",
     "GET /orgs/{id}/logo": "serves the workspace logo image to dashboard <img> tags from the logoUrl GET /orgs returns; no SDK use",
 }
 
