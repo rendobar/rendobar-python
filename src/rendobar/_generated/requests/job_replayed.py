@@ -14,6 +14,11 @@ class JobReplayedParams(typing_extensions.TypedDict):
     That job's current status: any of waiting, dispatched, running, complete, failed, cancelled
     """
 
+    terminal: bool
+    """
+    Whether that job has reached a final state, as on GET /jobs/{id}
+    """
+
     idempotent: bool
     """
     This submit replayed an earlier one instead of creating a job

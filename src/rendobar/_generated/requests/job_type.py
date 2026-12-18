@@ -17,6 +17,11 @@ class JobTypeParams(typing_extensions.TypedDict):
     Category tag
     """
 
+    label: str
+    """
+    Display name in sentence case, for pickers and listings, e.g. "Run an FFmpeg command"
+    """
+
     summary: str
     """
     Short description

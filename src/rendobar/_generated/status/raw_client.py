@@ -14,6 +14,7 @@ from ..errors.not_found_error import NotFoundError
 from ..errors.service_unavailable_error import ServiceUnavailableError
 from ..types.error_response import ErrorResponse
 from .types.get_component_status_response import GetComponentStatusResponse
+from .types.get_service_status_history_response import GetServiceStatusHistoryResponse
 from .types.get_service_status_response import GetServiceStatusResponse
 from pydantic import ValidationError
 
@@ -49,6 +50,46 @@ class RawStatusClient:
                     GetServiceStatusResponse,
                     parse_obj_as(
                         type_=GetServiceStatusResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def get_service_status_history(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[GetServiceStatusHistoryResponse]:
+        """
+        The worst overall status of each UTC day over the last 30 days, oldest first. Only days with a record are listed. Public, no credential required.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[GetServiceStatusHistoryResponse]
+            One entry per recorded day
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "status/history",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetServiceStatusHistoryResponse,
+                    parse_obj_as(
+                        type_=GetServiceStatusHistoryResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -159,6 +200,46 @@ class AsyncRawStatusClient:
                     GetServiceStatusResponse,
                     parse_obj_as(
                         type_=GetServiceStatusResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_service_status_history(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[GetServiceStatusHistoryResponse]:
+        """
+        The worst overall status of each UTC day over the last 30 days, oldest first. Only days with a record are listed. Public, no credential required.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[GetServiceStatusHistoryResponse]
+            One entry per recorded day
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "status/history",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetServiceStatusHistoryResponse,
+                    parse_obj_as(
+                        type_=GetServiceStatusHistoryResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

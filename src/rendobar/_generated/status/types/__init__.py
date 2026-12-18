@@ -7,11 +7,21 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .get_component_status_response import GetComponentStatusResponse
+    from .get_service_status_history_response import GetServiceStatusHistoryResponse
+    from .get_service_status_history_response_data import GetServiceStatusHistoryResponseData
+    from .get_service_status_history_response_data_days_item import GetServiceStatusHistoryResponseDataDaysItem
+    from .get_service_status_history_response_data_days_item_status import (
+        GetServiceStatusHistoryResponseDataDaysItemStatus,
+    )
     from .get_service_status_response import GetServiceStatusResponse
     from .get_service_status_response_data import GetServiceStatusResponseData
     from .get_service_status_response_data_status import GetServiceStatusResponseDataStatus
 _dynamic_imports: typing.Dict[str, str] = {
     "GetComponentStatusResponse": ".get_component_status_response",
+    "GetServiceStatusHistoryResponse": ".get_service_status_history_response",
+    "GetServiceStatusHistoryResponseData": ".get_service_status_history_response_data",
+    "GetServiceStatusHistoryResponseDataDaysItem": ".get_service_status_history_response_data_days_item",
+    "GetServiceStatusHistoryResponseDataDaysItemStatus": ".get_service_status_history_response_data_days_item_status",
     "GetServiceStatusResponse": ".get_service_status_response",
     "GetServiceStatusResponseData": ".get_service_status_response_data",
     "GetServiceStatusResponseDataStatus": ".get_service_status_response_data_status",
@@ -41,6 +51,10 @@ def __dir__():
 
 __all__ = [
     "GetComponentStatusResponse",
+    "GetServiceStatusHistoryResponse",
+    "GetServiceStatusHistoryResponseData",
+    "GetServiceStatusHistoryResponseDataDaysItem",
+    "GetServiceStatusHistoryResponseDataDaysItemStatus",
     "GetServiceStatusResponse",
     "GetServiceStatusResponseData",
     "GetServiceStatusResponseDataStatus",

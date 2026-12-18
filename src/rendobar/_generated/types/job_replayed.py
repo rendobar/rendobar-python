@@ -17,6 +17,11 @@ class JobReplayed(UniversalBaseModel):
     That job's current status: any of waiting, dispatched, running, complete, failed, cancelled
     """
 
+    terminal: bool = pydantic.Field()
+    """
+    Whether that job has reached a final state, as on GET /jobs/{id}
+    """
+
     idempotent: bool = pydantic.Field()
     """
     This submit replayed an earlier one instead of creating a job

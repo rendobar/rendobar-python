@@ -19,3 +19,8 @@ class JobCompletedOnSubmitParams(typing_extensions.TypedDict):
     """
     Data URL of the result
     """
+
+    terminal: bool
+    """
+    Whether the job has reached a final state, as on GET /jobs/{id}. Always true here.
+    """

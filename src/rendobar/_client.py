@@ -80,7 +80,7 @@ from ._generated.core.api_error import ApiError as _GeneratedApiError
 from ._generated.core.parse_error import ParsingError as _GeneratedParsingError
 from ._generated.core.request_options import RequestOptions
 from ._generated.core.serialization import convert_and_respect_annotation_metadata
-from ._generated.jobs.requests.submit_job_request import SubmitJobRequestParams
+from ._generated.jobs.requests.submit_job_request_body import SubmitJobRequestBodyParams
 from ._generated.types.job import Job as _Job
 from ._models import (
     KNOWN_STATUSES,
@@ -320,7 +320,7 @@ def submit_body(
 # The core's submit_job serialises its `request` through the whole submit union, which renames
 # any key that matches a field of any job type. The SDK sends its own body instead, as the
 # request's extra body parameters, over an empty request that the union leaves empty.
-_EMPTY_REQUEST = cast(SubmitJobRequestParams, {})  # an empty dict serialises to nothing; it is never read
+_EMPTY_REQUEST = cast(SubmitJobRequestBodyParams, {})  # an empty dict serialises to nothing; it is never read
 
 
 def status_filter(status: Optional[str]) -> RequestOptions:

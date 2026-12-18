@@ -15,3 +15,8 @@ class ListOrgsResponseDataItemParams(typing_extensions.TypedDict):
     """
     Where to load the workspace logo (GET /orgs/{id}/logo), or null when it has none. The query string changes when the logo does.
     """
+
+    plan: str
+    """
+    The workspace's plan ID (free|pro|studio|max), the same as subscription.planId on GET /orgs/current
+    """

@@ -306,7 +306,7 @@ MIXED_PAGE = {
 PAGES = {
     "GET /jobs": (200, MIXED_PAGE),
     "GET /jobs/job_2": (200, {"data": job("job_2", "paused")}),
-    "POST /jobs": (201, {"data": {"id": "job_9", "status": "paused"}}),
+    "POST /jobs": (201, {"data": {"id": "job_9", "status": "paused", "terminal": False}}),
     "POST /jobs/job_2/cancel": (200, {"data": {"id": "job_2", "status": "paused", "idempotent": "not a bool"}}),
 }
 
@@ -429,7 +429,7 @@ def test_submit_retries_reuse_one_idempotency_key() -> None:
         keys.append(json.loads(request.content)["idempotencyKey"])
         if len(keys) == 1:
             return httpx.Response(502, json={"error": {"code": "BAD_GATEWAY", "message": "x"}}, headers={"Retry-After": "0"})
-        return httpx.Response(201, json={"data": {"id": "job_1", "status": "waiting", "idempotent": True}})
+        return httpx.Response(201, json={"data": {"id": "job_1", "status": "waiting", "terminal": False, "idempotent": True}})
 
     asyncio.run(async_client(handle).jobs.create({"type": "ffprobe", "params": {"command": "x"}}))
     assert len(keys) == 2 and keys[0] == keys[1]
@@ -478,7 +478,7 @@ def test_models_carry_their_public_names() -> None:
         assert getattr(rendobar, name) is cls and name in rendobar.__all__
         assert cls.__name__ == name and cls.__qualname__ == name
         assert typing.get_type_hints(cls)  # annotations still resolve in the generated module
-    created = sync_client(routes({"POST /jobs": (201, {"data": {"id": "job_9", "status": "waiting"}})})).jobs.create({"type": "ffprobe", "params": {"command": "x"}})
+    created = sync_client(routes({"POST /jobs": (201, {"data": {"id": "job_9", "status": "waiting", "terminal": False}})})).jobs.create({"type": "ffprobe", "params": {"command": "x"}})
     assert type(created).__name__ == "JobCreated" and repr(created).startswith("JobCreated(")
     running = sync_client(routes({"GET /jobs/job_1": (200, {"data": job("job_1", "running")})})).jobs.get("job_1")
     assert isinstance(running, rendobar.JobRunning) and pickle.loads(pickle.dumps(running)) == running
@@ -687,7 +687,7 @@ def test_a_submit_sends_the_wire_names_and_only_what_was_set() -> None:
 
     def handle(request: httpx.Request) -> httpx.Response:
         sent.append(json.loads(request.content))
-        return httpx.Response(201, json={"data": {"id": "job_1", "status": "waiting"}})
+        return httpx.Response(201, json={"data": {"id": "job_1", "status": "waiting", "terminal": False}})
 
     rb = sync_client(handle)
     rb.jobs.create({"type": "ffprobe", "params": {"command": "x"}}, idempotency_key="k1", label="probe",
@@ -809,9 +809,9 @@ def test_async_download_streams_too() -> None:
 # ── round five: the named spec components ─────────────────────────────
 
 @pytest.mark.parametrize("status, data, kind", [
-    (201, {"id": "job_1", "status": "waiting"}, "JobCreated"),
-    (200, {"id": "job_1", "status": "complete", "url": "data:application/json,{}"}, "JobCompletedOnSubmit"),
-    (200, {"id": "job_1", "status": "running", "idempotent": True}, "JobReplayed"),
+    (201, {"id": "job_1", "status": "waiting", "terminal": False}, "JobCreated"),
+    (200, {"id": "job_1", "status": "complete", "terminal": True, "url": "data:application/json,{}"}, "JobCompletedOnSubmit"),
+    (200, {"id": "job_1", "status": "running", "terminal": False, "idempotent": True}, "JobReplayed"),
 ])
 def test_a_submit_is_typed_by_its_status_code(status: int, data: Dict[str, Any], kind: str) -> None:
     created = sync_client(routes({"POST /jobs": (status, {"data": data})})).jobs.create({"type": "ffprobe", "params": {"command": "x"}})
@@ -847,7 +847,7 @@ def _sent_body(job: Any) -> Dict[str, Any]:
 
     def handle(request: httpx.Request) -> httpx.Response:
         sent.append(json.loads(request.content))
-        return httpx.Response(201, json={"data": {"id": "job_1", "status": "waiting"}})
+        return httpx.Response(201, json={"data": {"id": "job_1", "status": "waiting", "terminal": False}})
 
     sync_client(handle).jobs.create(job, idempotency_key="k")
     return sent[0]
