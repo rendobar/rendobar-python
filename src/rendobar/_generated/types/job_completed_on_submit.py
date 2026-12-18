@@ -23,6 +23,11 @@ class JobCompletedOnSubmit(UniversalBaseModel):
     Data URL of the result
     """
 
+    terminal: bool = pydantic.Field()
+    """
+    Whether the job has reached a final state, as on GET /jobs/{id}. Always true here.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

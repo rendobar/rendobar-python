@@ -19,6 +19,11 @@ class JobType(UniversalBaseModel):
     Category tag
     """
 
+    label: str = pydantic.Field()
+    """
+    Display name in sentence case, for pickers and listings, e.g. "Run an FFmpeg command"
+    """
+
     summary: str = pydantic.Field()
     """
     Short description

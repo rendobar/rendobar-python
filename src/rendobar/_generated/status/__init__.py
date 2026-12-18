@@ -8,18 +8,32 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .types import (
         GetComponentStatusResponse,
+        GetServiceStatusHistoryResponse,
+        GetServiceStatusHistoryResponseData,
+        GetServiceStatusHistoryResponseDataDaysItem,
+        GetServiceStatusHistoryResponseDataDaysItemStatus,
         GetServiceStatusResponse,
         GetServiceStatusResponseData,
         GetServiceStatusResponseDataStatus,
     )
     from .requests import (
         GetComponentStatusResponseParams,
+        GetServiceStatusHistoryResponseDataDaysItemParams,
+        GetServiceStatusHistoryResponseDataParams,
+        GetServiceStatusHistoryResponseParams,
         GetServiceStatusResponseDataParams,
         GetServiceStatusResponseParams,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "GetComponentStatusResponse": ".types",
     "GetComponentStatusResponseParams": ".requests",
+    "GetServiceStatusHistoryResponse": ".types",
+    "GetServiceStatusHistoryResponseData": ".types",
+    "GetServiceStatusHistoryResponseDataDaysItem": ".types",
+    "GetServiceStatusHistoryResponseDataDaysItemParams": ".requests",
+    "GetServiceStatusHistoryResponseDataDaysItemStatus": ".types",
+    "GetServiceStatusHistoryResponseDataParams": ".requests",
+    "GetServiceStatusHistoryResponseParams": ".requests",
     "GetServiceStatusResponse": ".types",
     "GetServiceStatusResponseData": ".types",
     "GetServiceStatusResponseDataParams": ".requests",
@@ -52,6 +66,13 @@ def __dir__():
 __all__ = [
     "GetComponentStatusResponse",
     "GetComponentStatusResponseParams",
+    "GetServiceStatusHistoryResponse",
+    "GetServiceStatusHistoryResponseData",
+    "GetServiceStatusHistoryResponseDataDaysItem",
+    "GetServiceStatusHistoryResponseDataDaysItemParams",
+    "GetServiceStatusHistoryResponseDataDaysItemStatus",
+    "GetServiceStatusHistoryResponseDataParams",
+    "GetServiceStatusHistoryResponseParams",
     "GetServiceStatusResponse",
     "GetServiceStatusResponseData",
     "GetServiceStatusResponseDataParams",

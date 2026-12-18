@@ -14,3 +14,8 @@ class JobCreatedParams(typing_extensions.TypedDict):
     """
     Initial status
     """
+
+    terminal: bool
+    """
+    Whether the job has reached a final state, as on GET /jobs/{id}. Always false for a new job.
+    """

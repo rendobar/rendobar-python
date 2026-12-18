@@ -49,7 +49,7 @@ class OrganizationsClient:
 
     def list_orgs(self, *, request_options: typing.Optional[RequestOptions] = None) -> ListOrgsResponse:
         """
-        Returns all organizations the authenticated user is a member of, with their role in each.
+        Returns all organizations the authenticated user is a member of, with their role and plan in each, in the order they were joined.
 
         Parameters
         ----------
@@ -699,7 +699,7 @@ class AsyncOrganizationsClient:
 
     async def list_orgs(self, *, request_options: typing.Optional[RequestOptions] = None) -> ListOrgsResponse:
         """
-        Returns all organizations the authenticated user is a member of, with their role in each.
+        Returns all organizations the authenticated user is a member of, with their role and plan in each, in the order they were joined.
 
         Parameters
         ----------

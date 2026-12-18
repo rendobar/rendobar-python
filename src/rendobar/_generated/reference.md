@@ -286,7 +286,7 @@ client.jobs.list_jobs(
 <dl>
 <dd>
 
-Create a new media processing job. Specify the job type, input files, and processing parameters. Use GET /jobs/types to discover available types.
+Create a new media processing job. Specify the job type, input files, and processing parameters. Use GET /jobs/types to discover available types. Any URL input also takes a completed job's output (`{ "job": "job_..." }`, `job://job_...` or its /dl/ link) and inline `data:image|audio|video/...;base64,` media up to 10 MB. With `wait`, a new job or an idempotent replay is answered 202 with the full job as GET /jobs/{id} returns it, once it is terminal or the wait runs out: read `data.status`.
 </dd>
 </dl>
 </dd>
@@ -332,7 +332,15 @@ client.jobs.submit_job(
 <dl>
 <dd>
 
-**request:** `SubmitJobRequest` 
+**request:** `SubmitJobRequestBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**wait:** `typing.Optional[int]` — Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
     
 </dd>
 </dl>
@@ -477,6 +485,14 @@ client.jobs.get_job(
 <dd>
 
 **id:** `str` — Job ID (e.g., job_abc123)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**wait:** `typing.Optional[int]` — Seconds (0 to 45) to hold the response until the job is complete, failed or cancelled. When the time runs out the job is returned as it stands, never an error: poll GET /jobs/{id} again. Do not resubmit.
     
 </dd>
 </dl>
@@ -1477,6 +1493,69 @@ client = GeneratedClient(
 )
 
 client.status.get_service_status()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.status.<a href="src/rendobar/status/client.py">get_service_status_history</a>() -> GetServiceStatusHistoryResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The worst overall status of each UTC day over the last 30 days, oldest first. Only days with a record are listed. Public, no credential required.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.status.get_service_status_history()
 
 ```
 </dd>
@@ -4001,7 +4080,7 @@ client.notifications.mark_notifications_read(
 <dl>
 <dd>
 
-Returns all organizations the authenticated user is a member of, with their role in each.
+Returns all organizations the authenticated user is a member of, with their role and plan in each, in the order they were joined.
 </dd>
 </dl>
 </dd>
@@ -7336,7 +7415,7 @@ client.webhooks.rotate_webhook_secret(
 <dl>
 <dd>
 
-Send a test webhook event to the endpoint. Works even if the endpoint is disabled. Rate limited to 10 per minute per organization.
+Send a test webhook event to the endpoint. Works even if the endpoint is disabled. Rate limited to 10 per minute per organization, shared with manual retries.
 </dd>
 </dl>
 </dd>
@@ -7520,7 +7599,7 @@ client.webhooks.list_webhook_deliveries()
 <dl>
 <dd>
 
-Manually retry a failed or cancelled webhook delivery. The delivery is re-enqueued for processing.
+Manually retry a failed or cancelled webhook delivery. The delivery is re-enqueued for processing, even to a disabled endpoint. Shares the limit of 10 per minute per organization with test events.
 </dd>
 </dl>
 </dd>

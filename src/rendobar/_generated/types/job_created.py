@@ -18,6 +18,11 @@ class JobCreated(UniversalBaseModel):
     Initial status
     """
 
+    terminal: bool = pydantic.Field()
+    """
+    Whether the job has reached a final state, as on GET /jobs/{id}. Always false for a new job.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:
