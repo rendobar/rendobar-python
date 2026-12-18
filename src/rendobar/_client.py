@@ -137,6 +137,7 @@ from ._version import __version__
 DEFAULT_BASE_URL = "https://api.rendobar.com"
 _DEFAULT_WAIT_TIMEOUT = 300.0  # seconds, until the job reports its own budget
 _WAIT_GRACE = 120.0  # headroom past the job's budget for upload and callback
+_SERVER_HOLD = 25  # longest `wait` (seconds) one poll asks the API to hold the response
 _APP_NAME = re.compile(r"^[A-Za-z0-9._+-]{1,32}$")
 _BACKOFF_BASE = 0.5  # seconds before the first retry with no Retry-After
 _BACKOFF_CAP = 8.0
@@ -329,6 +330,11 @@ def status_filter(status: Optional[str]) -> RequestOptions:
 
 def submit_options(body: Dict[str, object]) -> RequestOptions:
     return RequestOptions(additional_body_parameters=body)
+
+
+def hold_options(seconds: int) -> RequestOptions:
+    """The `wait` query parameter of `GET /jobs/{id}`: the API holds the answer until the job ends, or this many seconds pass."""
+    return RequestOptions(additional_query_parameters={"wait": seconds}) if seconds > 0 else RequestOptions()
 
 
 def job_filters(client: Optional[str], from_: Optional[int], to: Optional[int]) -> None:
@@ -597,6 +603,18 @@ class WaitPoll:
                 raise JobFailedError(job)
             return job
         return None
+
+    def hold(self, attempt_timeout: Optional[float]) -> int:
+        """Seconds the next poll asks the API to hold the response.
+
+        The whole seconds left before the deadline, at most 25, and 2 s under the
+        HTTP timeout of one attempt (None: no timeout) so the held answer still
+        arrives in time. 0 sends a plain read.
+        """
+        seconds = min(_SERVER_HOLD, int(self.clock.remaining()))
+        if attempt_timeout is not None:
+            seconds = min(seconds, int(attempt_timeout) - 2)
+        return max(seconds, 0)
 
     def pause(self, job: SomeJob) -> float:
         self.clock.observe(job)
@@ -887,9 +905,9 @@ class Jobs:
         """
         return self._get(job_id, None)
 
-    def _get(self, job_id: str, deadline: Optional[float]) -> SomeJob:
+    def _get(self, job_id: str, deadline: Optional[float], hold: int = 0) -> SomeJob:
         safe = path_segment("job_id", job_id)
-        return self._job("GET", f"/jobs/{safe}", lambda: self._raw.get_job(safe), deadline)
+        return self._job("GET", f"/jobs/{safe}", lambda: self._raw.get_job(safe, request_options=hold_options(hold)), deadline)
 
     def list(
         self,
@@ -1020,6 +1038,11 @@ class Jobs:
     ) -> FinishedJob:
         """Poll until the job is complete, failed or cancelled, and return it.
 
+        Each poll asks the API to hold the response until the job ends, for up to
+        25 seconds and never past the deadline, so a job that ends mid-poll is seen
+        at once. `interval` and `max_interval` only space the polls that come back
+        with the job still running.
+
         Args:
             job_id: The job to wait for.
             timeout: Seconds to wait before raising `WaitTimeoutError` (the job
@@ -1031,7 +1054,7 @@ class Jobs:
                 ends the wait. A status newer than this SDK ends the wait,
                 returned as an UnknownJob, when the job reports it is
                 `terminal`, and is polled until this bound when it is not.
-            interval: Seconds before the second poll. Each later pause is 1.5 times longer.
+            interval: Seconds to pause after a poll that comes back with the job still running. Each later pause is 1.5 times longer.
             max_interval: The longest pause between polls, in seconds.
             on_progress: Called with the job after every poll.
             throw_on_failure: Raise `JobFailedError` when the job fails or is
@@ -1040,7 +1063,7 @@ class Jobs:
         wait_options(timeout, interval, max_interval)
         poll = WaitPoll(job_id, timeout=timeout, interval=interval, max_interval=max_interval, throw_on_failure=throw_on_failure)
         while True:
-            job = self._get(job_id, poll.clock.deadline)
+            job = self._get(job_id, poll.clock.deadline, poll.hold(self._client._http.timeout.read))
             if on_progress is not None:
                 on_progress(job)
             done = poll.finished(job)
@@ -1092,7 +1115,7 @@ class Jobs:
             force_async: Queue the job even when its type can finish during the request.
             timeout: Seconds to wait (see `jobs.wait()`). Default: five minutes,
                 extended to the job's own execution budget once it reports one.
-            interval: Seconds before the second poll. Each later pause is 1.5 times longer.
+            interval: Seconds to pause after a poll that comes back with the job still running. Each later pause is 1.5 times longer.
             max_interval: The longest pause between polls, in seconds.
             on_progress: Called with the job after every poll.
             throw_on_failure: Raise `JobFailedError` when the job fails or is cancelled. Default: True.

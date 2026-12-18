@@ -369,6 +369,14 @@ def test_c34_a_wait_timeout_carries_the_last_job(parity_mock: None, rb: Rendobar
     assert info.value.job.id == "job_stuck" and info.value.job.status == "running"
 
 
+def test_wait_asks_the_api_to_hold_each_poll(parity_mock: None, rb: Rendobar) -> None:
+    recorder = recording(rb)
+    with pytest.raises(WaitTimeoutError):
+        rb.jobs.wait("job_stuck", timeout=3, interval=0.5)
+    waits = [r.url.params.get("wait") for r in recorder.requests]
+    assert waits[0] in ("2", "3") and waits[-1] is None  # never past the deadline; a plain read under a second
+
+
 def test_c35_wait_returns_a_cancelled_job_and_run_raises(parity_mock: None, rb: Rendobar) -> None:
     assert isinstance(rb.jobs.wait("job_cancelled"), JobCancelled)
     reset("?cancel_created=1")

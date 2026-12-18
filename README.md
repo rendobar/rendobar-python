@@ -125,12 +125,14 @@ rb.jobs.create(UntypedJob("your.new_job_type", {"option": "value"}))
 | `callback` | create, run | A URL Rendobar POSTs the job to when it ends: `{"url": ..., "headers": {...}, "verify": True}`. |
 | `force_async` | create, run | Queue the job even when its type can finish during the request. |
 | `timeout` | wait, run | Seconds to wait before `WaitTimeoutError`. Default described below. |
-| `interval` | wait, run | Seconds before the second poll (default 2). Each later pause is 1.5 times longer. |
+| `interval` | wait, run | Seconds to pause after a poll that comes back with the job still running (default 2). Each later pause is 1.5 times longer. |
 | `max_interval` | wait, run | The longest pause between polls, in seconds (default 10). |
 | `on_progress` | wait, run | Called with the job after every poll. |
 | `throw_on_failure` | wait, run | Raise `JobFailedError` when the job fails or is cancelled. Default `True` for `run()`, `False` for `wait()`, which then returns the failed job. |
 
 `jobs.wait()` with no `timeout` allows five minutes. Once the job reports its own execution budget (your plan's per-job limit), the wait extends to that budget plus two minutes, counted from the poll that saw it, so a long job is not cut off while it runs. Pass `timeout=` for a fixed bound.
+
+Each poll asks the API to hold the response until the job ends, for up to 25 seconds and never past that bound, so a job that ends mid-poll returns at once and a 60-second job takes about 3 requests. `interval` and `max_interval` only space the polls that come back with the job still running.
 
 ## Results
 

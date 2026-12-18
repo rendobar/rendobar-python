@@ -134,6 +134,39 @@ def test_poll_never_sleeps_past_the_deadline() -> None:
     assert p.pause(model("running")) == 1.0
 
 
+def test_poll_asks_the_api_to_hold_for_the_time_left_up_to_25_seconds() -> None:
+    clock = FakeClock()
+    p = poll(clock)
+    assert p.hold(30.0) == 25
+    assert p.hold(10.0) == 8  # 2 s under the HTTP timeout of one attempt
+    assert p.hold(2.0) == 0
+    assert p.hold(None) == 25  # a client built with no timeout
+    short = poll(clock, timeout=3.0)
+    assert short.hold(30.0) == 3
+    clock.now += 2.5
+    assert short.hold(30.0) == 0  # under a second left: a plain read
+    clock.now += 5
+    assert short.hold(30.0) == 0  # past the deadline
+
+
+def test_a_60_second_job_takes_3_polls_with_the_hold_and_10_without() -> None:
+    def polls(use_hold: bool) -> int:
+        clock = FakeClock()
+        p = poll(clock)
+        ends, count = clock.now + 60, 0
+        while True:
+            count += 1
+            if clock.now >= ends:
+                return count  # this poll sees the job ended
+            held = p.hold(30.0) if use_hold else 0
+            clock.now = min(ends, clock.now + held)  # the API answers when the job ends or the hold runs out
+            if clock.now >= ends:
+                return count
+            clock.now += p.pause(model("running"))
+
+    assert (polls(False), polls(True)) == (10, 3)
+
+
 def test_poll_returns_the_job_on_a_terminal_status() -> None:
     p = poll(FakeClock(), throw_on_failure=True)
     done = model("complete")
