@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.4.0...rendobar-v0.4.1) (2026-12-18)
+
+
+### Performance Improvements
+
+* let the API hold job wait polls ([#15](https://github.com/rendobar/rendobar-python/issues/15)) ([3b37533](https://github.com/rendobar/rendobar-python/commit/3b37533781953c478cb00db75d9be2630f8a3dac))
+
 ## [0.4.0](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.3.0...rendobar-v0.4.0) (2026-12-07)
 
 
