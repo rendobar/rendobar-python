@@ -14,12 +14,13 @@ from __future__ import annotations
 import inspect
 import io
 import re
-from typing import Any, Callable, Dict, List, Set, Tuple
+from typing import Any, Callable, Dict, List, Set, Tuple, get_args
 
 import httpx
 import pytest
 
 from rendobar import AsyncRendobar, Rendobar, RendobarError
+from rendobar._errors import ErrorCode
 from test_resources import CASES, SPEC, make, run, synth
 
 LATER = "not in this release (nor in @rendobar/sdk); a later minor adds it"
@@ -208,3 +209,10 @@ def test_every_operation_is_reachable_or_skipped(key: str, mode: str) -> None:
 
 def test_every_skip_entry_is_in_the_spec() -> None:
     assert set(SKIP) - set(OPERATIONS) == set(), "SKIP names operations fern/openapi.json no longer has"
+
+
+def test_every_error_code_in_the_specs_table_is_in_error_code() -> None:
+    table = SPEC["components"]["schemas"]["ErrorResponse"].get("x-rendobar-errors")
+    if not table:
+        pytest.skip("fern/openapi.json predates x-rendobar-errors: the check starts when the spec is refreshed")
+    assert {entry["code"] for entry in table} - set(get_args(ErrorCode)) == set(), "add these to ErrorCode in _errors.py"
