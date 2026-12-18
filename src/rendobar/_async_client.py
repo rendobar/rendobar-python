@@ -37,6 +37,7 @@ from ._client import (
     retry_delay,
     _EMPTY_REQUEST,
     submit_body,
+    hold_options,
     status_filter,
     submit_options,
     submitted,
@@ -243,9 +244,9 @@ class AsyncJobs:
         """The job now. A status newer than this SDK comes back as `UnknownJob`."""
         return await self._get(job_id, None)
 
-    async def _get(self, job_id: str, deadline: Optional[float]) -> SomeJob:
+    async def _get(self, job_id: str, deadline: Optional[float], hold: int = 0) -> SomeJob:
         safe = path_segment("job_id", job_id)
-        return await self._job("GET", f"/jobs/{safe}", lambda: self._raw.get_job(safe), deadline)
+        return await self._job("GET", f"/jobs/{safe}", lambda: self._raw.get_job(safe, request_options=hold_options(hold)), deadline)
 
     async def list(
         self,
@@ -360,6 +361,11 @@ class AsyncJobs:
     ) -> FinishedJob:
         """Poll until the job is complete, failed or cancelled, and return it.
 
+        Each poll asks the API to hold the response until the job ends, for up to
+        25 seconds and never past the deadline, so a job that ends mid-poll is seen
+        at once. `interval` and `max_interval` only space the polls that come back
+        with the job still running.
+
         Args:
             job_id: The job to wait for.
             timeout: Seconds to wait before raising `WaitTimeoutError` (the job
@@ -369,7 +375,7 @@ class AsyncJobs:
                 delivery, counted from the poll that saw it. A status newer
                 than this SDK ends the wait, returned as an UnknownJob, when the
                 job reports it is `terminal`, and is polled until this bound when it is not.
-            interval: Seconds before the second poll. Each later pause is 1.5 times longer.
+            interval: Seconds to pause after a poll that comes back with the job still running. Each later pause is 1.5 times longer.
             max_interval: The longest pause between polls, in seconds.
             on_progress: Called with the job after every poll.
             throw_on_failure: Raise `JobFailedError` when the job fails or is
@@ -379,7 +385,7 @@ class AsyncJobs:
         poll = WaitPoll(job_id, timeout=timeout, interval=interval, max_interval=max_interval,
                         throw_on_failure=throw_on_failure, clock=time.monotonic)
         while True:
-            job = await self._get(job_id, poll.clock.deadline)
+            job = await self._get(job_id, poll.clock.deadline, poll.hold(self._client._http.timeout.read))
             if on_progress is not None:
                 on_progress(job)
             done = poll.finished(job)
@@ -431,7 +437,7 @@ class AsyncJobs:
             force_async: Queue the job even when its type can finish during the request.
             timeout: Seconds to wait (see `jobs.wait()`). Default: five minutes,
                 extended to the job's own execution budget once it reports one.
-            interval: Seconds before the second poll. Each later pause is 1.5 times longer.
+            interval: Seconds to pause after a poll that comes back with the job still running. Each later pause is 1.5 times longer.
             max_interval: The longest pause between polls, in seconds.
             on_progress: Called with the job after every poll.
             throw_on_failure: Raise `JobFailedError` when the job fails or is cancelled. Default: True.
