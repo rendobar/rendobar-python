@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.4.1...rendobar-v0.5.0) (2026-12-18)
+
+
+### Features
+
+* add the API's newer error codes ([#18](https://github.com/rendobar/rendobar-python/issues/18)) ([242efce](https://github.com/rendobar/rendobar-python/commit/242efceefdeb97d8d186af26ff4af523836eab96))
+
 ## [0.4.1](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.4.0...rendobar-v0.4.1) (2026-12-18)
 
 
