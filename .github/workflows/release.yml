@@ -13,7 +13,7 @@ jobs:
       prs_created: ${{ steps.rp.outputs.prs_created }}
       prs: ${{ steps.rp.outputs.prs }}
     steps:
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
         id: rp
         with:
           # A PAT or app token makes the release PR trigger CI; GITHUB_TOKEN events do not.
@@ -50,7 +50,7 @@ jobs:
       contents: read
       id-token: write  # PyPI trusted publishing, no stored token. Only this job can mint one.
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
       - run: uv build
       - uses: pypa/gh-action-pypi-publish@release/v1  # attestations are on by default with trusted publishing
