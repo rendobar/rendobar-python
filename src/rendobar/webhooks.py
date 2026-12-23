@@ -35,7 +35,7 @@ import hmac
 import json
 import math
 import time
-from typing import Dict, Literal, Mapping, Optional, Sequence, Union, cast, get_args, get_type_hints
+from typing import Annotated, Dict, Literal, Mapping, Optional, Sequence, Union, cast, get_args, get_type_hints
 
 import pydantic
 
@@ -55,7 +55,6 @@ from ._generated.types.test_event_data import TestEventData
 from ._generated.types.webhook_job_cost import WebhookJobCost
 from ._generated.types.webhook_job_step import WebhookJobStep
 from ._generated.types.webhook_payload import (
-    WebhookPayload,
     WebhookPayload_BalanceDepleted,
     WebhookPayload_BalanceLow,
     WebhookPayload_JobCancelled,
@@ -213,7 +212,11 @@ class UnknownWebhookEvent:
 # What parse() returns. Check with isinstance; anything this SDK cannot type is an UnknownWebhookEvent.
 WebhookEvent = Union[KnownWebhookEvent, UnknownWebhookEvent]
 
-_EVENTS: pydantic.TypeAdapter[KnownWebhookEvent] = pydantic.TypeAdapter(WebhookPayload)
+# The known events only, still picked by `event`. The generated WebhookPayload also holds
+# events this module does not type yet, so its adapter does not return KnownWebhookEvent.
+_EVENTS: pydantic.TypeAdapter[KnownWebhookEvent] = pydantic.TypeAdapter(
+    Annotated[KnownWebhookEvent, pydantic.Field(discriminator="event")]
+)
 _VERSION = "1"  # the envelope version these models describe
 # Every event name the generated union types, read from its variants.
 _KNOWN_EVENTS = frozenset(str(get_args(get_type_hints(variant)["event"])[0]) for variant in get_args(KnownWebhookEvent))
