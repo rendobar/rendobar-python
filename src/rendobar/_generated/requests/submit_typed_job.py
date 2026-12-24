@@ -2,6 +2,7 @@
 
 import typing
 
+from .audio_censor_job import AudioCensorJobParams
 from .caption_burn_job import CaptionBurnJobParams
 from .captions_animate_job import CaptionsAnimateJobParams
 from .compress_target_job import CompressTargetJobParams
@@ -12,6 +13,7 @@ from .image_generate_job import ImageGenerateJobParams
 from .image_upscale_job import ImageUpscaleJobParams
 
 SubmitTypedJobParams = typing.Union[
+    AudioCensorJobParams,
     CaptionBurnJobParams,
     CaptionsAnimateJobParams,
     CompressTargetJobParams,

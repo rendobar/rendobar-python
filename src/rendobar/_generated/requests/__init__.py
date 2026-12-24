@@ -18,6 +18,8 @@ if typing.TYPE_CHECKING:
     from .asset_upload_presigned import AssetUploadPresignedParams
     from .asset_upload_presigned_data import AssetUploadPresignedDataParams
     from .asset_upload_presigned_upload import AssetUploadPresignedUploadParams
+    from .audio_censor_job import AudioCensorJobParams
+    from .audio_censor_params import AudioCensorParamsParams
     from .balance_depleted_data import BalanceDepletedDataParams
     from .balance_depleted_webhook_event import BalanceDepletedWebhookEventParams
     from .balance_low_data import BalanceLowDataParams
@@ -197,6 +199,8 @@ if typing.TYPE_CHECKING:
     from .settled_delivery import SettledDeliveryParams
     from .submit_any_job import SubmitAnyJobParams
     from .submit_any_job_callback import SubmitAnyJobCallbackParams
+    from .submit_audio_censor_job import SubmitAudioCensorJobParams
+    from .submit_audio_censor_job_callback import SubmitAudioCensorJobCallbackParams
     from .submit_caption_burn_job import SubmitCaptionBurnJobParams
     from .submit_caption_burn_job_callback import SubmitCaptionBurnJobCallbackParams
     from .submit_captions_animate_job import SubmitCaptionsAnimateJobParams
@@ -247,6 +251,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssetUploadPresignedDataParams": ".asset_upload_presigned_data",
     "AssetUploadPresignedParams": ".asset_upload_presigned",
     "AssetUploadPresignedUploadParams": ".asset_upload_presigned_upload",
+    "AudioCensorJobParams": ".audio_censor_job",
+    "AudioCensorParamsParams": ".audio_censor_params",
     "BalanceDepletedDataParams": ".balance_depleted_data",
     "BalanceDepletedWebhookEventParams": ".balance_depleted_webhook_event",
     "BalanceLowDataParams": ".balance_low_data",
@@ -414,6 +420,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SettledDeliveryParams": ".settled_delivery",
     "SubmitAnyJobCallbackParams": ".submit_any_job_callback",
     "SubmitAnyJobParams": ".submit_any_job",
+    "SubmitAudioCensorJobCallbackParams": ".submit_audio_censor_job_callback",
+    "SubmitAudioCensorJobParams": ".submit_audio_censor_job",
     "SubmitCaptionBurnJobCallbackParams": ".submit_caption_burn_job_callback",
     "SubmitCaptionBurnJobParams": ".submit_caption_burn_job",
     "SubmitCaptionsAnimateJobCallbackParams": ".submit_captions_animate_job_callback",
@@ -486,6 +494,8 @@ __all__ = [
     "AssetUploadPresignedDataParams",
     "AssetUploadPresignedParams",
     "AssetUploadPresignedUploadParams",
+    "AudioCensorJobParams",
+    "AudioCensorParamsParams",
     "BalanceDepletedDataParams",
     "BalanceDepletedWebhookEventParams",
     "BalanceLowDataParams",
@@ -653,6 +663,8 @@ __all__ = [
     "SettledDeliveryParams",
     "SubmitAnyJobCallbackParams",
     "SubmitAnyJobParams",
+    "SubmitAudioCensorJobCallbackParams",
+    "SubmitAudioCensorJobParams",
     "SubmitCaptionBurnJobCallbackParams",
     "SubmitCaptionBurnJobParams",
     "SubmitCaptionsAnimateJobCallbackParams",

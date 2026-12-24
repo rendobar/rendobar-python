@@ -28,7 +28,7 @@ class GetBillingStateResponseDataSubscriptionParams(typing_extensions.TypedDict)
         typing.Optional[int], FieldMetadata(alias="paymentMethodNeededBy")
     ]
     """
-    Unix ms by which this plan needs a payment method saved with Rendobar's current payment provider to keep renewing, or null when nothing is needed
+    Deprecated, always null. Kept so existing clients still parse the response.
     """
 
     scheduled_change: typing_extensions.Annotated[

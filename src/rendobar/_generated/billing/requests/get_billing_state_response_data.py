@@ -46,7 +46,7 @@ class GetBillingStateResponseDataParams(typing_extensions.TypedDict):
         typing.Optional[GetBillingStateResponseDataCreditScheduleParams], FieldMetadata(alias="creditSchedule")
     ]
     """
-    Active recurring credit top-up, or null when the org has none
+    Deprecated, always null: recurring credit top-ups are no longer offered. Kept so existing clients still parse the response.
     """
 
     upgrade_plan: typing_extensions.Annotated[

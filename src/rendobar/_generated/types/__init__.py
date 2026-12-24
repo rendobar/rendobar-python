@@ -20,6 +20,10 @@ if typing.TYPE_CHECKING:
     from .asset_upload_presigned_data import AssetUploadPresignedData
     from .asset_upload_presigned_upload import AssetUploadPresignedUpload
     from .asset_upload_presigned_upload_method import AssetUploadPresignedUploadMethod
+    from .audio_censor_job import AudioCensorJob
+    from .audio_censor_params import AudioCensorParams
+    from .audio_censor_params_language import AudioCensorParamsLanguage
+    from .audio_censor_params_mode import AudioCensorParamsMode
     from .balance_depleted_data import BalanceDepletedData
     from .balance_depleted_webhook_event import BalanceDepletedWebhookEvent
     from .balance_depleted_webhook_event_version import BalanceDepletedWebhookEventVersion
@@ -265,6 +269,10 @@ if typing.TYPE_CHECKING:
     from .submit_any_job import SubmitAnyJob
     from .submit_any_job_callback import SubmitAnyJobCallback
     from .submit_any_job_callback_events_item import SubmitAnyJobCallbackEventsItem
+    from .submit_audio_censor_job import SubmitAudioCensorJob
+    from .submit_audio_censor_job_callback import SubmitAudioCensorJobCallback
+    from .submit_audio_censor_job_callback_events_item import SubmitAudioCensorJobCallbackEventsItem
+    from .submit_audio_censor_job_type import SubmitAudioCensorJobType
     from .submit_caption_burn_job import SubmitCaptionBurnJob
     from .submit_caption_burn_job_callback import SubmitCaptionBurnJobCallback
     from .submit_caption_burn_job_callback_events_item import SubmitCaptionBurnJobCallbackEventsItem
@@ -335,6 +343,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AssetUploadPresignedData": ".asset_upload_presigned_data",
     "AssetUploadPresignedUpload": ".asset_upload_presigned_upload",
     "AssetUploadPresignedUploadMethod": ".asset_upload_presigned_upload_method",
+    "AudioCensorJob": ".audio_censor_job",
+    "AudioCensorParams": ".audio_censor_params",
+    "AudioCensorParamsLanguage": ".audio_censor_params_language",
+    "AudioCensorParamsMode": ".audio_censor_params_mode",
     "BalanceDepletedData": ".balance_depleted_data",
     "BalanceDepletedWebhookEvent": ".balance_depleted_webhook_event",
     "BalanceDepletedWebhookEventVersion": ".balance_depleted_webhook_event_version",
@@ -576,6 +588,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SubmitAnyJob": ".submit_any_job",
     "SubmitAnyJobCallback": ".submit_any_job_callback",
     "SubmitAnyJobCallbackEventsItem": ".submit_any_job_callback_events_item",
+    "SubmitAudioCensorJob": ".submit_audio_censor_job",
+    "SubmitAudioCensorJobCallback": ".submit_audio_censor_job_callback",
+    "SubmitAudioCensorJobCallbackEventsItem": ".submit_audio_censor_job_callback_events_item",
+    "SubmitAudioCensorJobType": ".submit_audio_censor_job_type",
     "SubmitCaptionBurnJob": ".submit_caption_burn_job",
     "SubmitCaptionBurnJobCallback": ".submit_caption_burn_job_callback",
     "SubmitCaptionBurnJobCallbackEventsItem": ".submit_caption_burn_job_callback_events_item",
@@ -668,6 +684,10 @@ __all__ = [
     "AssetUploadPresignedData",
     "AssetUploadPresignedUpload",
     "AssetUploadPresignedUploadMethod",
+    "AudioCensorJob",
+    "AudioCensorParams",
+    "AudioCensorParamsLanguage",
+    "AudioCensorParamsMode",
     "BalanceDepletedData",
     "BalanceDepletedWebhookEvent",
     "BalanceDepletedWebhookEventVersion",
@@ -909,6 +929,10 @@ __all__ = [
     "SubmitAnyJob",
     "SubmitAnyJobCallback",
     "SubmitAnyJobCallbackEventsItem",
+    "SubmitAudioCensorJob",
+    "SubmitAudioCensorJobCallback",
+    "SubmitAudioCensorJobCallbackEventsItem",
+    "SubmitAudioCensorJobType",
     "SubmitCaptionBurnJob",
     "SubmitCaptionBurnJobCallback",
     "SubmitCaptionBurnJobCallbackEventsItem",

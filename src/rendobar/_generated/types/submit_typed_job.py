@@ -2,6 +2,7 @@
 
 import typing
 
+from .audio_censor_job import AudioCensorJob
 from .caption_burn_job import CaptionBurnJob
 from .captions_animate_job import CaptionsAnimateJob
 from .compress_target_job import CompressTargetJob
@@ -12,6 +13,7 @@ from .image_generate_job import ImageGenerateJob
 from .image_upscale_job import ImageUpscaleJob
 
 SubmitTypedJob = typing.Union[
+    AudioCensorJob,
     CaptionBurnJob,
     CaptionsAnimateJob,
     CompressTargetJob,

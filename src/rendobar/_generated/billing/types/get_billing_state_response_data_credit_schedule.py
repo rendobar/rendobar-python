@@ -10,7 +10,7 @@ from ...core.serialization import FieldMetadata
 
 class GetBillingStateResponseDataCreditSchedule(UniversalBaseModel):
     """
-    Active recurring credit top-up, or null when the org has none
+    Deprecated, always null: recurring credit top-ups are no longer offered. Kept so existing clients still parse the response.
     """
 
     amount_cents: typing_extensions.Annotated[
