@@ -2392,7 +2392,7 @@ client.billing.get_usage(
 <dl>
 <dd>
 
-Stops a recurring monthly credit top-up at the end of the current period. Does not affect the plan subscription.
+Deprecated. Recurring monthly credit top-ups are no longer offered, so this always answers 404. Does not affect the plan subscription.
 </dd>
 </dl>
 </dd>
@@ -2455,7 +2455,7 @@ client.billing.cancel_credit_schedule()
 <dl>
 <dd>
 
-Creates a checkout session for a credit purchase. Minimum $10. Pass interval "month" to start a recurring monthly top-up instead of a one-time purchase.
+Creates a checkout session for a credit purchase. Minimum $10. Credits are bought once. A monthly top-up is not available, so a request with interval "month" is refused.
 </dd>
 </dl>
 </dd>
@@ -2504,7 +2504,7 @@ client.billing.create_credits_checkout(
 <dl>
 <dd>
 
-**interval:** `typing.Optional[CreateCreditsCheckoutRequestInterval]` — Omit for a one-time purchase. "month" starts a recurring top-up of the same amount every month.
+**interval:** `typing.Optional[CreateCreditsCheckoutRequestInterval]` — Deprecated. A monthly top-up is not available, so "month" is refused. Omit it: credits are bought once. The field will be removed in the next major.
     
 </dd>
 </dl>
@@ -3376,7 +3376,7 @@ client.billing.list_invoices(
 <dl>
 <dd>
 
-Redirects to the invoice PDF for an order, generating the invoice first when none exists. An invoice needs a billing address; the receipt route does not.
+Redirects to the invoice PDF of an order. Answers 409 when the order cannot have an invoice. If it has a receipt, the receipt route serves its document.
 </dd>
 </dl>
 </dd>
@@ -3449,7 +3449,7 @@ client.billing.get_invoice_pdf(
 <dl>
 <dd>
 
-Redirects to the receipt PDF for a specific paid order. Every paid order has one, with no billing address needed.
+Redirects to the receipt PDF of an order. Answers 404 when the order has no receipt.
 </dd>
 </dl>
 </dd>
@@ -3522,7 +3522,7 @@ client.billing.get_receipt_pdf(
 <dl>
 <dd>
 
-Returns one invoice or receipt of the current organization: seller, buyer, lines, tax, totals and how it was paid. Every figure is the payment provider's. A purchase made before the move to the current provider has no document here; its PDF routes still work.
+Returns one invoice or receipt of the current organization: seller, buyer, lines, tax, totals and how it was paid. Every figure is the payment provider's. A purchase made before the move to the current provider has no document here; its PDF routes serve the files it has.
 </dd>
 </dl>
 </dd>

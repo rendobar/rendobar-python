@@ -26,10 +26,13 @@ class GetCurrentOrgResponseDataSubscription(UniversalBaseModel):
     adapter_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="adapterId"),
-        pydantic.Field(alias="adapterId", description="Payment provider (stripe|polar|manual)"),
+        pydantic.Field(
+            alias="adapterId",
+            description="Payment provider: stripe or manual. Older records may carry a retired value.",
+        ),
     ]
     """
-    Payment provider (stripe|polar|manual)
+    Payment provider: stripe or manual. Older records may carry a retired value.
     """
 
     current_period_start: typing_extensions.Annotated[

@@ -2,6 +2,31 @@
 {
   "components": {
     "schemas": {
+      "AudioCensorJob": {
+        "description": "Submit a audio.censor job.",
+        "properties": {
+          "inputs": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JobInput"
+            },
+            "default": {},
+            "description": "Input files (e.g., { source: 'https://...' })",
+            "type": "object"
+          },
+          "params": {
+            "$ref": "#/components/schemas/AudioCensorParams"
+          },
+          "type": {
+            "description": "Job type",
+            "x-fern-type": "literal<\"audio.censor\">"
+          }
+        },
+        "required": [
+          "type",
+          "params"
+        ],
+        "type": "object"
+      },
       "CaptionBurnJob": {
         "description": "Submit a caption.burn job.",
         "properties": {
@@ -286,6 +311,9 @@
       },
       "SubmitTypedJob": {
         "anyOf": [
+          {
+            "$ref": "#/components/schemas/AudioCensorJob"
+          },
           {
             "$ref": "#/components/schemas/CaptionBurnJob"
           },

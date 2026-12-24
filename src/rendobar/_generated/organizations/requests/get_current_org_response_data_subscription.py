@@ -19,7 +19,7 @@ class GetCurrentOrgResponseDataSubscriptionParams(typing_extensions.TypedDict):
 
     adapter_id: typing_extensions.Annotated[str, FieldMetadata(alias="adapterId")]
     """
-    Payment provider (stripe|polar|manual)
+    Payment provider: stripe or manual. Older records may carry a retired value.
     """
 
     current_period_start: typing_extensions.Annotated[typing.Optional[int], FieldMetadata(alias="currentPeriodStart")]

@@ -3,6 +3,7 @@
 import typing
 
 from ...requests.submit_any_job import SubmitAnyJobParams
+from ...requests.submit_audio_censor_job import SubmitAudioCensorJobParams
 from ...requests.submit_caption_burn_job import SubmitCaptionBurnJobParams
 from ...requests.submit_captions_animate_job import SubmitCaptionsAnimateJobParams
 from ...requests.submit_compress_target_job import SubmitCompressTargetJobParams
@@ -13,6 +14,7 @@ from ...requests.submit_image_generate_job import SubmitImageGenerateJobParams
 from ...requests.submit_image_upscale_job import SubmitImageUpscaleJobParams
 
 SubmitJobRequestBodyParams = typing.Union[
+    SubmitAudioCensorJobParams,
     SubmitCaptionBurnJobParams,
     SubmitCaptionsAnimateJobParams,
     SubmitCompressTargetJobParams,

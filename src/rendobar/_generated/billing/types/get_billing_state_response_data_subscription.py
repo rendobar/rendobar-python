@@ -51,11 +51,11 @@ class GetBillingStateResponseDataSubscription(UniversalBaseModel):
         FieldMetadata(alias="paymentMethodNeededBy"),
         pydantic.Field(
             alias="paymentMethodNeededBy",
-            description="Unix ms by which this plan needs a payment method saved with Rendobar's current payment provider to keep renewing, or null when nothing is needed",
+            description="Deprecated, always null. Kept so existing clients still parse the response.",
         ),
     ] = None
     """
-    Unix ms by which this plan needs a payment method saved with Rendobar's current payment provider to keep renewing, or null when nothing is needed
+    Deprecated, always null. Kept so existing clients still parse the response.
     """
 
     scheduled_change: typing_extensions.Annotated[
