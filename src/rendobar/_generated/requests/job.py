@@ -55,6 +55,9 @@ class Job_WaitingParams(typing_extensions.TypedDict):
     terminal: bool
     callback: typing_extensions.NotRequired[typing.Optional[CallbackStatusParams]]
     deliveries: typing_extensions.NotRequired[typing.Sequence[JobDeliveryParams]]
+    waiting_reason: typing_extensions.NotRequired[
+        typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="waitingReason")]
+    ]
 
 
 class Job_DispatchedParams(typing_extensions.TypedDict):
