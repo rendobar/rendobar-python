@@ -226,6 +226,18 @@ class JobWaiting(UniversalBaseModel):
     Where the output was or will be delivered, one entry per destination given at submit. Detail endpoint only; absent when the job had no destinations.
     """
 
+    waiting_reason: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="waitingReason"),
+        pydantic.Field(
+            alias="waitingReason",
+            description="Why the job is not dispatched yet: insufficient_credits (balance is 0 or below; add credit) or concurrency_limit (the plan's concurrent jobs are all in use; it starts when one finishes). null when neither holds it. Sent on GET /jobs/{id}, not in the list.",
+        ),
+    ] = None
+    """
+    Why the job is not dispatched yet: insufficient_credits (balance is 0 or below; add credit) or concurrency_limit (the plan's concurrent jobs are all in use; it starts when one finishes). null when neither holds it. Sent on GET /jobs/{id}, not in the list.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

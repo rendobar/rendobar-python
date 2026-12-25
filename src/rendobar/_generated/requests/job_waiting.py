@@ -155,3 +155,10 @@ class JobWaitingParams(typing_extensions.TypedDict):
     """
     Where the output was or will be delivered, one entry per destination given at submit. Detail endpoint only; absent when the job had no destinations.
     """
+
+    waiting_reason: typing_extensions.NotRequired[
+        typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="waitingReason")]
+    ]
+    """
+    Why the job is not dispatched yet: insufficient_credits (balance is 0 or below; add credit) or concurrency_limit (the plan's concurrent jobs are all in use; it starts when one finishes). null when neither holds it. Sent on GET /jobs/{id}, not in the list.
+    """
