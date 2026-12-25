@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.6.1...rendobar-v0.6.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* regenerate from the published spec ([#25](https://github.com/rendobar/rendobar-python/issues/25)) ([a462f2a](https://github.com/rendobar/rendobar-python/commit/a462f2a0abb83d2cccfc2a29ace6ab85aa02884c))
+
 ## [0.6.1](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.6.0...rendobar-v0.6.1) (2026-12-24)
 
 
