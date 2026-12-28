@@ -96,10 +96,13 @@ class CompressTargetParams(UniversalBaseModel):
     dry_run: typing_extensions.Annotated[
         typing.Optional[bool],
         FieldMetadata(alias="dryRun"),
-        pydantic.Field(alias="dryRun", description="Return a predicted result (size, quality, cost) without encoding."),
+        pydantic.Field(
+            alias="dryRun",
+            description="Run the probe encodes and return the predicted size, quality and cost without writing an output file. Billed about the same as the real job; use it to pick settings, not to check price.",
+        ),
     ] = None
     """
-    Return a predicted result (size, quality, cost) without encoding.
+    Run the probe encodes and return the predicted size, quality and cost without writing an output file. Billed about the same as the real job; use it to pick settings, not to check price.
     """
 
     video: typing.Optional[CompressTargetParamsVideo] = pydantic.Field(default=None)

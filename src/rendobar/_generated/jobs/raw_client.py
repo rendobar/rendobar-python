@@ -107,7 +107,7 @@ class RawJobsClient:
         self, type: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[GetJobTypeSchemaResponse]:
         """
-        Get connector-neutral parameter field descriptors for a single active job type. Returns flat typed fields (string, number, boolean, options, or json for nested params) plus the raw JSON Schema for advanced consumers. Used by the no-code connectors to render dynamic forms. Public — no credential required.
+        Get connector-neutral parameter field descriptors for a single GA job type. Returns flat typed fields (string, number, boolean, options, or json for nested params) plus the raw JSON Schema for advanced consumers. Used by the no-code connectors to render dynamic forms. Public — no credential required.
 
         Parameters
         ----------
@@ -1390,7 +1390,7 @@ class AsyncRawJobsClient:
         self, type: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[GetJobTypeSchemaResponse]:
         """
-        Get connector-neutral parameter field descriptors for a single active job type. Returns flat typed fields (string, number, boolean, options, or json for nested params) plus the raw JSON Schema for advanced consumers. Used by the no-code connectors to render dynamic forms. Public — no credential required.
+        Get connector-neutral parameter field descriptors for a single GA job type. Returns flat typed fields (string, number, boolean, options, or json for nested params) plus the raw JSON Schema for advanced consumers. Used by the no-code connectors to render dynamic forms. Public — no credential required.
 
         Parameters
         ----------

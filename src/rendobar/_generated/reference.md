@@ -75,7 +75,7 @@ client.jobs.list_job_types()
 <dl>
 <dd>
 
-Get connector-neutral parameter field descriptors for a single active job type. Returns flat typed fields (string, number, boolean, options, or json for nested params) plus the raw JSON Schema for advanced consumers. Used by the no-code connectors to render dynamic forms. Public — no credential required.
+Get connector-neutral parameter field descriptors for a single GA job type. Returns flat typed fields (string, number, boolean, options, or json for nested params) plus the raw JSON Schema for advanced consumers. Used by the no-code connectors to render dynamic forms. Public — no credential required.
 </dd>
 </dl>
 </dd>
