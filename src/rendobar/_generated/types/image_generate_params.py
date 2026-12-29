@@ -8,6 +8,30 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .image_generate_params_economy_aspect_ratio import ImageGenerateParamsEconomyAspectRatio
+from .image_generate_params_economy_format import ImageGenerateParamsEconomyFormat
+from .image_generate_params_ernie_image_turbo_aspect_ratio import ImageGenerateParamsErnieImageTurboAspectRatio
+from .image_generate_params_ernie_image_turbo_format import ImageGenerateParamsErnieImageTurboFormat
+from .image_generate_params_flux2dev_aspect_ratio import ImageGenerateParamsFlux2DevAspectRatio
+from .image_generate_params_flux2dev_format import ImageGenerateParamsFlux2DevFormat
+from .image_generate_params_flux2klein4b_aspect_ratio import ImageGenerateParamsFlux2Klein4BAspectRatio
+from .image_generate_params_flux2klein4b_format import ImageGenerateParamsFlux2Klein4BFormat
+from .image_generate_params_ming_image02design_aspect_ratio import ImageGenerateParamsMingImage02DesignAspectRatio
+from .image_generate_params_ming_image02design_format import ImageGenerateParamsMingImage02DesignFormat
+from .image_generate_params_premium_aspect_ratio import ImageGenerateParamsPremiumAspectRatio
+from .image_generate_params_premium_format import ImageGenerateParamsPremiumFormat
+from .image_generate_params_qwen_image2512aspect_ratio import ImageGenerateParamsQwenImage2512AspectRatio
+from .image_generate_params_qwen_image2512bf16aspect_ratio import ImageGenerateParamsQwenImage2512Bf16AspectRatio
+from .image_generate_params_qwen_image2512bf16format import ImageGenerateParamsQwenImage2512Bf16Format
+from .image_generate_params_qwen_image2512format import ImageGenerateParamsQwenImage2512Format
+from .image_generate_params_qwen_image2512lightning_aspect_ratio import (
+    ImageGenerateParamsQwenImage2512LightningAspectRatio,
+)
+from .image_generate_params_qwen_image2512lightning_format import ImageGenerateParamsQwenImage2512LightningFormat
+from .image_generate_params_standard_aspect_ratio import ImageGenerateParamsStandardAspectRatio
+from .image_generate_params_standard_format import ImageGenerateParamsStandardFormat
+from .image_generate_params_z_image_turbo_aspect_ratio import ImageGenerateParamsZImageTurboAspectRatio
+from .image_generate_params_z_image_turbo_format import ImageGenerateParamsZImageTurboFormat
 
 
 class ImageGenerateParams_Economy(UniversalBaseModel):
@@ -22,6 +46,13 @@ class ImageGenerateParams_Economy(UniversalBaseModel):
     seed: typing.Optional[int] = None
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
+    ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageGenerateParamsEconomyFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageGenerateParamsEconomyAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
     ] = None
 
     if IS_PYDANTIC_V2:
@@ -47,6 +78,13 @@ class ImageGenerateParams_Standard(UniversalBaseModel):
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
     ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageGenerateParamsStandardFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageGenerateParamsStandardAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -70,6 +108,13 @@ class ImageGenerateParams_Premium(UniversalBaseModel):
     seed: typing.Optional[int] = None
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
+    ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageGenerateParamsPremiumFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageGenerateParamsPremiumAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
     ] = None
 
     if IS_PYDANTIC_V2:
@@ -95,6 +140,13 @@ class ImageGenerateParams_Flux2Klein4B(UniversalBaseModel):
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
     ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageGenerateParamsFlux2Klein4BFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageGenerateParamsFlux2Klein4BAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -118,6 +170,13 @@ class ImageGenerateParams_ErnieImageTurbo(UniversalBaseModel):
     seed: typing.Optional[int] = None
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
+    ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageGenerateParamsErnieImageTurboFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageGenerateParamsErnieImageTurboAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
     ] = None
 
     if IS_PYDANTIC_V2:
@@ -143,6 +202,13 @@ class ImageGenerateParams_ZImageTurbo(UniversalBaseModel):
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
     ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageGenerateParamsZImageTurboFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageGenerateParamsZImageTurboAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
+    ] = None
     steps: typing.Optional[int] = None
 
     if IS_PYDANTIC_V2:
@@ -167,6 +233,49 @@ class ImageGenerateParams_QwenImage2512(UniversalBaseModel):
     seed: typing.Optional[int] = None
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
+    ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageGenerateParamsQwenImage2512Format] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageGenerateParamsQwenImage2512AspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
+    ] = None
+    negative_prompt: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="negativePrompt"), pydantic.Field(alias="negativePrompt")
+    ] = None
+    guidance: typing.Optional[float] = None
+    steps: typing.Optional[int] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ImageGenerateParams_QwenImage2512Bf16(UniversalBaseModel):
+    """
+    Params of the image.generate job.
+    """
+
+    model: typing.Literal["qwen-image-2512-bf16"] = "qwen-image-2512-bf16"
+    prompt: str
+    width: typing.Optional[int] = None
+    height: typing.Optional[int] = None
+    seed: typing.Optional[int] = None
+    enhance_prompt: typing_extensions.Annotated[
+        typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
+    ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageGenerateParamsQwenImage2512Bf16Format] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageGenerateParamsQwenImage2512Bf16AspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
     ] = None
     negative_prompt: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="negativePrompt"), pydantic.Field(alias="negativePrompt")
@@ -197,6 +306,13 @@ class ImageGenerateParams_QwenImage2512Lightning(UniversalBaseModel):
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
     ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageGenerateParamsQwenImage2512LightningFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageGenerateParamsQwenImage2512LightningAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
+    ] = None
     steps: typing.Optional[int] = None
 
     if IS_PYDANTIC_V2:
@@ -222,8 +338,46 @@ class ImageGenerateParams_Flux2Dev(UniversalBaseModel):
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
     ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageGenerateParamsFlux2DevFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageGenerateParamsFlux2DevAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
+    ] = None
     guidance: typing.Optional[float] = None
     steps: typing.Optional[int] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ImageGenerateParams_MingImage02Design(UniversalBaseModel):
+    """
+    Params of the image.generate job.
+    """
+
+    model: typing.Literal["ming-image-0.2-design"] = "ming-image-0.2-design"
+    prompt: str
+    width: typing.Optional[int] = None
+    height: typing.Optional[int] = None
+    seed: typing.Optional[int] = None
+    enhance_prompt: typing_extensions.Annotated[
+        typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
+    ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageGenerateParamsMingImage02DesignFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageGenerateParamsMingImage02DesignAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -244,8 +398,10 @@ ImageGenerateParams = typing_extensions.Annotated[
         ImageGenerateParams_ErnieImageTurbo,
         ImageGenerateParams_ZImageTurbo,
         ImageGenerateParams_QwenImage2512,
+        ImageGenerateParams_QwenImage2512Bf16,
         ImageGenerateParams_QwenImage2512Lightning,
         ImageGenerateParams_Flux2Dev,
+        ImageGenerateParams_MingImage02Design,
     ],
     pydantic.Field(discriminator="model"),
 ]

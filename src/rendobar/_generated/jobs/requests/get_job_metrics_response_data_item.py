@@ -71,3 +71,9 @@ class GetJobMetricsResponseDataItemParams(typing_extensions.TypedDict):
     gpu_mem_bw_pct: typing_extensions.NotRequired[
         typing_extensions.Annotated[typing.Optional[float], FieldMetadata(alias="gpuMemBwPct")]
     ]
+    machine_id: typing_extensions.NotRequired[
+        typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="machineId")]
+    ]
+    machine_label: typing_extensions.NotRequired[
+        typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="machineLabel")]
+    ]

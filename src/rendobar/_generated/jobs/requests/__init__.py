@@ -14,6 +14,74 @@ if typing.TYPE_CHECKING:
     from .delete_job_share_response_data import DeleteJobShareResponseDataParams
     from .dispute_job_response import DisputeJobResponseParams
     from .dispute_job_response_data import DisputeJobResponseDataParams
+    from .get_job_live_response import GetJobLiveResponseParams
+    from .get_job_live_response_data import GetJobLiveResponseDataParams
+    from .get_job_live_response_data_events_item import (
+        GetJobLiveResponseDataEventsItemParams,
+        GetJobLiveResponseDataEventsItem_ApikeysUpdatedParams,
+        GetJobLiveResponseDataEventsItem_BalanceUpdatedParams,
+        GetJobLiveResponseDataEventsItem_JobContextParams,
+        GetJobLiveResponseDataEventsItem_JobCreatedParams,
+        GetJobLiveResponseDataEventsItem_JobLogParams,
+        GetJobLiveResponseDataEventsItem_JobMetricsParams,
+        GetJobLiveResponseDataEventsItem_JobPreviewParams,
+        GetJobLiveResponseDataEventsItem_JobProgressParams,
+        GetJobLiveResponseDataEventsItem_JobRegionFailoverParams,
+        GetJobLiveResponseDataEventsItem_JobResourcesParams,
+        GetJobLiveResponseDataEventsItem_JobResultParams,
+        GetJobLiveResponseDataEventsItem_JobStatusParams,
+        GetJobLiveResponseDataEventsItem_JobStepParams,
+        GetJobLiveResponseDataEventsItem_MemberUpdatedParams,
+        GetJobLiveResponseDataEventsItem_NotificationParams,
+        GetJobLiveResponseDataEventsItem_OrgUpdatedParams,
+        GetJobLiveResponseDataEventsItem_ReplayDoneParams,
+        GetJobLiveResponseDataEventsItem_ResyncParams,
+        GetJobLiveResponseDataEventsItem_StorageConnectedParams,
+        GetJobLiveResponseDataEventsItem_StorageProblemParams,
+        GetJobLiveResponseDataEventsItem_StorageRemovedParams,
+        GetJobLiveResponseDataEventsItem_SubscriptionUpdatedParams,
+    )
+    from .get_job_live_response_data_events_item_apikeys_updated import (
+        GetJobLiveResponseDataEventsItemApikeysUpdatedParams,
+    )
+    from .get_job_live_response_data_events_item_balance_updated import (
+        GetJobLiveResponseDataEventsItemBalanceUpdatedParams,
+    )
+    from .get_job_live_response_data_events_item_job_context import GetJobLiveResponseDataEventsItemJobContextParams
+    from .get_job_live_response_data_events_item_job_created import GetJobLiveResponseDataEventsItemJobCreatedParams
+    from .get_job_live_response_data_events_item_job_log import GetJobLiveResponseDataEventsItemJobLogParams
+    from .get_job_live_response_data_events_item_job_metrics import GetJobLiveResponseDataEventsItemJobMetricsParams
+    from .get_job_live_response_data_events_item_job_preview import GetJobLiveResponseDataEventsItemJobPreviewParams
+    from .get_job_live_response_data_events_item_job_progress import GetJobLiveResponseDataEventsItemJobProgressParams
+    from .get_job_live_response_data_events_item_job_progress_metrics_value import (
+        GetJobLiveResponseDataEventsItemJobProgressMetricsValueParams,
+    )
+    from .get_job_live_response_data_events_item_job_region_failover import (
+        GetJobLiveResponseDataEventsItemJobRegionFailoverParams,
+    )
+    from .get_job_live_response_data_events_item_job_resources import GetJobLiveResponseDataEventsItemJobResourcesParams
+    from .get_job_live_response_data_events_item_job_result import GetJobLiveResponseDataEventsItemJobResultParams
+    from .get_job_live_response_data_events_item_job_status import GetJobLiveResponseDataEventsItemJobStatusParams
+    from .get_job_live_response_data_events_item_job_step import GetJobLiveResponseDataEventsItemJobStepParams
+    from .get_job_live_response_data_events_item_member_updated import (
+        GetJobLiveResponseDataEventsItemMemberUpdatedParams,
+    )
+    from .get_job_live_response_data_events_item_notification import GetJobLiveResponseDataEventsItemNotificationParams
+    from .get_job_live_response_data_events_item_org_updated import GetJobLiveResponseDataEventsItemOrgUpdatedParams
+    from .get_job_live_response_data_events_item_replay_done import GetJobLiveResponseDataEventsItemReplayDoneParams
+    from .get_job_live_response_data_events_item_resync import GetJobLiveResponseDataEventsItemResyncParams
+    from .get_job_live_response_data_events_item_storage_connected import (
+        GetJobLiveResponseDataEventsItemStorageConnectedParams,
+    )
+    from .get_job_live_response_data_events_item_storage_problem import (
+        GetJobLiveResponseDataEventsItemStorageProblemParams,
+    )
+    from .get_job_live_response_data_events_item_storage_removed import (
+        GetJobLiveResponseDataEventsItemStorageRemovedParams,
+    )
+    from .get_job_live_response_data_events_item_subscription_updated import (
+        GetJobLiveResponseDataEventsItemSubscriptionUpdatedParams,
+    )
     from .get_job_logs_response import GetJobLogsResponseParams
     from .get_job_logs_response_data_item import GetJobLogsResponseDataItemParams
     from .get_job_metrics_response import GetJobMetricsResponseParams
@@ -44,6 +112,7 @@ if typing.TYPE_CHECKING:
     from .submit_job_request_body import SubmitJobRequestBodyParams
     from .submit_job_response import SubmitJobResponseParams
     from .submit_job_response_data import SubmitJobResponseDataParams
+    from .validate_job_response import ValidateJobResponseParams
 _dynamic_imports: typing.Dict[str, str] = {
     "CancelJobResponseDataParams": ".cancel_job_response_data",
     "CancelJobResponseParams": ".cancel_job_response",
@@ -53,6 +122,54 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DeleteJobShareResponseParams": ".delete_job_share_response",
     "DisputeJobResponseDataParams": ".dispute_job_response_data",
     "DisputeJobResponseParams": ".dispute_job_response",
+    "GetJobLiveResponseDataEventsItemApikeysUpdatedParams": ".get_job_live_response_data_events_item_apikeys_updated",
+    "GetJobLiveResponseDataEventsItemBalanceUpdatedParams": ".get_job_live_response_data_events_item_balance_updated",
+    "GetJobLiveResponseDataEventsItemJobContextParams": ".get_job_live_response_data_events_item_job_context",
+    "GetJobLiveResponseDataEventsItemJobCreatedParams": ".get_job_live_response_data_events_item_job_created",
+    "GetJobLiveResponseDataEventsItemJobLogParams": ".get_job_live_response_data_events_item_job_log",
+    "GetJobLiveResponseDataEventsItemJobMetricsParams": ".get_job_live_response_data_events_item_job_metrics",
+    "GetJobLiveResponseDataEventsItemJobPreviewParams": ".get_job_live_response_data_events_item_job_preview",
+    "GetJobLiveResponseDataEventsItemJobProgressMetricsValueParams": ".get_job_live_response_data_events_item_job_progress_metrics_value",
+    "GetJobLiveResponseDataEventsItemJobProgressParams": ".get_job_live_response_data_events_item_job_progress",
+    "GetJobLiveResponseDataEventsItemJobRegionFailoverParams": ".get_job_live_response_data_events_item_job_region_failover",
+    "GetJobLiveResponseDataEventsItemJobResourcesParams": ".get_job_live_response_data_events_item_job_resources",
+    "GetJobLiveResponseDataEventsItemJobResultParams": ".get_job_live_response_data_events_item_job_result",
+    "GetJobLiveResponseDataEventsItemJobStatusParams": ".get_job_live_response_data_events_item_job_status",
+    "GetJobLiveResponseDataEventsItemJobStepParams": ".get_job_live_response_data_events_item_job_step",
+    "GetJobLiveResponseDataEventsItemMemberUpdatedParams": ".get_job_live_response_data_events_item_member_updated",
+    "GetJobLiveResponseDataEventsItemNotificationParams": ".get_job_live_response_data_events_item_notification",
+    "GetJobLiveResponseDataEventsItemOrgUpdatedParams": ".get_job_live_response_data_events_item_org_updated",
+    "GetJobLiveResponseDataEventsItemParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItemReplayDoneParams": ".get_job_live_response_data_events_item_replay_done",
+    "GetJobLiveResponseDataEventsItemResyncParams": ".get_job_live_response_data_events_item_resync",
+    "GetJobLiveResponseDataEventsItemStorageConnectedParams": ".get_job_live_response_data_events_item_storage_connected",
+    "GetJobLiveResponseDataEventsItemStorageProblemParams": ".get_job_live_response_data_events_item_storage_problem",
+    "GetJobLiveResponseDataEventsItemStorageRemovedParams": ".get_job_live_response_data_events_item_storage_removed",
+    "GetJobLiveResponseDataEventsItemSubscriptionUpdatedParams": ".get_job_live_response_data_events_item_subscription_updated",
+    "GetJobLiveResponseDataEventsItem_ApikeysUpdatedParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_BalanceUpdatedParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_JobContextParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_JobCreatedParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_JobLogParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_JobMetricsParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_JobPreviewParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_JobProgressParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_JobRegionFailoverParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_JobResourcesParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_JobResultParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_JobStatusParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_JobStepParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_MemberUpdatedParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_NotificationParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_OrgUpdatedParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_ReplayDoneParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_ResyncParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_StorageConnectedParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_StorageProblemParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_StorageRemovedParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataEventsItem_SubscriptionUpdatedParams": ".get_job_live_response_data_events_item",
+    "GetJobLiveResponseDataParams": ".get_job_live_response_data",
+    "GetJobLiveResponseParams": ".get_job_live_response",
     "GetJobLogsResponseDataItemParams": ".get_job_logs_response_data_item",
     "GetJobLogsResponseParams": ".get_job_logs_response",
     "GetJobMetricsResponseDataItemParams": ".get_job_metrics_response_data_item",
@@ -83,6 +200,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SubmitJobRequestBodyParams": ".submit_job_request_body",
     "SubmitJobResponseDataParams": ".submit_job_response_data",
     "SubmitJobResponseParams": ".submit_job_response",
+    "ValidateJobResponseParams": ".validate_job_response",
 }
 
 
@@ -116,6 +234,54 @@ __all__ = [
     "DeleteJobShareResponseParams",
     "DisputeJobResponseDataParams",
     "DisputeJobResponseParams",
+    "GetJobLiveResponseDataEventsItemApikeysUpdatedParams",
+    "GetJobLiveResponseDataEventsItemBalanceUpdatedParams",
+    "GetJobLiveResponseDataEventsItemJobContextParams",
+    "GetJobLiveResponseDataEventsItemJobCreatedParams",
+    "GetJobLiveResponseDataEventsItemJobLogParams",
+    "GetJobLiveResponseDataEventsItemJobMetricsParams",
+    "GetJobLiveResponseDataEventsItemJobPreviewParams",
+    "GetJobLiveResponseDataEventsItemJobProgressMetricsValueParams",
+    "GetJobLiveResponseDataEventsItemJobProgressParams",
+    "GetJobLiveResponseDataEventsItemJobRegionFailoverParams",
+    "GetJobLiveResponseDataEventsItemJobResourcesParams",
+    "GetJobLiveResponseDataEventsItemJobResultParams",
+    "GetJobLiveResponseDataEventsItemJobStatusParams",
+    "GetJobLiveResponseDataEventsItemJobStepParams",
+    "GetJobLiveResponseDataEventsItemMemberUpdatedParams",
+    "GetJobLiveResponseDataEventsItemNotificationParams",
+    "GetJobLiveResponseDataEventsItemOrgUpdatedParams",
+    "GetJobLiveResponseDataEventsItemParams",
+    "GetJobLiveResponseDataEventsItemReplayDoneParams",
+    "GetJobLiveResponseDataEventsItemResyncParams",
+    "GetJobLiveResponseDataEventsItemStorageConnectedParams",
+    "GetJobLiveResponseDataEventsItemStorageProblemParams",
+    "GetJobLiveResponseDataEventsItemStorageRemovedParams",
+    "GetJobLiveResponseDataEventsItemSubscriptionUpdatedParams",
+    "GetJobLiveResponseDataEventsItem_ApikeysUpdatedParams",
+    "GetJobLiveResponseDataEventsItem_BalanceUpdatedParams",
+    "GetJobLiveResponseDataEventsItem_JobContextParams",
+    "GetJobLiveResponseDataEventsItem_JobCreatedParams",
+    "GetJobLiveResponseDataEventsItem_JobLogParams",
+    "GetJobLiveResponseDataEventsItem_JobMetricsParams",
+    "GetJobLiveResponseDataEventsItem_JobPreviewParams",
+    "GetJobLiveResponseDataEventsItem_JobProgressParams",
+    "GetJobLiveResponseDataEventsItem_JobRegionFailoverParams",
+    "GetJobLiveResponseDataEventsItem_JobResourcesParams",
+    "GetJobLiveResponseDataEventsItem_JobResultParams",
+    "GetJobLiveResponseDataEventsItem_JobStatusParams",
+    "GetJobLiveResponseDataEventsItem_JobStepParams",
+    "GetJobLiveResponseDataEventsItem_MemberUpdatedParams",
+    "GetJobLiveResponseDataEventsItem_NotificationParams",
+    "GetJobLiveResponseDataEventsItem_OrgUpdatedParams",
+    "GetJobLiveResponseDataEventsItem_ReplayDoneParams",
+    "GetJobLiveResponseDataEventsItem_ResyncParams",
+    "GetJobLiveResponseDataEventsItem_StorageConnectedParams",
+    "GetJobLiveResponseDataEventsItem_StorageProblemParams",
+    "GetJobLiveResponseDataEventsItem_StorageRemovedParams",
+    "GetJobLiveResponseDataEventsItem_SubscriptionUpdatedParams",
+    "GetJobLiveResponseDataParams",
+    "GetJobLiveResponseParams",
     "GetJobLogsResponseDataItemParams",
     "GetJobLogsResponseParams",
     "GetJobMetricsResponseDataItemParams",
@@ -146,4 +312,5 @@ __all__ = [
     "SubmitJobRequestBodyParams",
     "SubmitJobResponseDataParams",
     "SubmitJobResponseParams",
+    "ValidateJobResponseParams",
 ]

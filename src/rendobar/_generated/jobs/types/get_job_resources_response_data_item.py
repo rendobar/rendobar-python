@@ -73,6 +73,12 @@ class GetJobResourcesResponseDataItem(UniversalBaseModel):
     gpu_mem_bw_pct: typing_extensions.Annotated[
         typing.Optional[float], FieldMetadata(alias="gpuMemBwPct"), pydantic.Field(alias="gpuMemBwPct")
     ] = None
+    machine_id: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="machineId"), pydantic.Field(alias="machineId")
+    ] = None
+    machine_label: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="machineLabel"), pydantic.Field(alias="machineLabel")
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

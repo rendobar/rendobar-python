@@ -41,13 +41,8 @@ client = GeneratedClient(
     token="<token>",
 )
 
-client.jobs.submit_job(
-    request={
-        "type": "ffprobe",
-        "params": {
-            "command": "https://cdn.rendobar.com/assets/examples/sample.mp4"
-        }
-    },
+client.jobs.validate_job(
+    type="type",
 )
 ```
 
@@ -79,13 +74,8 @@ client = AsyncGeneratedClient(
 
 
 async def main() -> None:
-    await client.jobs.submit_job(
-        request={
-            "type": "ffprobe",
-            "params": {
-                "command": "https://cdn.rendobar.com/assets/examples/sample.mp4"
-            }
-        },
+    await client.jobs.validate_job(
+        type="type",
     )
 
 
@@ -101,7 +91,7 @@ will be thrown.
 from rendobar.core.api_error import ApiError
 
 try:
-    client.jobs.submit_job(...)
+    client.jobs.validate_job(...)
 except ApiError as e:
     print(e.status_code)
     print(e.body)
@@ -118,7 +108,7 @@ The `.with_raw_response` property returns a "raw" client that can be used to acc
 from rendobar import GeneratedClient
 
 client = GeneratedClient(...)
-response = client.jobs.with_raw_response.submit_job(...)
+response = client.jobs.with_raw_response.validate_job(...)
 print(response.headers)  # access the response headers
 print(response.status_code)  # access the response status code
 print(response.data)  # access the underlying object
@@ -139,7 +129,7 @@ A request is deemed retryable when any of the following HTTP status codes is ret
 Use the `max_retries` request option to configure this behavior.
 
 ```python
-client.jobs.submit_job(..., request_options={
+client.jobs.validate_job(..., request_options={
     "max_retries": 1
 })
 ```
@@ -154,7 +144,7 @@ from rendobar import GeneratedClient
 client = GeneratedClient(..., timeout=20.0)
 
 # Override timeout for a specific method
-client.jobs.submit_job(..., request_options={
+client.jobs.validate_job(..., request_options={
     "timeout": 1
 })
 ```

@@ -10,6 +10,7 @@ from .types.cancel_job_response import CancelJobResponse
 from .types.create_job_share_response import CreateJobShareResponse
 from .types.delete_job_share_response import DeleteJobShareResponse
 from .types.dispute_job_response import DisputeJobResponse
+from .types.get_job_live_response import GetJobLiveResponse
 from .types.get_job_logs_response import GetJobLogsResponse
 from .types.get_job_metrics_response import GetJobMetricsResponse
 from .types.get_job_resources_response import GetJobResourcesResponse
@@ -27,6 +28,7 @@ from .types.list_jobs_request_status import ListJobsRequestStatus
 from .types.list_jobs_response import ListJobsResponse
 from .types.retry_deliveries_response import RetryDeliveriesResponse
 from .types.submit_job_response import SubmitJobResponse
+from .types.validate_job_response import ValidateJobResponse
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -104,6 +106,52 @@ class JobsClient:
         )
         """
         _response = self._raw_client.get_job_type_schema(type, request_options=request_options)
+        return _response.data
+
+    def validate_job(
+        self,
+        *,
+        type: str,
+        inputs: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        params: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ValidateJobResponse:
+        """
+        Check a job request without running it. Free, and nothing is stored. Every job type gets the checks its schema makes. Job types with deeper checks also return each rule problem with a stable machine code, warnings, and `resolved`: every setting as the job would run it, defaults filled in. Fields that did not parse come back in `issues`.
+
+        Parameters
+        ----------
+        type : str
+            The job type you would submit.
+
+        inputs : typing.Optional[typing.Dict[str, typing.Any]]
+            Exactly what you would send as `inputs`.
+
+        params : typing.Optional[typing.Dict[str, typing.Any]]
+            Exactly what you would send as `params`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ValidateJobResponse
+            The verdict. Branch on `valid`.
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.jobs.validate_job(
+            type="type",
+        )
+        """
+        _response = self._raw_client.validate_job(
+            type=type, inputs=inputs, params=params, request_options=request_options
+        )
         return _response.data
 
     def list_jobs(
@@ -560,6 +608,37 @@ class JobsClient:
         _response = self._raw_client.get_job_timings(id, request_options=request_options)
         return _response.data
 
+    def get_job_live(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> GetJobLiveResponse:
+        """
+        Returns what a running job has reported so far: its steps, progress, recent logs and resource samples, as the same events the realtime stream sends. Read it once when you start watching a job mid-run, then follow the stream.
+
+        Parameters
+        ----------
+        id : str
+            Job ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetJobLiveResponse
+            The job's recent live events
+
+        Examples
+        --------
+        from rendobar import GeneratedClient
+
+        client = GeneratedClient(
+            token="YOUR_TOKEN",
+        )
+        client.jobs.get_job_live(
+            id="id",
+        )
+        """
+        _response = self._raw_client.get_job_live(id, request_options=request_options)
+        return _response.data
+
     def get_job_share(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> GetJobShareResponse:
         """
         Parameters
@@ -780,6 +859,60 @@ class AsyncJobsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.get_job_type_schema(type, request_options=request_options)
+        return _response.data
+
+    async def validate_job(
+        self,
+        *,
+        type: str,
+        inputs: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        params: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ValidateJobResponse:
+        """
+        Check a job request without running it. Free, and nothing is stored. Every job type gets the checks its schema makes. Job types with deeper checks also return each rule problem with a stable machine code, warnings, and `resolved`: every setting as the job would run it, defaults filled in. Fields that did not parse come back in `issues`.
+
+        Parameters
+        ----------
+        type : str
+            The job type you would submit.
+
+        inputs : typing.Optional[typing.Dict[str, typing.Any]]
+            Exactly what you would send as `inputs`.
+
+        params : typing.Optional[typing.Dict[str, typing.Any]]
+            Exactly what you would send as `params`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ValidateJobResponse
+            The verdict. Branch on `valid`.
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.jobs.validate_job(
+                type="type",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.validate_job(
+            type=type, inputs=inputs, params=params, request_options=request_options
+        )
         return _response.data
 
     async def list_jobs(
@@ -1335,6 +1468,47 @@ class AsyncJobsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.get_job_timings(id, request_options=request_options)
+        return _response.data
+
+    async def get_job_live(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetJobLiveResponse:
+        """
+        Returns what a running job has reported so far: its steps, progress, recent logs and resource samples, as the same events the realtime stream sends. Read it once when you start watching a job mid-run, then follow the stream.
+
+        Parameters
+        ----------
+        id : str
+            Job ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetJobLiveResponse
+            The job's recent live events
+
+        Examples
+        --------
+        import asyncio
+
+        from rendobar import AsyncGeneratedClient
+
+        client = AsyncGeneratedClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.jobs.get_job_live(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_job_live(id, request_options=request_options)
         return _response.data
 
     async def get_job_share(

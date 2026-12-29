@@ -25,6 +25,7 @@ from .types.cancel_job_response import CancelJobResponse
 from .types.create_job_share_response import CreateJobShareResponse
 from .types.delete_job_share_response import DeleteJobShareResponse
 from .types.dispute_job_response import DisputeJobResponse
+from .types.get_job_live_response import GetJobLiveResponse
 from .types.get_job_logs_response import GetJobLogsResponse
 from .types.get_job_metrics_response import GetJobMetricsResponse
 from .types.get_job_resources_response import GetJobResourcesResponse
@@ -42,6 +43,7 @@ from .types.list_jobs_request_status import ListJobsRequestStatus
 from .types.list_jobs_response import ListJobsResponse
 from .types.retry_deliveries_response import RetryDeliveriesResponse
 from .types.submit_job_response import SubmitJobResponse
+from .types.validate_job_response import ValidateJobResponse
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -150,6 +152,91 @@ class RawJobsClient:
                 )
             if _response.status_code == 429:
                 raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def validate_job(
+        self,
+        *,
+        type: str,
+        inputs: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        params: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[ValidateJobResponse]:
+        """
+        Check a job request without running it. Free, and nothing is stored. Every job type gets the checks its schema makes. Job types with deeper checks also return each rule problem with a stable machine code, warnings, and `resolved`: every setting as the job would run it, defaults filled in. Fields that did not parse come back in `issues`.
+
+        Parameters
+        ----------
+        type : str
+            The job type you would submit.
+
+        inputs : typing.Optional[typing.Dict[str, typing.Any]]
+            Exactly what you would send as `inputs`.
+
+        params : typing.Optional[typing.Dict[str, typing.Any]]
+            Exactly what you would send as `params`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[ValidateJobResponse]
+            The verdict. Branch on `valid`.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "jobs/validate",
+            method="POST",
+            json={
+                "type": type,
+                "inputs": inputs,
+                "params": params,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ValidateJobResponse,
+                    parse_obj_as(
+                        type_=ValidateJobResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ErrorResponse,
@@ -1073,6 +1160,71 @@ class RawJobsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def get_job_live(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[GetJobLiveResponse]:
+        """
+        Returns what a running job has reported so far: its steps, progress, recent logs and resource samples, as the same events the realtime stream sends. Read it once when you start watching a job mid-run, then follow the stream.
+
+        Parameters
+        ----------
+        id : str
+            Job ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[GetJobLiveResponse]
+            The job's recent live events
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"jobs/{encode_path_param(id)}/live",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetJobLiveResponse,
+                    parse_obj_as(
+                        type_=GetJobLiveResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     def get_job_share(
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[GetJobShareResponse]:
@@ -1433,6 +1585,91 @@ class AsyncRawJobsClient:
                 )
             if _response.status_code == 429:
                 raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def validate_job(
+        self,
+        *,
+        type: str,
+        inputs: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        params: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[ValidateJobResponse]:
+        """
+        Check a job request without running it. Free, and nothing is stored. Every job type gets the checks its schema makes. Job types with deeper checks also return each rule problem with a stable machine code, warnings, and `resolved`: every setting as the job would run it, defaults filled in. Fields that did not parse come back in `issues`.
+
+        Parameters
+        ----------
+        type : str
+            The job type you would submit.
+
+        inputs : typing.Optional[typing.Dict[str, typing.Any]]
+            Exactly what you would send as `inputs`.
+
+        params : typing.Optional[typing.Dict[str, typing.Any]]
+            Exactly what you would send as `params`.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[ValidateJobResponse]
+            The verdict. Branch on `valid`.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "jobs/validate",
+            method="POST",
+            json={
+                "type": type,
+                "inputs": inputs,
+                "params": params,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ValidateJobResponse,
+                    parse_obj_as(
+                        type_=ValidateJobResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ErrorResponse,
@@ -2322,6 +2559,71 @@ class AsyncRawJobsClient:
                     GetJobTimingsResponse,
                     parse_obj_as(
                         type_=GetJobTimingsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_job_live(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[GetJobLiveResponse]:
+        """
+        Returns what a running job has reported so far: its steps, progress, recent logs and resource samples, as the same events the realtime stream sends. Read it once when you start watching a job mid-run, then follow the stream.
+
+        Parameters
+        ----------
+        id : str
+            Job ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[GetJobLiveResponse]
+            The job's recent live events
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"jobs/{encode_path_param(id)}/live",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetJobLiveResponse,
+                    parse_obj_as(
+                        type_=GetJobLiveResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

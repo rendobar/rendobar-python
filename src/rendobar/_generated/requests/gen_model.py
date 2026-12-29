@@ -5,8 +5,10 @@ import typing
 import typing_extensions
 from ..core.serialization import FieldMetadata
 from ..types.gen_model_price_tier import GenModelPriceTier
+from ..types.gen_model_release import GenModelRelease
 from ..types.gen_model_status import GenModelStatus
 from ..types.gen_model_tier import GenModelTier
+from .gen_model_param_ranges_value import GenModelParamRangesValueParams
 from .gen_model_steps import GenModelStepsParams
 from .gen_model_supports import GenModelSupportsParams
 
@@ -32,6 +34,26 @@ class GenModelParams(typing_extensions.TypedDict):
     True while this model is pulled from tier resolution pending a cost/quality re-evaluation. Still listed for transparency, but submitting it (even by exact id) is rejected.
     """
 
+    release: GenModelRelease
+    """
+    Who may run this model: ga is open to every workspace, internal only to Rendobar's own. A workspace never sees a model it cannot run.
+    """
+
+    best_for: typing_extensions.Annotated[str, FieldMetadata(alias="bestFor")]
+    """
+    What this model does best, in a sentence. Empty when we have not written it yet.
+    """
+
+    limits: str
+    """
+    Known weaknesses, from our own tests where we have them. Empty when none are recorded.
+    """
+
+    license: str
+    """
+    Licence of the model weights, for example Apache-2.0. Empty when not recorded.
+    """
+
     price_tier: typing_extensions.Annotated[GenModelPriceTier, FieldMetadata(alias="priceTier")]
     """
     Relative price, cheapest ($) to priciest ($$$$). Not a dollar estimate.
@@ -51,6 +73,18 @@ class GenModelParams(typing_extensions.TypedDict):
     enhance_default: typing_extensions.Annotated[bool, FieldMetadata(alias="enhanceDefault")]
     """
     Whether prompt enhancement defaults to on for this model
+    """
+
+    supported_params: typing_extensions.Annotated[typing.Sequence[str], FieldMetadata(alias="supportedParams")]
+    """
+    The optional params this model honours, as dotted paths such as tracks.bpm. A job that sets an optional param the model does not list is refused. Empty for a model whose job has no per-model params.
+    """
+
+    param_ranges: typing_extensions.Annotated[
+        typing.Dict[str, GenModelParamRangesValueParams], FieldMetadata(alias="paramRanges")
+    ]
+    """
+    The model's own bounds on numeric params, by dotted path, both ends allowed. A value outside is refused, never clamped. Empty when the model declares none.
     """
 
     status: GenModelStatus

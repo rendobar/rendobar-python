@@ -2,6 +2,8 @@
 
 import typing_extensions
 from ..core.serialization import FieldMetadata
+from ..types.image_generate_params_flux2dev_aspect_ratio import ImageGenerateParamsFlux2DevAspectRatio
+from ..types.image_generate_params_flux2dev_format import ImageGenerateParamsFlux2DevFormat
 
 
 class ImageGenerateParamsFlux2DevParams(typing_extensions.TypedDict):
@@ -30,6 +32,23 @@ class ImageGenerateParamsFlux2DevParams(typing_extensions.TypedDict):
     ]
     """
     Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
+    """
+
+    count: typing_extensions.NotRequired[int]
+    """
+    How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+    """
+
+    format: typing_extensions.NotRequired[ImageGenerateParamsFlux2DevFormat]
+    """
+    File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+    """
+
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageGenerateParamsFlux2DevAspectRatio, FieldMetadata(alias="aspectRatio")]
+    ]
+    """
+    Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
     """
 
     guidance: typing_extensions.NotRequired[float]

@@ -136,6 +136,95 @@ client.jobs.get_job_type_schema(
 </dl>
 </details>
 
+<details><summary><code>client.jobs.<a href="src/rendobar/jobs/client.py">validate_job</a>(...) -> ValidateJobResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Check a job request without running it. Free, and nothing is stored. Every job type gets the checks its schema makes. Job types with deeper checks also return each rule problem with a stable machine code, warnings, and `resolved`: every setting as the job would run it, defaults filled in. Fields that did not parse come back in `issues`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.jobs.validate_job(
+    type="type",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**type:** `str` — The job type you would submit.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**inputs:** `typing.Optional[typing.Dict[str, typing.Any]]` — Exactly what you would send as `inputs`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**params:** `typing.Optional[typing.Dict[str, typing.Any]]` — Exactly what you would send as `params`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.jobs.<a href="src/rendobar/jobs/client.py">list_jobs</a>(...) -> ListJobsResponse</code></summary>
 <dl>
 <dd>
@@ -1096,6 +1185,79 @@ client.jobs.get_job_timings(
 </dl>
 </details>
 
+<details><summary><code>client.jobs.<a href="src/rendobar/jobs/client.py">get_job_live</a>(...) -> GetJobLiveResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns what a running job has reported so far: its steps, progress, recent logs and resource samples, as the same events the realtime stream sends. Read it once when you start watching a job mid-run, then follow the stream.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rendobar import GeneratedClient
+from rendobar.environment import GeneratedClientEnvironment
+
+client = GeneratedClient(
+    token="<token>",
+    environment=GeneratedClientEnvironment.DEFAULT,
+)
+
+client.jobs.get_job_live(
+    id="id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — Job ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.jobs.<a href="src/rendobar/jobs/client.py">get_job_share</a>(...) -> GetJobShareResponse</code></summary>
 <dl>
 <dd>
@@ -1395,7 +1557,7 @@ client.jobs.dispute_job(
 <dl>
 <dd>
 
-List available image.generate, image.edit and image.upscale models with pricing, tier, and capability metadata. Filter to a single job type with ?job=.
+List the generation models this workspace can run, with price tier, capabilities, what each is best for, its limits and its licence. Filter to a single job type with ?job=.
 </dd>
 </dl>
 </dd>

@@ -67,6 +67,11 @@ class ListTransactionsResponseDataItem(UniversalBaseModel):
     How a credit purchase was paid, such as "Visa ending 4242"; null for other entries and for older purchases
     """
 
+    client: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The integration that made a usage_charge entry; null for other entries
+    """
+
     created_at: typing_extensions.Annotated[
         int,
         FieldMetadata(alias="createdAt"),

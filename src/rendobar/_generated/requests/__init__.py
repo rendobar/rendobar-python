@@ -86,6 +86,7 @@ if typing.TYPE_CHECKING:
     from .ffprobe_video_summary import FfprobeVideoSummaryParams
     from .ffprobe_warning import FfprobeWarningParams
     from .gen_model import GenModelParams
+    from .gen_model_param_ranges_value import GenModelParamRangesValueParams
     from .gen_model_steps import GenModelStepsParams
     from .gen_model_supports import GenModelSupportsParams
     from .image_edit_job import ImageEditJobParams
@@ -94,6 +95,7 @@ if typing.TYPE_CHECKING:
         ImageEditParams_EconomyParams,
         ImageEditParams_Flux2Klein4BParams,
         ImageEditParams_PremiumParams,
+        ImageEditParams_QwenImageEdit2511Bf16Params,
         ImageEditParams_QwenImageEdit2511LightningParams,
         ImageEditParams_QwenImageEdit2511Params,
         ImageEditParams_StandardParams,
@@ -102,6 +104,7 @@ if typing.TYPE_CHECKING:
     from .image_edit_params_flux2klein4b import ImageEditParamsFlux2Klein4BParams
     from .image_edit_params_premium import ImageEditParamsPremiumParams
     from .image_edit_params_qwen_image_edit2511 import ImageEditParamsQwenImageEdit2511Params
+    from .image_edit_params_qwen_image_edit2511bf16 import ImageEditParamsQwenImageEdit2511Bf16Params
     from .image_edit_params_qwen_image_edit2511lightning import ImageEditParamsQwenImageEdit2511LightningParams
     from .image_edit_params_standard import ImageEditParamsStandardParams
     from .image_generate_job import ImageGenerateJobParams
@@ -111,7 +114,9 @@ if typing.TYPE_CHECKING:
         ImageGenerateParams_ErnieImageTurboParams,
         ImageGenerateParams_Flux2DevParams,
         ImageGenerateParams_Flux2Klein4BParams,
+        ImageGenerateParams_MingImage02DesignParams,
         ImageGenerateParams_PremiumParams,
+        ImageGenerateParams_QwenImage2512Bf16Params,
         ImageGenerateParams_QwenImage2512LightningParams,
         ImageGenerateParams_QwenImage2512Params,
         ImageGenerateParams_StandardParams,
@@ -121,8 +126,10 @@ if typing.TYPE_CHECKING:
     from .image_generate_params_ernie_image_turbo import ImageGenerateParamsErnieImageTurboParams
     from .image_generate_params_flux2dev import ImageGenerateParamsFlux2DevParams
     from .image_generate_params_flux2klein4b import ImageGenerateParamsFlux2Klein4BParams
+    from .image_generate_params_ming_image02design import ImageGenerateParamsMingImage02DesignParams
     from .image_generate_params_premium import ImageGenerateParamsPremiumParams
     from .image_generate_params_qwen_image2512 import ImageGenerateParamsQwenImage2512Params
+    from .image_generate_params_qwen_image2512bf16 import ImageGenerateParamsQwenImage2512Bf16Params
     from .image_generate_params_qwen_image2512lightning import ImageGenerateParamsQwenImage2512LightningParams
     from .image_generate_params_standard import ImageGenerateParamsStandardParams
     from .image_generate_params_z_image_turbo import ImageGenerateParamsZImageTurboParams
@@ -187,6 +194,18 @@ if typing.TYPE_CHECKING:
     from .job_started_webhook_event import JobStartedWebhookEventParams
     from .job_step import JobStepParams
     from .job_type import JobTypeParams
+    from .job_validation import JobValidationParams
+    from .job_validation_confirm import JobValidationConfirmParams
+    from .job_validation_confirm_estimate import JobValidationConfirmEstimateParams
+    from .job_validation_confirm_warnings_item import JobValidationConfirmWarningsItemParams
+    from .job_validation_confirm_warnings_item_path_item import JobValidationConfirmWarningsItemPathItemParams
+    from .job_validation_issues import JobValidationIssuesParams
+    from .job_validation_issues_issues_item import JobValidationIssuesIssuesItemParams
+    from .job_validation_issues_issues_item_path_item import JobValidationIssuesIssuesItemPathItemParams
+    from .job_validation_issues_problems_item import JobValidationIssuesProblemsItemParams
+    from .job_validation_issues_problems_item_path_item import JobValidationIssuesProblemsItemPathItemParams
+    from .job_validation_issues_warnings_item import JobValidationIssuesWarningsItemParams
+    from .job_validation_issues_warnings_item_path_item import JobValidationIssuesWarningsItemPathItemParams
     from .job_waiting import JobWaitingParams
     from .output_file import OutputFileParams
     from .output_file_meta import OutputFileMetaParams
@@ -314,6 +333,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FfprobeVideoStreamParams": ".ffprobe_video_stream",
     "FfprobeVideoSummaryParams": ".ffprobe_video_summary",
     "FfprobeWarningParams": ".ffprobe_warning",
+    "GenModelParamRangesValueParams": ".gen_model_param_ranges_value",
     "GenModelParams": ".gen_model",
     "GenModelStepsParams": ".gen_model_steps",
     "GenModelSupportsParams": ".gen_model_supports",
@@ -322,12 +342,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ImageEditParamsFlux2Klein4BParams": ".image_edit_params_flux2klein4b",
     "ImageEditParamsParams": ".image_edit_params",
     "ImageEditParamsPremiumParams": ".image_edit_params_premium",
+    "ImageEditParamsQwenImageEdit2511Bf16Params": ".image_edit_params_qwen_image_edit2511bf16",
     "ImageEditParamsQwenImageEdit2511LightningParams": ".image_edit_params_qwen_image_edit2511lightning",
     "ImageEditParamsQwenImageEdit2511Params": ".image_edit_params_qwen_image_edit2511",
     "ImageEditParamsStandardParams": ".image_edit_params_standard",
     "ImageEditParams_EconomyParams": ".image_edit_params",
     "ImageEditParams_Flux2Klein4BParams": ".image_edit_params",
     "ImageEditParams_PremiumParams": ".image_edit_params",
+    "ImageEditParams_QwenImageEdit2511Bf16Params": ".image_edit_params",
     "ImageEditParams_QwenImageEdit2511LightningParams": ".image_edit_params",
     "ImageEditParams_QwenImageEdit2511Params": ".image_edit_params",
     "ImageEditParams_StandardParams": ".image_edit_params",
@@ -336,8 +358,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ImageGenerateParamsErnieImageTurboParams": ".image_generate_params_ernie_image_turbo",
     "ImageGenerateParamsFlux2DevParams": ".image_generate_params_flux2dev",
     "ImageGenerateParamsFlux2Klein4BParams": ".image_generate_params_flux2klein4b",
+    "ImageGenerateParamsMingImage02DesignParams": ".image_generate_params_ming_image02design",
     "ImageGenerateParamsParams": ".image_generate_params",
     "ImageGenerateParamsPremiumParams": ".image_generate_params_premium",
+    "ImageGenerateParamsQwenImage2512Bf16Params": ".image_generate_params_qwen_image2512bf16",
     "ImageGenerateParamsQwenImage2512LightningParams": ".image_generate_params_qwen_image2512lightning",
     "ImageGenerateParamsQwenImage2512Params": ".image_generate_params_qwen_image2512",
     "ImageGenerateParamsStandardParams": ".image_generate_params_standard",
@@ -346,7 +370,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ImageGenerateParams_ErnieImageTurboParams": ".image_generate_params",
     "ImageGenerateParams_Flux2DevParams": ".image_generate_params",
     "ImageGenerateParams_Flux2Klein4BParams": ".image_generate_params",
+    "ImageGenerateParams_MingImage02DesignParams": ".image_generate_params",
     "ImageGenerateParams_PremiumParams": ".image_generate_params",
+    "ImageGenerateParams_QwenImage2512Bf16Params": ".image_generate_params",
     "ImageGenerateParams_QwenImage2512LightningParams": ".image_generate_params",
     "ImageGenerateParams_QwenImage2512Params": ".image_generate_params",
     "ImageGenerateParams_StandardParams": ".image_generate_params",
@@ -402,6 +428,18 @@ _dynamic_imports: typing.Dict[str, str] = {
     "JobStartedWebhookEventParams": ".job_started_webhook_event",
     "JobStepParams": ".job_step",
     "JobTypeParams": ".job_type",
+    "JobValidationConfirmEstimateParams": ".job_validation_confirm_estimate",
+    "JobValidationConfirmParams": ".job_validation_confirm",
+    "JobValidationConfirmWarningsItemParams": ".job_validation_confirm_warnings_item",
+    "JobValidationConfirmWarningsItemPathItemParams": ".job_validation_confirm_warnings_item_path_item",
+    "JobValidationIssuesIssuesItemParams": ".job_validation_issues_issues_item",
+    "JobValidationIssuesIssuesItemPathItemParams": ".job_validation_issues_issues_item_path_item",
+    "JobValidationIssuesParams": ".job_validation_issues",
+    "JobValidationIssuesProblemsItemParams": ".job_validation_issues_problems_item",
+    "JobValidationIssuesProblemsItemPathItemParams": ".job_validation_issues_problems_item_path_item",
+    "JobValidationIssuesWarningsItemParams": ".job_validation_issues_warnings_item",
+    "JobValidationIssuesWarningsItemPathItemParams": ".job_validation_issues_warnings_item_path_item",
+    "JobValidationParams": ".job_validation",
     "JobWaitingParams": ".job_waiting",
     "Job_CancelledParams": ".job",
     "Job_CompleteParams": ".job",
@@ -557,6 +595,7 @@ __all__ = [
     "FfprobeVideoStreamParams",
     "FfprobeVideoSummaryParams",
     "FfprobeWarningParams",
+    "GenModelParamRangesValueParams",
     "GenModelParams",
     "GenModelStepsParams",
     "GenModelSupportsParams",
@@ -565,12 +604,14 @@ __all__ = [
     "ImageEditParamsFlux2Klein4BParams",
     "ImageEditParamsParams",
     "ImageEditParamsPremiumParams",
+    "ImageEditParamsQwenImageEdit2511Bf16Params",
     "ImageEditParamsQwenImageEdit2511LightningParams",
     "ImageEditParamsQwenImageEdit2511Params",
     "ImageEditParamsStandardParams",
     "ImageEditParams_EconomyParams",
     "ImageEditParams_Flux2Klein4BParams",
     "ImageEditParams_PremiumParams",
+    "ImageEditParams_QwenImageEdit2511Bf16Params",
     "ImageEditParams_QwenImageEdit2511LightningParams",
     "ImageEditParams_QwenImageEdit2511Params",
     "ImageEditParams_StandardParams",
@@ -579,8 +620,10 @@ __all__ = [
     "ImageGenerateParamsErnieImageTurboParams",
     "ImageGenerateParamsFlux2DevParams",
     "ImageGenerateParamsFlux2Klein4BParams",
+    "ImageGenerateParamsMingImage02DesignParams",
     "ImageGenerateParamsParams",
     "ImageGenerateParamsPremiumParams",
+    "ImageGenerateParamsQwenImage2512Bf16Params",
     "ImageGenerateParamsQwenImage2512LightningParams",
     "ImageGenerateParamsQwenImage2512Params",
     "ImageGenerateParamsStandardParams",
@@ -589,7 +632,9 @@ __all__ = [
     "ImageGenerateParams_ErnieImageTurboParams",
     "ImageGenerateParams_Flux2DevParams",
     "ImageGenerateParams_Flux2Klein4BParams",
+    "ImageGenerateParams_MingImage02DesignParams",
     "ImageGenerateParams_PremiumParams",
+    "ImageGenerateParams_QwenImage2512Bf16Params",
     "ImageGenerateParams_QwenImage2512LightningParams",
     "ImageGenerateParams_QwenImage2512Params",
     "ImageGenerateParams_StandardParams",
@@ -645,6 +690,18 @@ __all__ = [
     "JobStartedWebhookEventParams",
     "JobStepParams",
     "JobTypeParams",
+    "JobValidationConfirmEstimateParams",
+    "JobValidationConfirmParams",
+    "JobValidationConfirmWarningsItemParams",
+    "JobValidationConfirmWarningsItemPathItemParams",
+    "JobValidationIssuesIssuesItemParams",
+    "JobValidationIssuesIssuesItemPathItemParams",
+    "JobValidationIssuesParams",
+    "JobValidationIssuesProblemsItemParams",
+    "JobValidationIssuesProblemsItemPathItemParams",
+    "JobValidationIssuesWarningsItemParams",
+    "JobValidationIssuesWarningsItemPathItemParams",
+    "JobValidationParams",
     "JobWaitingParams",
     "Job_CancelledParams",
     "Job_CompleteParams",

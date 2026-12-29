@@ -8,6 +8,22 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .image_edit_params_economy_aspect_ratio import ImageEditParamsEconomyAspectRatio
+from .image_edit_params_economy_format import ImageEditParamsEconomyFormat
+from .image_edit_params_flux2klein4b_aspect_ratio import ImageEditParamsFlux2Klein4BAspectRatio
+from .image_edit_params_flux2klein4b_format import ImageEditParamsFlux2Klein4BFormat
+from .image_edit_params_premium_aspect_ratio import ImageEditParamsPremiumAspectRatio
+from .image_edit_params_premium_format import ImageEditParamsPremiumFormat
+from .image_edit_params_qwen_image_edit2511aspect_ratio import ImageEditParamsQwenImageEdit2511AspectRatio
+from .image_edit_params_qwen_image_edit2511bf16aspect_ratio import ImageEditParamsQwenImageEdit2511Bf16AspectRatio
+from .image_edit_params_qwen_image_edit2511bf16format import ImageEditParamsQwenImageEdit2511Bf16Format
+from .image_edit_params_qwen_image_edit2511format import ImageEditParamsQwenImageEdit2511Format
+from .image_edit_params_qwen_image_edit2511lightning_aspect_ratio import (
+    ImageEditParamsQwenImageEdit2511LightningAspectRatio,
+)
+from .image_edit_params_qwen_image_edit2511lightning_format import ImageEditParamsQwenImageEdit2511LightningFormat
+from .image_edit_params_standard_aspect_ratio import ImageEditParamsStandardAspectRatio
+from .image_edit_params_standard_format import ImageEditParamsStandardFormat
 
 
 class ImageEditParams_Economy(UniversalBaseModel):
@@ -22,6 +38,13 @@ class ImageEditParams_Economy(UniversalBaseModel):
     seed: typing.Optional[int] = None
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
+    ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageEditParamsEconomyFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageEditParamsEconomyAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
     ] = None
 
     if IS_PYDANTIC_V2:
@@ -47,6 +70,13 @@ class ImageEditParams_Standard(UniversalBaseModel):
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
     ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageEditParamsStandardFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageEditParamsStandardAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -70,6 +100,13 @@ class ImageEditParams_Premium(UniversalBaseModel):
     seed: typing.Optional[int] = None
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
+    ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageEditParamsPremiumFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageEditParamsPremiumAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
     ] = None
 
     if IS_PYDANTIC_V2:
@@ -95,6 +132,13 @@ class ImageEditParams_Flux2Klein4B(UniversalBaseModel):
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
     ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageEditParamsFlux2Klein4BFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageEditParamsFlux2Klein4BAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -118,6 +162,49 @@ class ImageEditParams_QwenImageEdit2511(UniversalBaseModel):
     seed: typing.Optional[int] = None
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
+    ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageEditParamsQwenImageEdit2511Format] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageEditParamsQwenImageEdit2511AspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
+    ] = None
+    negative_prompt: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="negativePrompt"), pydantic.Field(alias="negativePrompt")
+    ] = None
+    guidance: typing.Optional[float] = None
+    steps: typing.Optional[int] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class ImageEditParams_QwenImageEdit2511Bf16(UniversalBaseModel):
+    """
+    Params of the image.edit job.
+    """
+
+    model: typing.Literal["qwen-image-edit-2511-bf16"] = "qwen-image-edit-2511-bf16"
+    prompt: str
+    width: typing.Optional[int] = None
+    height: typing.Optional[int] = None
+    seed: typing.Optional[int] = None
+    enhance_prompt: typing_extensions.Annotated[
+        typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
+    ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageEditParamsQwenImageEdit2511Bf16Format] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageEditParamsQwenImageEdit2511Bf16AspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
     ] = None
     negative_prompt: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="negativePrompt"), pydantic.Field(alias="negativePrompt")
@@ -148,6 +235,13 @@ class ImageEditParams_QwenImageEdit2511Lightning(UniversalBaseModel):
     enhance_prompt: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="enhancePrompt"), pydantic.Field(alias="enhancePrompt")
     ] = None
+    count: typing.Optional[int] = None
+    format: typing.Optional[ImageEditParamsQwenImageEdit2511LightningFormat] = None
+    aspect_ratio: typing_extensions.Annotated[
+        typing.Optional[ImageEditParamsQwenImageEdit2511LightningAspectRatio],
+        FieldMetadata(alias="aspectRatio"),
+        pydantic.Field(alias="aspectRatio"),
+    ] = None
     steps: typing.Optional[int] = None
 
     if IS_PYDANTIC_V2:
@@ -167,6 +261,7 @@ ImageEditParams = typing_extensions.Annotated[
         ImageEditParams_Premium,
         ImageEditParams_Flux2Klein4B,
         ImageEditParams_QwenImageEdit2511,
+        ImageEditParams_QwenImageEdit2511Bf16,
         ImageEditParams_QwenImageEdit2511Lightning,
     ],
     pydantic.Field(discriminator="model"),
