@@ -17,7 +17,7 @@ class JobOutput(UniversalBaseModel):
 
     data: typing.Optional[object] = pydantic.Field(default=None)
     """
-    Job-type-specific computed result (probe result, detections, transcript). Shape varies per job type. Null when the job produced no structured data. For an ffprobe job it is an FfprobeResult (#/components/schemas/FfprobeResult).
+    Job-type-specific computed result (probe result, detections, transcript). Shape varies per job type. Null when the job produced no structured data. For an ffprobe job it is an FfprobeResult (#/components/schemas/FfprobeResult). For an image set (count above 1) that came back short it is { requested, produced }.
     """
 
     file: typing.Optional[JobOutputFile] = pydantic.Field(default=None)

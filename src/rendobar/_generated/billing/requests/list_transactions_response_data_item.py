@@ -40,6 +40,11 @@ class ListTransactionsResponseDataItemParams(typing_extensions.TypedDict):
     How a credit purchase was paid, such as "Visa ending 4242"; null for other entries and for older purchases
     """
 
+    client: typing.Optional[str]
+    """
+    The integration that made a usage_charge entry; null for other entries
+    """
+
     created_at: typing_extensions.Annotated[int, FieldMetadata(alias="createdAt")]
     """
     Unix timestamp in milliseconds

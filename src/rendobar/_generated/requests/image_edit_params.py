@@ -6,6 +6,26 @@ import typing
 
 import typing_extensions
 from ..core.serialization import FieldMetadata
+from ..types.image_edit_params_economy_aspect_ratio import ImageEditParamsEconomyAspectRatio
+from ..types.image_edit_params_economy_format import ImageEditParamsEconomyFormat
+from ..types.image_edit_params_flux2klein4b_aspect_ratio import ImageEditParamsFlux2Klein4BAspectRatio
+from ..types.image_edit_params_flux2klein4b_format import ImageEditParamsFlux2Klein4BFormat
+from ..types.image_edit_params_premium_aspect_ratio import ImageEditParamsPremiumAspectRatio
+from ..types.image_edit_params_premium_format import ImageEditParamsPremiumFormat
+from ..types.image_edit_params_qwen_image_edit2511aspect_ratio import ImageEditParamsQwenImageEdit2511AspectRatio
+from ..types.image_edit_params_qwen_image_edit2511bf16aspect_ratio import (
+    ImageEditParamsQwenImageEdit2511Bf16AspectRatio,
+)
+from ..types.image_edit_params_qwen_image_edit2511bf16format import ImageEditParamsQwenImageEdit2511Bf16Format
+from ..types.image_edit_params_qwen_image_edit2511format import ImageEditParamsQwenImageEdit2511Format
+from ..types.image_edit_params_qwen_image_edit2511lightning_aspect_ratio import (
+    ImageEditParamsQwenImageEdit2511LightningAspectRatio,
+)
+from ..types.image_edit_params_qwen_image_edit2511lightning_format import (
+    ImageEditParamsQwenImageEdit2511LightningFormat,
+)
+from ..types.image_edit_params_standard_aspect_ratio import ImageEditParamsStandardAspectRatio
+from ..types.image_edit_params_standard_format import ImageEditParamsStandardFormat
 
 
 class ImageEditParams_EconomyParams(typing_extensions.TypedDict):
@@ -16,6 +36,11 @@ class ImageEditParams_EconomyParams(typing_extensions.TypedDict):
     seed: typing_extensions.NotRequired[int]
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
+    ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageEditParamsEconomyFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageEditParamsEconomyAspectRatio, FieldMetadata(alias="aspectRatio")]
     ]
 
 
@@ -28,6 +53,11 @@ class ImageEditParams_StandardParams(typing_extensions.TypedDict):
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
     ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageEditParamsStandardFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageEditParamsStandardAspectRatio, FieldMetadata(alias="aspectRatio")]
+    ]
 
 
 class ImageEditParams_PremiumParams(typing_extensions.TypedDict):
@@ -38,6 +68,11 @@ class ImageEditParams_PremiumParams(typing_extensions.TypedDict):
     seed: typing_extensions.NotRequired[int]
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
+    ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageEditParamsPremiumFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageEditParamsPremiumAspectRatio, FieldMetadata(alias="aspectRatio")]
     ]
 
 
@@ -50,6 +85,11 @@ class ImageEditParams_Flux2Klein4BParams(typing_extensions.TypedDict):
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
     ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageEditParamsFlux2Klein4BFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageEditParamsFlux2Klein4BAspectRatio, FieldMetadata(alias="aspectRatio")]
+    ]
 
 
 class ImageEditParams_QwenImageEdit2511Params(typing_extensions.TypedDict):
@@ -60,6 +100,32 @@ class ImageEditParams_QwenImageEdit2511Params(typing_extensions.TypedDict):
     seed: typing_extensions.NotRequired[int]
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
+    ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageEditParamsQwenImageEdit2511Format]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageEditParamsQwenImageEdit2511AspectRatio, FieldMetadata(alias="aspectRatio")]
+    ]
+    negative_prompt: typing_extensions.NotRequired[
+        typing_extensions.Annotated[str, FieldMetadata(alias="negativePrompt")]
+    ]
+    guidance: typing_extensions.NotRequired[float]
+    steps: typing_extensions.NotRequired[int]
+
+
+class ImageEditParams_QwenImageEdit2511Bf16Params(typing_extensions.TypedDict):
+    model: typing.Literal["qwen-image-edit-2511-bf16"]
+    prompt: str
+    width: typing_extensions.NotRequired[int]
+    height: typing_extensions.NotRequired[int]
+    seed: typing_extensions.NotRequired[int]
+    enhance_prompt: typing_extensions.NotRequired[
+        typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
+    ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageEditParamsQwenImageEdit2511Bf16Format]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageEditParamsQwenImageEdit2511Bf16AspectRatio, FieldMetadata(alias="aspectRatio")]
     ]
     negative_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[str, FieldMetadata(alias="negativePrompt")]
@@ -77,6 +143,13 @@ class ImageEditParams_QwenImageEdit2511LightningParams(typing_extensions.TypedDi
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
     ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageEditParamsQwenImageEdit2511LightningFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[
+            ImageEditParamsQwenImageEdit2511LightningAspectRatio, FieldMetadata(alias="aspectRatio")
+        ]
+    ]
     steps: typing_extensions.NotRequired[int]
 
 
@@ -86,5 +159,6 @@ ImageEditParamsParams = typing.Union[
     ImageEditParams_PremiumParams,
     ImageEditParams_Flux2Klein4BParams,
     ImageEditParams_QwenImageEdit2511Params,
+    ImageEditParams_QwenImageEdit2511Bf16Params,
     ImageEditParams_QwenImageEdit2511LightningParams,
 ]

@@ -123,7 +123,9 @@ if typing.TYPE_CHECKING:
     from .ffprobe_video_summary import FfprobeVideoSummary
     from .ffprobe_warning import FfprobeWarning
     from .gen_model import GenModel
+    from .gen_model_param_ranges_value import GenModelParamRangesValue
     from .gen_model_price_tier import GenModelPriceTier
+    from .gen_model_release import GenModelRelease
     from .gen_model_status import GenModelStatus
     from .gen_model_steps import GenModelSteps
     from .gen_model_supports import GenModelSupports
@@ -135,15 +137,33 @@ if typing.TYPE_CHECKING:
         ImageEditParams_Flux2Klein4B,
         ImageEditParams_Premium,
         ImageEditParams_QwenImageEdit2511,
+        ImageEditParams_QwenImageEdit2511Bf16,
         ImageEditParams_QwenImageEdit2511Lightning,
         ImageEditParams_Standard,
     )
     from .image_edit_params_economy import ImageEditParamsEconomy
+    from .image_edit_params_economy_aspect_ratio import ImageEditParamsEconomyAspectRatio
+    from .image_edit_params_economy_format import ImageEditParamsEconomyFormat
     from .image_edit_params_flux2klein4b import ImageEditParamsFlux2Klein4B
+    from .image_edit_params_flux2klein4b_aspect_ratio import ImageEditParamsFlux2Klein4BAspectRatio
+    from .image_edit_params_flux2klein4b_format import ImageEditParamsFlux2Klein4BFormat
     from .image_edit_params_premium import ImageEditParamsPremium
+    from .image_edit_params_premium_aspect_ratio import ImageEditParamsPremiumAspectRatio
+    from .image_edit_params_premium_format import ImageEditParamsPremiumFormat
     from .image_edit_params_qwen_image_edit2511 import ImageEditParamsQwenImageEdit2511
+    from .image_edit_params_qwen_image_edit2511aspect_ratio import ImageEditParamsQwenImageEdit2511AspectRatio
+    from .image_edit_params_qwen_image_edit2511bf16 import ImageEditParamsQwenImageEdit2511Bf16
+    from .image_edit_params_qwen_image_edit2511bf16aspect_ratio import ImageEditParamsQwenImageEdit2511Bf16AspectRatio
+    from .image_edit_params_qwen_image_edit2511bf16format import ImageEditParamsQwenImageEdit2511Bf16Format
+    from .image_edit_params_qwen_image_edit2511format import ImageEditParamsQwenImageEdit2511Format
     from .image_edit_params_qwen_image_edit2511lightning import ImageEditParamsQwenImageEdit2511Lightning
+    from .image_edit_params_qwen_image_edit2511lightning_aspect_ratio import (
+        ImageEditParamsQwenImageEdit2511LightningAspectRatio,
+    )
+    from .image_edit_params_qwen_image_edit2511lightning_format import ImageEditParamsQwenImageEdit2511LightningFormat
     from .image_edit_params_standard import ImageEditParamsStandard
+    from .image_edit_params_standard_aspect_ratio import ImageEditParamsStandardAspectRatio
+    from .image_edit_params_standard_format import ImageEditParamsStandardFormat
     from .image_generate_job import ImageGenerateJob
     from .image_generate_params import (
         ImageGenerateParams,
@@ -151,21 +171,49 @@ if typing.TYPE_CHECKING:
         ImageGenerateParams_ErnieImageTurbo,
         ImageGenerateParams_Flux2Dev,
         ImageGenerateParams_Flux2Klein4B,
+        ImageGenerateParams_MingImage02Design,
         ImageGenerateParams_Premium,
         ImageGenerateParams_QwenImage2512,
+        ImageGenerateParams_QwenImage2512Bf16,
         ImageGenerateParams_QwenImage2512Lightning,
         ImageGenerateParams_Standard,
         ImageGenerateParams_ZImageTurbo,
     )
     from .image_generate_params_economy import ImageGenerateParamsEconomy
+    from .image_generate_params_economy_aspect_ratio import ImageGenerateParamsEconomyAspectRatio
+    from .image_generate_params_economy_format import ImageGenerateParamsEconomyFormat
     from .image_generate_params_ernie_image_turbo import ImageGenerateParamsErnieImageTurbo
+    from .image_generate_params_ernie_image_turbo_aspect_ratio import ImageGenerateParamsErnieImageTurboAspectRatio
+    from .image_generate_params_ernie_image_turbo_format import ImageGenerateParamsErnieImageTurboFormat
     from .image_generate_params_flux2dev import ImageGenerateParamsFlux2Dev
+    from .image_generate_params_flux2dev_aspect_ratio import ImageGenerateParamsFlux2DevAspectRatio
+    from .image_generate_params_flux2dev_format import ImageGenerateParamsFlux2DevFormat
     from .image_generate_params_flux2klein4b import ImageGenerateParamsFlux2Klein4B
+    from .image_generate_params_flux2klein4b_aspect_ratio import ImageGenerateParamsFlux2Klein4BAspectRatio
+    from .image_generate_params_flux2klein4b_format import ImageGenerateParamsFlux2Klein4BFormat
+    from .image_generate_params_ming_image02design import ImageGenerateParamsMingImage02Design
+    from .image_generate_params_ming_image02design_aspect_ratio import ImageGenerateParamsMingImage02DesignAspectRatio
+    from .image_generate_params_ming_image02design_format import ImageGenerateParamsMingImage02DesignFormat
     from .image_generate_params_premium import ImageGenerateParamsPremium
+    from .image_generate_params_premium_aspect_ratio import ImageGenerateParamsPremiumAspectRatio
+    from .image_generate_params_premium_format import ImageGenerateParamsPremiumFormat
     from .image_generate_params_qwen_image2512 import ImageGenerateParamsQwenImage2512
+    from .image_generate_params_qwen_image2512aspect_ratio import ImageGenerateParamsQwenImage2512AspectRatio
+    from .image_generate_params_qwen_image2512bf16 import ImageGenerateParamsQwenImage2512Bf16
+    from .image_generate_params_qwen_image2512bf16aspect_ratio import ImageGenerateParamsQwenImage2512Bf16AspectRatio
+    from .image_generate_params_qwen_image2512bf16format import ImageGenerateParamsQwenImage2512Bf16Format
+    from .image_generate_params_qwen_image2512format import ImageGenerateParamsQwenImage2512Format
     from .image_generate_params_qwen_image2512lightning import ImageGenerateParamsQwenImage2512Lightning
+    from .image_generate_params_qwen_image2512lightning_aspect_ratio import (
+        ImageGenerateParamsQwenImage2512LightningAspectRatio,
+    )
+    from .image_generate_params_qwen_image2512lightning_format import ImageGenerateParamsQwenImage2512LightningFormat
     from .image_generate_params_standard import ImageGenerateParamsStandard
+    from .image_generate_params_standard_aspect_ratio import ImageGenerateParamsStandardAspectRatio
+    from .image_generate_params_standard_format import ImageGenerateParamsStandardFormat
     from .image_generate_params_z_image_turbo import ImageGenerateParamsZImageTurbo
+    from .image_generate_params_z_image_turbo_aspect_ratio import ImageGenerateParamsZImageTurboAspectRatio
+    from .image_generate_params_z_image_turbo_format import ImageGenerateParamsZImageTurboFormat
     from .image_upscale_job import ImageUpscaleJob
     from .image_upscale_params import ImageUpscaleParams
     from .image_upscale_params_color_correction import ImageUpscaleParamsColorCorrection
@@ -247,6 +295,21 @@ if typing.TYPE_CHECKING:
     from .job_started_webhook_event_version import JobStartedWebhookEventVersion
     from .job_step import JobStep
     from .job_type import JobType
+    from .job_validation import JobValidation
+    from .job_validation_confirm import JobValidationConfirm
+    from .job_validation_confirm_estimate import JobValidationConfirmEstimate
+    from .job_validation_confirm_warnings_item import JobValidationConfirmWarningsItem
+    from .job_validation_confirm_warnings_item_path_item import JobValidationConfirmWarningsItemPathItem
+    from .job_validation_confirm_warnings_item_upgrade_to import JobValidationConfirmWarningsItemUpgradeTo
+    from .job_validation_issues import JobValidationIssues
+    from .job_validation_issues_issues_item import JobValidationIssuesIssuesItem
+    from .job_validation_issues_issues_item_path_item import JobValidationIssuesIssuesItemPathItem
+    from .job_validation_issues_problems_item import JobValidationIssuesProblemsItem
+    from .job_validation_issues_problems_item_path_item import JobValidationIssuesProblemsItemPathItem
+    from .job_validation_issues_problems_item_upgrade_to import JobValidationIssuesProblemsItemUpgradeTo
+    from .job_validation_issues_warnings_item import JobValidationIssuesWarningsItem
+    from .job_validation_issues_warnings_item_path_item import JobValidationIssuesWarningsItemPathItem
+    from .job_validation_issues_warnings_item_upgrade_to import JobValidationIssuesWarningsItemUpgradeTo
     from .job_waiting import JobWaiting
     from .job_waiting_output_category import JobWaitingOutputCategory
     from .oauth_scope import OauthScope
@@ -442,7 +505,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FfprobeVideoSummary": ".ffprobe_video_summary",
     "FfprobeWarning": ".ffprobe_warning",
     "GenModel": ".gen_model",
+    "GenModelParamRangesValue": ".gen_model_param_ranges_value",
     "GenModelPriceTier": ".gen_model_price_tier",
+    "GenModelRelease": ".gen_model_release",
     "GenModelStatus": ".gen_model_status",
     "GenModelSteps": ".gen_model_steps",
     "GenModelSupports": ".gen_model_supports",
@@ -450,34 +515,76 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ImageEditJob": ".image_edit_job",
     "ImageEditParams": ".image_edit_params",
     "ImageEditParamsEconomy": ".image_edit_params_economy",
+    "ImageEditParamsEconomyAspectRatio": ".image_edit_params_economy_aspect_ratio",
+    "ImageEditParamsEconomyFormat": ".image_edit_params_economy_format",
     "ImageEditParamsFlux2Klein4B": ".image_edit_params_flux2klein4b",
+    "ImageEditParamsFlux2Klein4BAspectRatio": ".image_edit_params_flux2klein4b_aspect_ratio",
+    "ImageEditParamsFlux2Klein4BFormat": ".image_edit_params_flux2klein4b_format",
     "ImageEditParamsPremium": ".image_edit_params_premium",
+    "ImageEditParamsPremiumAspectRatio": ".image_edit_params_premium_aspect_ratio",
+    "ImageEditParamsPremiumFormat": ".image_edit_params_premium_format",
     "ImageEditParamsQwenImageEdit2511": ".image_edit_params_qwen_image_edit2511",
+    "ImageEditParamsQwenImageEdit2511AspectRatio": ".image_edit_params_qwen_image_edit2511aspect_ratio",
+    "ImageEditParamsQwenImageEdit2511Bf16": ".image_edit_params_qwen_image_edit2511bf16",
+    "ImageEditParamsQwenImageEdit2511Bf16AspectRatio": ".image_edit_params_qwen_image_edit2511bf16aspect_ratio",
+    "ImageEditParamsQwenImageEdit2511Bf16Format": ".image_edit_params_qwen_image_edit2511bf16format",
+    "ImageEditParamsQwenImageEdit2511Format": ".image_edit_params_qwen_image_edit2511format",
     "ImageEditParamsQwenImageEdit2511Lightning": ".image_edit_params_qwen_image_edit2511lightning",
+    "ImageEditParamsQwenImageEdit2511LightningAspectRatio": ".image_edit_params_qwen_image_edit2511lightning_aspect_ratio",
+    "ImageEditParamsQwenImageEdit2511LightningFormat": ".image_edit_params_qwen_image_edit2511lightning_format",
     "ImageEditParamsStandard": ".image_edit_params_standard",
+    "ImageEditParamsStandardAspectRatio": ".image_edit_params_standard_aspect_ratio",
+    "ImageEditParamsStandardFormat": ".image_edit_params_standard_format",
     "ImageEditParams_Economy": ".image_edit_params",
     "ImageEditParams_Flux2Klein4B": ".image_edit_params",
     "ImageEditParams_Premium": ".image_edit_params",
     "ImageEditParams_QwenImageEdit2511": ".image_edit_params",
+    "ImageEditParams_QwenImageEdit2511Bf16": ".image_edit_params",
     "ImageEditParams_QwenImageEdit2511Lightning": ".image_edit_params",
     "ImageEditParams_Standard": ".image_edit_params",
     "ImageGenerateJob": ".image_generate_job",
     "ImageGenerateParams": ".image_generate_params",
     "ImageGenerateParamsEconomy": ".image_generate_params_economy",
+    "ImageGenerateParamsEconomyAspectRatio": ".image_generate_params_economy_aspect_ratio",
+    "ImageGenerateParamsEconomyFormat": ".image_generate_params_economy_format",
     "ImageGenerateParamsErnieImageTurbo": ".image_generate_params_ernie_image_turbo",
+    "ImageGenerateParamsErnieImageTurboAspectRatio": ".image_generate_params_ernie_image_turbo_aspect_ratio",
+    "ImageGenerateParamsErnieImageTurboFormat": ".image_generate_params_ernie_image_turbo_format",
     "ImageGenerateParamsFlux2Dev": ".image_generate_params_flux2dev",
+    "ImageGenerateParamsFlux2DevAspectRatio": ".image_generate_params_flux2dev_aspect_ratio",
+    "ImageGenerateParamsFlux2DevFormat": ".image_generate_params_flux2dev_format",
     "ImageGenerateParamsFlux2Klein4B": ".image_generate_params_flux2klein4b",
+    "ImageGenerateParamsFlux2Klein4BAspectRatio": ".image_generate_params_flux2klein4b_aspect_ratio",
+    "ImageGenerateParamsFlux2Klein4BFormat": ".image_generate_params_flux2klein4b_format",
+    "ImageGenerateParamsMingImage02Design": ".image_generate_params_ming_image02design",
+    "ImageGenerateParamsMingImage02DesignAspectRatio": ".image_generate_params_ming_image02design_aspect_ratio",
+    "ImageGenerateParamsMingImage02DesignFormat": ".image_generate_params_ming_image02design_format",
     "ImageGenerateParamsPremium": ".image_generate_params_premium",
+    "ImageGenerateParamsPremiumAspectRatio": ".image_generate_params_premium_aspect_ratio",
+    "ImageGenerateParamsPremiumFormat": ".image_generate_params_premium_format",
     "ImageGenerateParamsQwenImage2512": ".image_generate_params_qwen_image2512",
+    "ImageGenerateParamsQwenImage2512AspectRatio": ".image_generate_params_qwen_image2512aspect_ratio",
+    "ImageGenerateParamsQwenImage2512Bf16": ".image_generate_params_qwen_image2512bf16",
+    "ImageGenerateParamsQwenImage2512Bf16AspectRatio": ".image_generate_params_qwen_image2512bf16aspect_ratio",
+    "ImageGenerateParamsQwenImage2512Bf16Format": ".image_generate_params_qwen_image2512bf16format",
+    "ImageGenerateParamsQwenImage2512Format": ".image_generate_params_qwen_image2512format",
     "ImageGenerateParamsQwenImage2512Lightning": ".image_generate_params_qwen_image2512lightning",
+    "ImageGenerateParamsQwenImage2512LightningAspectRatio": ".image_generate_params_qwen_image2512lightning_aspect_ratio",
+    "ImageGenerateParamsQwenImage2512LightningFormat": ".image_generate_params_qwen_image2512lightning_format",
     "ImageGenerateParamsStandard": ".image_generate_params_standard",
+    "ImageGenerateParamsStandardAspectRatio": ".image_generate_params_standard_aspect_ratio",
+    "ImageGenerateParamsStandardFormat": ".image_generate_params_standard_format",
     "ImageGenerateParamsZImageTurbo": ".image_generate_params_z_image_turbo",
+    "ImageGenerateParamsZImageTurboAspectRatio": ".image_generate_params_z_image_turbo_aspect_ratio",
+    "ImageGenerateParamsZImageTurboFormat": ".image_generate_params_z_image_turbo_format",
     "ImageGenerateParams_Economy": ".image_generate_params",
     "ImageGenerateParams_ErnieImageTurbo": ".image_generate_params",
     "ImageGenerateParams_Flux2Dev": ".image_generate_params",
     "ImageGenerateParams_Flux2Klein4B": ".image_generate_params",
+    "ImageGenerateParams_MingImage02Design": ".image_generate_params",
     "ImageGenerateParams_Premium": ".image_generate_params",
     "ImageGenerateParams_QwenImage2512": ".image_generate_params",
+    "ImageGenerateParams_QwenImage2512Bf16": ".image_generate_params",
     "ImageGenerateParams_QwenImage2512Lightning": ".image_generate_params",
     "ImageGenerateParams_Standard": ".image_generate_params",
     "ImageGenerateParams_ZImageTurbo": ".image_generate_params",
@@ -560,6 +667,21 @@ _dynamic_imports: typing.Dict[str, str] = {
     "JobStartedWebhookEventVersion": ".job_started_webhook_event_version",
     "JobStep": ".job_step",
     "JobType": ".job_type",
+    "JobValidation": ".job_validation",
+    "JobValidationConfirm": ".job_validation_confirm",
+    "JobValidationConfirmEstimate": ".job_validation_confirm_estimate",
+    "JobValidationConfirmWarningsItem": ".job_validation_confirm_warnings_item",
+    "JobValidationConfirmWarningsItemPathItem": ".job_validation_confirm_warnings_item_path_item",
+    "JobValidationConfirmWarningsItemUpgradeTo": ".job_validation_confirm_warnings_item_upgrade_to",
+    "JobValidationIssues": ".job_validation_issues",
+    "JobValidationIssuesIssuesItem": ".job_validation_issues_issues_item",
+    "JobValidationIssuesIssuesItemPathItem": ".job_validation_issues_issues_item_path_item",
+    "JobValidationIssuesProblemsItem": ".job_validation_issues_problems_item",
+    "JobValidationIssuesProblemsItemPathItem": ".job_validation_issues_problems_item_path_item",
+    "JobValidationIssuesProblemsItemUpgradeTo": ".job_validation_issues_problems_item_upgrade_to",
+    "JobValidationIssuesWarningsItem": ".job_validation_issues_warnings_item",
+    "JobValidationIssuesWarningsItemPathItem": ".job_validation_issues_warnings_item_path_item",
+    "JobValidationIssuesWarningsItemUpgradeTo": ".job_validation_issues_warnings_item_upgrade_to",
     "JobWaiting": ".job_waiting",
     "JobWaitingOutputCategory": ".job_waiting_output_category",
     "Job_Cancelled": ".job",
@@ -783,7 +905,9 @@ __all__ = [
     "FfprobeVideoSummary",
     "FfprobeWarning",
     "GenModel",
+    "GenModelParamRangesValue",
     "GenModelPriceTier",
+    "GenModelRelease",
     "GenModelStatus",
     "GenModelSteps",
     "GenModelSupports",
@@ -791,34 +915,76 @@ __all__ = [
     "ImageEditJob",
     "ImageEditParams",
     "ImageEditParamsEconomy",
+    "ImageEditParamsEconomyAspectRatio",
+    "ImageEditParamsEconomyFormat",
     "ImageEditParamsFlux2Klein4B",
+    "ImageEditParamsFlux2Klein4BAspectRatio",
+    "ImageEditParamsFlux2Klein4BFormat",
     "ImageEditParamsPremium",
+    "ImageEditParamsPremiumAspectRatio",
+    "ImageEditParamsPremiumFormat",
     "ImageEditParamsQwenImageEdit2511",
+    "ImageEditParamsQwenImageEdit2511AspectRatio",
+    "ImageEditParamsQwenImageEdit2511Bf16",
+    "ImageEditParamsQwenImageEdit2511Bf16AspectRatio",
+    "ImageEditParamsQwenImageEdit2511Bf16Format",
+    "ImageEditParamsQwenImageEdit2511Format",
     "ImageEditParamsQwenImageEdit2511Lightning",
+    "ImageEditParamsQwenImageEdit2511LightningAspectRatio",
+    "ImageEditParamsQwenImageEdit2511LightningFormat",
     "ImageEditParamsStandard",
+    "ImageEditParamsStandardAspectRatio",
+    "ImageEditParamsStandardFormat",
     "ImageEditParams_Economy",
     "ImageEditParams_Flux2Klein4B",
     "ImageEditParams_Premium",
     "ImageEditParams_QwenImageEdit2511",
+    "ImageEditParams_QwenImageEdit2511Bf16",
     "ImageEditParams_QwenImageEdit2511Lightning",
     "ImageEditParams_Standard",
     "ImageGenerateJob",
     "ImageGenerateParams",
     "ImageGenerateParamsEconomy",
+    "ImageGenerateParamsEconomyAspectRatio",
+    "ImageGenerateParamsEconomyFormat",
     "ImageGenerateParamsErnieImageTurbo",
+    "ImageGenerateParamsErnieImageTurboAspectRatio",
+    "ImageGenerateParamsErnieImageTurboFormat",
     "ImageGenerateParamsFlux2Dev",
+    "ImageGenerateParamsFlux2DevAspectRatio",
+    "ImageGenerateParamsFlux2DevFormat",
     "ImageGenerateParamsFlux2Klein4B",
+    "ImageGenerateParamsFlux2Klein4BAspectRatio",
+    "ImageGenerateParamsFlux2Klein4BFormat",
+    "ImageGenerateParamsMingImage02Design",
+    "ImageGenerateParamsMingImage02DesignAspectRatio",
+    "ImageGenerateParamsMingImage02DesignFormat",
     "ImageGenerateParamsPremium",
+    "ImageGenerateParamsPremiumAspectRatio",
+    "ImageGenerateParamsPremiumFormat",
     "ImageGenerateParamsQwenImage2512",
+    "ImageGenerateParamsQwenImage2512AspectRatio",
+    "ImageGenerateParamsQwenImage2512Bf16",
+    "ImageGenerateParamsQwenImage2512Bf16AspectRatio",
+    "ImageGenerateParamsQwenImage2512Bf16Format",
+    "ImageGenerateParamsQwenImage2512Format",
     "ImageGenerateParamsQwenImage2512Lightning",
+    "ImageGenerateParamsQwenImage2512LightningAspectRatio",
+    "ImageGenerateParamsQwenImage2512LightningFormat",
     "ImageGenerateParamsStandard",
+    "ImageGenerateParamsStandardAspectRatio",
+    "ImageGenerateParamsStandardFormat",
     "ImageGenerateParamsZImageTurbo",
+    "ImageGenerateParamsZImageTurboAspectRatio",
+    "ImageGenerateParamsZImageTurboFormat",
     "ImageGenerateParams_Economy",
     "ImageGenerateParams_ErnieImageTurbo",
     "ImageGenerateParams_Flux2Dev",
     "ImageGenerateParams_Flux2Klein4B",
+    "ImageGenerateParams_MingImage02Design",
     "ImageGenerateParams_Premium",
     "ImageGenerateParams_QwenImage2512",
+    "ImageGenerateParams_QwenImage2512Bf16",
     "ImageGenerateParams_QwenImage2512Lightning",
     "ImageGenerateParams_Standard",
     "ImageGenerateParams_ZImageTurbo",
@@ -901,6 +1067,21 @@ __all__ = [
     "JobStartedWebhookEventVersion",
     "JobStep",
     "JobType",
+    "JobValidation",
+    "JobValidationConfirm",
+    "JobValidationConfirmEstimate",
+    "JobValidationConfirmWarningsItem",
+    "JobValidationConfirmWarningsItemPathItem",
+    "JobValidationConfirmWarningsItemUpgradeTo",
+    "JobValidationIssues",
+    "JobValidationIssuesIssuesItem",
+    "JobValidationIssuesIssuesItemPathItem",
+    "JobValidationIssuesProblemsItem",
+    "JobValidationIssuesProblemsItemPathItem",
+    "JobValidationIssuesProblemsItemUpgradeTo",
+    "JobValidationIssuesWarningsItem",
+    "JobValidationIssuesWarningsItemPathItem",
+    "JobValidationIssuesWarningsItemUpgradeTo",
     "JobWaiting",
     "JobWaitingOutputCategory",
     "Job_Cancelled",

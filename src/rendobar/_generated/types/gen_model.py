@@ -6,7 +6,9 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .gen_model_param_ranges_value import GenModelParamRangesValue
 from .gen_model_price_tier import GenModelPriceTier
+from .gen_model_release import GenModelRelease
 from .gen_model_status import GenModelStatus
 from .gen_model_steps import GenModelSteps
 from .gen_model_supports import GenModelSupports
@@ -39,6 +41,33 @@ class GenModel(UniversalBaseModel):
     ]
     """
     True while this model is pulled from tier resolution pending a cost/quality re-evaluation. Still listed for transparency, but submitting it (even by exact id) is rejected.
+    """
+
+    release: GenModelRelease = pydantic.Field()
+    """
+    Who may run this model: ga is open to every workspace, internal only to Rendobar's own. A workspace never sees a model it cannot run.
+    """
+
+    best_for: typing_extensions.Annotated[
+        str,
+        FieldMetadata(alias="bestFor"),
+        pydantic.Field(
+            alias="bestFor",
+            description="What this model does best, in a sentence. Empty when we have not written it yet.",
+        ),
+    ]
+    """
+    What this model does best, in a sentence. Empty when we have not written it yet.
+    """
+
+    limits: str = pydantic.Field()
+    """
+    Known weaknesses, from our own tests where we have them. Empty when none are recorded.
+    """
+
+    license: str = pydantic.Field()
+    """
+    Licence of the model weights, for example Apache-2.0. Empty when not recorded.
     """
 
     price_tier: typing_extensions.Annotated[
@@ -74,6 +103,30 @@ class GenModel(UniversalBaseModel):
     ]
     """
     Whether prompt enhancement defaults to on for this model
+    """
+
+    supported_params: typing_extensions.Annotated[
+        typing.List[str],
+        FieldMetadata(alias="supportedParams"),
+        pydantic.Field(
+            alias="supportedParams",
+            description="The optional params this model honours, as dotted paths such as tracks.bpm. A job that sets an optional param the model does not list is refused. Empty for a model whose job has no per-model params.",
+        ),
+    ]
+    """
+    The optional params this model honours, as dotted paths such as tracks.bpm. A job that sets an optional param the model does not list is refused. Empty for a model whose job has no per-model params.
+    """
+
+    param_ranges: typing_extensions.Annotated[
+        typing.Dict[str, GenModelParamRangesValue],
+        FieldMetadata(alias="paramRanges"),
+        pydantic.Field(
+            alias="paramRanges",
+            description="The model's own bounds on numeric params, by dotted path, both ends allowed. A value outside is refused, never clamped. Empty when the model declares none.",
+        ),
+    ]
+    """
+    The model's own bounds on numeric params, by dotted path, both ends allowed. A value outside is refused, never clamped. Empty when the model declares none.
     """
 
     status: GenModelStatus = pydantic.Field()

@@ -2,6 +2,10 @@
 
 import typing_extensions
 from ..core.serialization import FieldMetadata
+from ..types.image_generate_params_qwen_image2512lightning_aspect_ratio import (
+    ImageGenerateParamsQwenImage2512LightningAspectRatio,
+)
+from ..types.image_generate_params_qwen_image2512lightning_format import ImageGenerateParamsQwenImage2512LightningFormat
 
 
 class ImageGenerateParamsQwenImage2512LightningParams(typing_extensions.TypedDict):
@@ -30,6 +34,25 @@ class ImageGenerateParamsQwenImage2512LightningParams(typing_extensions.TypedDic
     ]
     """
     Rewrite the prompt for the model before generating. Defaults per model; omit to keep the model's default.
+    """
+
+    count: typing_extensions.NotRequired[int]
+    """
+    How many images to make, 1 to 10. Defaults to 1. The model loads once and draws them one after another, with seeds seed, seed+1, and so on. With more than 1, every image is in output.files and output.file is null. If only some finish, the job completes with those and output.data is { requested, produced }.
+    """
+
+    format: typing_extensions.NotRequired[ImageGenerateParamsQwenImage2512LightningFormat]
+    """
+    File format of each image: webp (default), png or jpeg. jpeg has no transparency, so transparent areas turn white.
+    """
+
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[
+            ImageGenerateParamsQwenImage2512LightningAspectRatio, FieldMetadata(alias="aspectRatio")
+        ]
+    ]
+    """
+    Shape of the image. The model picks its closest native size near its usual pixel count. Send this or width and height, not both.
     """
 
     steps: typing_extensions.NotRequired[int]

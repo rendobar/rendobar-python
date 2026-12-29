@@ -6,6 +6,32 @@ import typing
 
 import typing_extensions
 from ..core.serialization import FieldMetadata
+from ..types.image_generate_params_economy_aspect_ratio import ImageGenerateParamsEconomyAspectRatio
+from ..types.image_generate_params_economy_format import ImageGenerateParamsEconomyFormat
+from ..types.image_generate_params_ernie_image_turbo_aspect_ratio import ImageGenerateParamsErnieImageTurboAspectRatio
+from ..types.image_generate_params_ernie_image_turbo_format import ImageGenerateParamsErnieImageTurboFormat
+from ..types.image_generate_params_flux2dev_aspect_ratio import ImageGenerateParamsFlux2DevAspectRatio
+from ..types.image_generate_params_flux2dev_format import ImageGenerateParamsFlux2DevFormat
+from ..types.image_generate_params_flux2klein4b_aspect_ratio import ImageGenerateParamsFlux2Klein4BAspectRatio
+from ..types.image_generate_params_flux2klein4b_format import ImageGenerateParamsFlux2Klein4BFormat
+from ..types.image_generate_params_ming_image02design_aspect_ratio import (
+    ImageGenerateParamsMingImage02DesignAspectRatio,
+)
+from ..types.image_generate_params_ming_image02design_format import ImageGenerateParamsMingImage02DesignFormat
+from ..types.image_generate_params_premium_aspect_ratio import ImageGenerateParamsPremiumAspectRatio
+from ..types.image_generate_params_premium_format import ImageGenerateParamsPremiumFormat
+from ..types.image_generate_params_qwen_image2512aspect_ratio import ImageGenerateParamsQwenImage2512AspectRatio
+from ..types.image_generate_params_qwen_image2512bf16aspect_ratio import ImageGenerateParamsQwenImage2512Bf16AspectRatio
+from ..types.image_generate_params_qwen_image2512bf16format import ImageGenerateParamsQwenImage2512Bf16Format
+from ..types.image_generate_params_qwen_image2512format import ImageGenerateParamsQwenImage2512Format
+from ..types.image_generate_params_qwen_image2512lightning_aspect_ratio import (
+    ImageGenerateParamsQwenImage2512LightningAspectRatio,
+)
+from ..types.image_generate_params_qwen_image2512lightning_format import ImageGenerateParamsQwenImage2512LightningFormat
+from ..types.image_generate_params_standard_aspect_ratio import ImageGenerateParamsStandardAspectRatio
+from ..types.image_generate_params_standard_format import ImageGenerateParamsStandardFormat
+from ..types.image_generate_params_z_image_turbo_aspect_ratio import ImageGenerateParamsZImageTurboAspectRatio
+from ..types.image_generate_params_z_image_turbo_format import ImageGenerateParamsZImageTurboFormat
 
 
 class ImageGenerateParams_EconomyParams(typing_extensions.TypedDict):
@@ -16,6 +42,11 @@ class ImageGenerateParams_EconomyParams(typing_extensions.TypedDict):
     seed: typing_extensions.NotRequired[int]
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
+    ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageGenerateParamsEconomyFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageGenerateParamsEconomyAspectRatio, FieldMetadata(alias="aspectRatio")]
     ]
 
 
@@ -28,6 +59,11 @@ class ImageGenerateParams_StandardParams(typing_extensions.TypedDict):
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
     ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageGenerateParamsStandardFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageGenerateParamsStandardAspectRatio, FieldMetadata(alias="aspectRatio")]
+    ]
 
 
 class ImageGenerateParams_PremiumParams(typing_extensions.TypedDict):
@@ -38,6 +74,11 @@ class ImageGenerateParams_PremiumParams(typing_extensions.TypedDict):
     seed: typing_extensions.NotRequired[int]
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
+    ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageGenerateParamsPremiumFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageGenerateParamsPremiumAspectRatio, FieldMetadata(alias="aspectRatio")]
     ]
 
 
@@ -50,6 +91,11 @@ class ImageGenerateParams_Flux2Klein4BParams(typing_extensions.TypedDict):
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
     ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageGenerateParamsFlux2Klein4BFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageGenerateParamsFlux2Klein4BAspectRatio, FieldMetadata(alias="aspectRatio")]
+    ]
 
 
 class ImageGenerateParams_ErnieImageTurboParams(typing_extensions.TypedDict):
@@ -60,6 +106,11 @@ class ImageGenerateParams_ErnieImageTurboParams(typing_extensions.TypedDict):
     seed: typing_extensions.NotRequired[int]
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
+    ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageGenerateParamsErnieImageTurboFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageGenerateParamsErnieImageTurboAspectRatio, FieldMetadata(alias="aspectRatio")]
     ]
 
 
@@ -72,6 +123,11 @@ class ImageGenerateParams_ZImageTurboParams(typing_extensions.TypedDict):
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
     ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageGenerateParamsZImageTurboFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageGenerateParamsZImageTurboAspectRatio, FieldMetadata(alias="aspectRatio")]
+    ]
     steps: typing_extensions.NotRequired[int]
 
 
@@ -83,6 +139,32 @@ class ImageGenerateParams_QwenImage2512Params(typing_extensions.TypedDict):
     seed: typing_extensions.NotRequired[int]
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
+    ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageGenerateParamsQwenImage2512Format]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageGenerateParamsQwenImage2512AspectRatio, FieldMetadata(alias="aspectRatio")]
+    ]
+    negative_prompt: typing_extensions.NotRequired[
+        typing_extensions.Annotated[str, FieldMetadata(alias="negativePrompt")]
+    ]
+    guidance: typing_extensions.NotRequired[float]
+    steps: typing_extensions.NotRequired[int]
+
+
+class ImageGenerateParams_QwenImage2512Bf16Params(typing_extensions.TypedDict):
+    model: typing.Literal["qwen-image-2512-bf16"]
+    prompt: str
+    width: typing_extensions.NotRequired[int]
+    height: typing_extensions.NotRequired[int]
+    seed: typing_extensions.NotRequired[int]
+    enhance_prompt: typing_extensions.NotRequired[
+        typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
+    ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageGenerateParamsQwenImage2512Bf16Format]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageGenerateParamsQwenImage2512Bf16AspectRatio, FieldMetadata(alias="aspectRatio")]
     ]
     negative_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[str, FieldMetadata(alias="negativePrompt")]
@@ -100,6 +182,13 @@ class ImageGenerateParams_QwenImage2512LightningParams(typing_extensions.TypedDi
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
     ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageGenerateParamsQwenImage2512LightningFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[
+            ImageGenerateParamsQwenImage2512LightningAspectRatio, FieldMetadata(alias="aspectRatio")
+        ]
+    ]
     steps: typing_extensions.NotRequired[int]
 
 
@@ -112,8 +201,29 @@ class ImageGenerateParams_Flux2DevParams(typing_extensions.TypedDict):
     enhance_prompt: typing_extensions.NotRequired[
         typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
     ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageGenerateParamsFlux2DevFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageGenerateParamsFlux2DevAspectRatio, FieldMetadata(alias="aspectRatio")]
+    ]
     guidance: typing_extensions.NotRequired[float]
     steps: typing_extensions.NotRequired[int]
+
+
+class ImageGenerateParams_MingImage02DesignParams(typing_extensions.TypedDict):
+    model: typing.Literal["ming-image-0.2-design"]
+    prompt: str
+    width: typing_extensions.NotRequired[int]
+    height: typing_extensions.NotRequired[int]
+    seed: typing_extensions.NotRequired[int]
+    enhance_prompt: typing_extensions.NotRequired[
+        typing_extensions.Annotated[bool, FieldMetadata(alias="enhancePrompt")]
+    ]
+    count: typing_extensions.NotRequired[int]
+    format: typing_extensions.NotRequired[ImageGenerateParamsMingImage02DesignFormat]
+    aspect_ratio: typing_extensions.NotRequired[
+        typing_extensions.Annotated[ImageGenerateParamsMingImage02DesignAspectRatio, FieldMetadata(alias="aspectRatio")]
+    ]
 
 
 ImageGenerateParamsParams = typing.Union[
@@ -124,6 +234,8 @@ ImageGenerateParamsParams = typing.Union[
     ImageGenerateParams_ErnieImageTurboParams,
     ImageGenerateParams_ZImageTurboParams,
     ImageGenerateParams_QwenImage2512Params,
+    ImageGenerateParams_QwenImage2512Bf16Params,
     ImageGenerateParams_QwenImage2512LightningParams,
     ImageGenerateParams_Flux2DevParams,
+    ImageGenerateParams_MingImage02DesignParams,
 ]

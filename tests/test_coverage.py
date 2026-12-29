@@ -31,6 +31,8 @@ SKIP: Dict[str, str] = {
     "GET /jobs/{id}/resources": LATER,
     "GET /jobs/{id}/metrics": DEPRECATED + " (GET /jobs/{id}/resources)",
     "GET /jobs/{id}/throughput": LATER,
+    "GET /jobs/{id}/live": LATER,
+    "POST /jobs/validate": LATER,
     "POST /jobs/{id}/share": LATER,
     "GET /jobs/{id}/share": LATER,
     "DELETE /jobs/{id}/share": LATER,

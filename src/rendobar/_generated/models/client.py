@@ -27,7 +27,7 @@ class ModelsClient:
         self, *, job: typing.Optional[str] = None, request_options: typing.Optional[RequestOptions] = None
     ) -> ListModelsResponse:
         """
-        List available image.generate, image.edit and image.upscale models with pricing, tier, and capability metadata. Filter to a single job type with ?job=.
+        List the generation models this workspace can run, with price tier, capabilities, what each is best for, its limits and its licence. Filter to a single job type with ?job=.
 
         Parameters
         ----------
@@ -76,7 +76,7 @@ class AsyncModelsClient:
         self, *, job: typing.Optional[str] = None, request_options: typing.Optional[RequestOptions] = None
     ) -> ListModelsResponse:
         """
-        List available image.generate, image.edit and image.upscale models with pricing, tier, and capability metadata. Filter to a single job type with ?job=.
+        List the generation models this workspace can run, with price tier, capabilities, what each is best for, its limits and its licence. Filter to a single job type with ?job=.
 
         Parameters
         ----------
