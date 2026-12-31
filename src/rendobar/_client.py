@@ -139,6 +139,7 @@ _DEFAULT_WAIT_TIMEOUT = 300.0  # seconds, until the job reports its own budget
 _WAIT_GRACE = 120.0  # headroom past the job's budget for upload and callback
 _SERVER_HOLD = 25  # longest `wait` (seconds) one poll asks the API to hold the response
 _APP_NAME = re.compile(r"^[A-Za-z0-9._+-]{1,32}$")
+_CLIENT = re.compile(r"^[a-z0-9._-]{1,32}/[A-Za-z0-9._+-]{1,32}$")
 _BACKOFF_BASE = 0.5  # seconds before the first retry with no Retry-After
 _BACKOFF_CAP = 8.0
 _MAX_RETRY_AFTER = 60.0  # a longer Retry-After is raised, with `retry_after` set, for the caller to schedule
@@ -176,10 +177,10 @@ def generate_idempotency_key() -> str:
     return f"sdk_{secrets.token_hex(16)}"
 
 
-def _client_header(app: Optional[str]) -> str:
+def _client_header(app: Optional[str], client: Optional[str]) -> str:
     runtime = f"python/{platform.python_version()}"
     extras = [runtime] + ([f"app/{app}"] if app else [])
-    return f"python/{__version__} ({'; '.join(extras)})"
+    return f"{client or f'python/{__version__}'} ({'; '.join(extras)})"
 
 
 def _parse_deprecation(value: Optional[str]) -> Optional[_dt.datetime]:
@@ -650,17 +651,19 @@ class CoreOptions(TypedDict):
     max_retries: int
 
 
-def core_options(key: Optional[str], *, base_url: str, timeout: float, app: Optional[str]) -> CoreOptions:
+def core_options(key: Optional[str], *, base_url: str, timeout: float, app: Optional[str], client: Optional[str]) -> CoreOptions:
     """The generated core's constructor kwargs, shared by both clients. Its own retries are off: `_call` owns them.
 
     A key `api_key_error` refuses is not sent at all: public calls then go out without one.
     """
     if app is not None and not _APP_NAME.match(app):
         raise InvalidArgumentError('"app" must be 1-32 letters, digits or . _ + -')
+    if client is not None and not _CLIENT.match(client):
+        raise InvalidArgumentError('"client" must be name/version, such as "my-tool/1.2.0": a lowercase name of 1-32 letters, digits or . _ -, then 1-32 letters, digits or . _ + -')
     return CoreOptions(
         base_url=base_url,
         token=key if api_key_error(key) is None else None,
-        headers={"X-Rendobar-Client": _client_header(app)},
+        headers={"X-Rendobar-Client": _client_header(app, client)},
         timeout=timeout,
         max_retries=0,
     )
@@ -732,6 +735,10 @@ class Rendobar:
         max_retries: How many times a 429, a 500, 502, 503, 504 or a failed connection is retried.
         app: Your app's name (1-32 letters, digits or `. _ + -`), sent in the
             `X-Rendobar-Client` header so your jobs show where they came from.
+        client: For a package built on this SDK: its own `name/version`, such as
+            `"my-plugin/1.2.0"`, sent in `X-Rendobar-Client` in place of this SDK's.
+            The name is lowercase (1-32 letters, digits or `. _ -`), the version
+            1-32 letters, digits or `. _ + -`.
         on_deprecation: Called once per deprecated endpoint this client calls.
             Without it, a `RendobarDeprecationWarning` is emitted instead.
 
@@ -747,10 +754,11 @@ class Rendobar:
         timeout: float = 30.0,
         max_retries: int = 2,
         app: Optional[str] = None,
+        client: Optional[str] = None,
         on_deprecation: Optional[Callable[[DeprecationNotice], None]] = None,
     ) -> None:
         self._api_key = resolve_api_key(api_key)
-        options = core_options(self._api_key, base_url=base_url, timeout=timeout, app=app)
+        options = core_options(self._api_key, base_url=base_url, timeout=timeout, app=app, client=client)
         self._base_url = base_url
         self._headers = options["headers"]  # X-Rendobar-Client, for the event stream's handshake too
         self._http = httpx.Client(timeout=timeout, follow_redirects=True)  # owned here, so close() needs no core internals
