@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.6.3...rendobar-v0.7.0) (2026-12-31)
+
+
+### Features
+
+* add a client option so packages built on the SDK attribute their own traffic ([#30](https://github.com/rendobar/rendobar-python/issues/30)) ([d4545c0](https://github.com/rendobar/rendobar-python/commit/d4545c01fe63be7bedf7e176d7541ae2f7f2936d))
+
 ## [0.6.3](https://github.com/rendobar/rendobar-python/compare/rendobar-v0.6.2...rendobar-v0.6.3) (2026-12-28)
 
 
