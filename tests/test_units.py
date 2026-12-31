@@ -8,6 +8,7 @@ from __future__ import annotations
 import asyncio
 import io
 import json
+import platform
 import typing
 from typing import Any, AsyncIterator, Callable, Dict, Iterator, List, Optional
 
@@ -31,6 +32,7 @@ from rendobar import (
     JobRunning,
     JobWaiting,
     Rendobar,
+    __version__,
     RendobarError,
     ResponseValidationError,
     UnknownJob,
@@ -533,8 +535,33 @@ def test_a_page_window_below_its_minimum_is_an_invalid_argument(limit: Optional[
 def test_other_client_side_problems_are_invalid_arguments_too() -> None:
     with pytest.raises(InvalidArgumentError):
         Rendobar("rb_k", app="has spaces")
+    for bad in ("tool", "Tool/1.0", "tool/", "/1.0", "tool/1 0", "t" * 33 + "/1", "tool/" + "1" * 33):
+        with pytest.raises(InvalidArgumentError):
+            Rendobar("rb_k", client=bad)
+        with pytest.raises(InvalidArgumentError):
+            AsyncRendobar("rb_k", client=bad)
     with pytest.raises(InvalidArgumentError):
         sync_client(refuse_all).jobs.create(123)  # type: ignore[arg-type]
+
+
+def _client_headers(**options: Any) -> List[str]:
+    return [cls("rb_k", **options)._headers["X-Rendobar-Client"] for cls in (Rendobar, AsyncRendobar)]  # noqa: SLF001
+
+
+def test_the_client_option_replaces_the_sdk_name_in_the_header() -> None:
+    runtime = f"python/{platform.python_version()}"
+    for header in _client_headers(client="dify/0.1.0"):
+        assert header == f"dify/0.1.0 ({runtime})"
+    for header in _client_headers(client="my-tool/1.2.0-rc.1+b5", app="acme"):
+        assert header == f"my-tool/1.2.0-rc.1+b5 ({runtime}; app/acme)"
+
+
+def test_without_the_client_option_the_header_is_unchanged() -> None:
+    runtime = f"python/{platform.python_version()}"
+    for header in _client_headers():
+        assert header == f"python/{__version__} ({runtime})"
+    for header in _client_headers(app="acme"):
+        assert header == f"python/{__version__} ({runtime}; app/acme)"
 
 
 def test_a_page_prints_its_size_and_window() -> None:

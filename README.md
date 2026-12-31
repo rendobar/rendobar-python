@@ -297,7 +297,7 @@ Everything the SDK raises is a `RendobarError` with a `code`:
 |---|---|
 | `BadRequestError`, `AuthenticationError`, `InsufficientCreditsError`, `PermissionDeniedError`, `NotFoundError`, `ConflictError`, `RateLimitError`, `InternalServerError` | the API answered 400, 401, 402, 403, 404, 409, 429 or 5xx. `status_code` and `request_id` are set |
 | `AuthenticationError` with code `MISSING_API_KEY` or `INVALID_API_KEY` | the client has no API key, or one that does not start with `rb_`. Raised before any request, so `status_code` is `None` |
-| `InvalidArgumentError` (also a `ValueError`) | an argument the SDK refuses before any request: a job id that is not one path segment (`"../x"`), `limit` below 1, a negative `offset`, an invalid `app` name |
+| `InvalidArgumentError` (also a `ValueError`) | an argument the SDK refuses before any request: a job id that is not one path segment (`"../x"`), `limit` below 1, a negative `offset`, an invalid `app` or `client` |
 | `APIConnectionError` | no response: the connection failed or dropped |
 | `APITimeoutError` (an `APIConnectionError`) | the request took longer than the client's `timeout` |
 | `ResponseValidationError` | a response this SDK version cannot read, such as a success body that is not JSON (`body` holds it) |
@@ -455,6 +455,7 @@ rb = Rendobar(
     timeout=30.0,                      # seconds per HTTP request
     max_retries=2,                     # retries of a 429, a 5xx or a failed connection
     app="my-app",                      # sent in X-Rendobar-Client, so your jobs show where they came from
+    client="my-plugin/1.2.0",          # for a package built on this SDK: its own name/version replaces python/<sdk version>
     on_deprecation=print,              # called once per deprecated endpoint, see Versioning and support
 )
 ```

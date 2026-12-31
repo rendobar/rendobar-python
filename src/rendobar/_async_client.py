@@ -97,10 +97,11 @@ class AsyncRendobar:
         timeout: float = 30.0,
         max_retries: int = 2,
         app: Optional[str] = None,
+        client: Optional[str] = None,
         on_deprecation: Optional[Callable[[DeprecationNotice], None]] = None,
     ) -> None:
         self._api_key = resolve_api_key(api_key)
-        options = core_options(self._api_key, base_url=base_url, timeout=timeout, app=app)
+        options = core_options(self._api_key, base_url=base_url, timeout=timeout, app=app, client=client)
         self._base_url = base_url
         self._headers = options["headers"]  # X-Rendobar-Client, for the event stream's handshake too
         self._http = httpx.AsyncClient(timeout=timeout, follow_redirects=True)  # owned here, so aclose() needs no core internals
